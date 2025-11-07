@@ -1,0 +1,227 @@
+﻿@model AnalyticaDocs.Models.SurveyorFormModels.PoleInfrastructureModel
+@{
+    ViewData["Title"] = "Pole Infrastructure";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/pole-infrastructure.css" />
+
+<div class="container">
+    <h2 class="h2 mb-4 text-success">Pole Infrastructure</h2>
+
+    @if (TempData["SubmitStatus"]?.ToString() == "success")
+    {
+        <div class="alert alert-success mb-4">Successfully Uploaded!</div>
+    }
+
+    <form asp-action="Index" asp-controller="PoleInfrastructure" method="post" enctype="multipart/form-data" id="poleForm">
+        @Html.AntiForgeryToken()
+
+        <!-- Existing Pole Details -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="h5 mb-3">Existing Pole Details</h3>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Iron Pole</label>
+                        <div class="d-flex align-items-center mt-1">
+                            <button type="button" data-target="IronPoleCount" class="qty-decrement btn btn-danger btn-sm">-</button>
+                            <input type="number" id="IronPoleCount" name="IronPoleCount" class="mx-2 form-control text-center" value="@Model.IronPoleCount" min="0" style="max-width:80px;" />
+                            <button type="button" data-target="IronPoleCount" class="qty-increment btn btn-success btn-sm">+</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Concrete Pole</label>
+                        <div class="d-flex align-items-center mt-1">
+                            <button type="button" data-target="ConcretePoleCount" class="qty-decrement btn btn-danger btn-sm">-</button>
+                            <input type="number" id="ConcretePoleCount" name="ConcretePoleCount" class="mx-2 form-control text-center" value="@Model.ConcretePoleCount" min="0" style="max-width:80px;" />
+                            <button type="button" data-target="ConcretePoleCount" class="qty-increment btn btn-success btn-sm">+</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Telecom Pole</label>
+                        <div class="d-flex align-items-center mt-1">
+                            <button type="button" data-target="TelecomPoleCount" class="qty-decrement btn btn-danger btn-sm">-</button>
+                            <input type="number" id="TelecomPoleCount" name="TelecomPoleCount" class="mx-2 form-control text-center" value="@Model.TelecomPoleCount" min="0" style="max-width:80px;" />
+                            <button type="button" data-target="TelecomPoleCount" class="qty-increment btn btn-success btn-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Existing Pole Images</label>
+                    <input type="file" name="ExistingPoleImages" multiple class="form-control" accept="image/*" capture="environment" />
+                    <button type="button" id="captureExistingPoleImage" class="btn btn-primary btn-sm mt-2">Capture Image</button>
+                </div>
+                <div>
+                    <label class="form-label">Existing Pole Remarks</label>
+                    <textarea name="ExistingPoleRemarks" rows="2" class="form-control">@Model.ExistingPoleRemarks</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Surveillance Pole Section -->
+        <h3 class="h5 text-primary mb-3">New Pole Installations</h3>
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                    <h4 class="h6">Surveillance Pole</h4>
+                    <div>
+                        <span>Total:</span>
+                        <span id="SurveillanceTotal" class="fw-bold">@Model.SurveillancePoles.Count.ToString("D2")</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap">
+                    <label class="form-label">Number of Poles</label>
+                    <button type="button" id="addSurveillancePole" class="btn btn-primary btn-sm">Add Pole</button>
+                </div>
+                <div id="SurveillancePolesContainer" class="mb-3">
+                    @for (int p = 0; p < Model.SurveillancePoles.Count; p++)
+                    {
+                        <div class="card mb-2 pole-block" data-type="Surveillance" data-index="@p">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap">
+                                    <strong>Pole #@(p + 1)</strong>
+                                    <button type="button" class="remove-pole btn btn-link text-danger">Remove Pole</button>
+                                </div>
+                                <div class="cantilevers-container mb-2">
+                                    @for (int c = 0; c < Model.SurveillancePoles[p].Cantilevers.Count; c++)
+                                    {
+                                        <div class="d-flex align-items-center mb-2 cantilever-block flex-wrap" data-cindex="@c" style="flex-wrap:wrap;">
+                                            <select name="SurveillancePoles[@p].Cantilevers[@c].Length" class="form-select me-2 mb-2 mb-md-0" style="max-width:120px;">
+                                                <option value="">Select Length</option>
+                                                <option value="1 Meter" selected="@(Model.SurveillancePoles[p].Cantilevers[c].Length == "1 Meter")">1 Meter</option>
+                                                <option value="2 Meter" selected="@(Model.SurveillancePoles[p].Cantilevers[c].Length == "2 Meter")">2 Meter</option>
+                                                <option value="3 Meter" selected="@(Model.SurveillancePoles[p].Cantilevers[c].Length == "3 Meter")">3 Meter</option>
+                                                <option value="4 Meter" selected="@(Model.SurveillancePoles[p].Cantilevers[c].Length == "4 Meter")">4 Meter</option>
+                                            </select>
+                                            <div class="d-flex align-items-center mb-2 mb-md-0">
+                                                <button type="button" class="qty-decrement btn btn-danger btn-sm" data-qty-input-name="SurveillancePoles[@p].Cantilevers[@c].Quantity">-</button>
+                                                <input type="number" name="SurveillancePoles[@p].Cantilevers[@c].Quantity" class="mx-2 form-control text-center" value="@Model.SurveillancePoles[p].Cantilevers[c].Quantity" min="1" style="max-width:80px;" />
+                                                <button type="button" class="qty-increment btn btn-success btn-sm" data-qty-input-name="SurveillancePoles[@p].Cantilevers[@c].Quantity">+</button>
+                                            </div>
+                                            <div class="w-100 d-block d-md-none"></div>
+                                            <button type="button" class="remove-cantilever btn btn-link text-danger ms-2 mt-2 mt-md-0">Remove</button>
+                                        </div>
+                                    }
+                                </div>
+                                <div>
+                                    <button type="button" class="add-cantilever btn btn-outline-primary btn-sm">Add Cantilever</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Surveillance Images</label>
+                    <input type="file" name="SurveillanceDept.Images" multiple class="form-control" accept="image/*" capture="environment" />
+                    <button type="button" id="captureSurveillanceImage" class="btn btn-primary btn-sm mt-2">Capture Image</button>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Surveillance Remarks</label>
+                    <textarea name="SurveillanceDept.Remarks" rows="2" class="form-control">@Model.SurveillanceDept.Remarks</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALPR Pole Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                    <h4 class="h6">ALPR Pole</h4>
+                    <div>
+                        <span>Total:</span>
+                        <span id="ALPRTotal" class="fw-bold">@Model.ALPRPoles.Count.ToString("D2")</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap">
+                    <label class="form-label">Number of Poles</label>
+                    <button type="button" id="addALPRPole" class="btn btn-primary btn-sm">Add Pole</button>
+                </div>
+                <div id="ALPRPolesContainer" class="mb-3">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ALPR Images</label>
+                    <input type="file" name="ALPRDept.Images" multiple class="form-control" accept="image/*" capture="environment" />
+                    <button type="button" id="captureALPRImage" class="btn btn-primary btn-sm mt-2">Capture Image</button>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">ALPR Remarks</label>
+                    <textarea name="ALPRDept.Remarks" rows="2" class="form-control">@Model.ALPRDept.Remarks</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Traffic Pole Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                    <h4 class="h6">Traffic Pole</h4>
+                    <div>
+                        <span>Total:</span>
+                        <span id="TrafficTotal" class="fw-bold">@Model.TrafficPoles.Count.ToString("D2")</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap">
+                    <label class="form-label">Number of Poles</label>
+                    <button type="button" id="addTrafficPole" class="btn btn-primary btn-sm">Add Pole</button>
+                </div>
+                <div id="TrafficPolesContainer" class="mb-3">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Traffic Images</label>
+                    <input type="file" name="TrafficDept.Images" multiple class="form-control" accept="image/*" capture="environment" />
+                    <button type="button" id="captureTrafficImage" class="btn btn-primary btn-sm mt-2">Capture Image</button>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Traffic Remarks</label>
+                    <textarea name="TrafficDept.Remarks" rows="2" class="form-control">@Model.TrafficDept.Remarks</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gantry Details -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="h5 mb-3">Gantry Details</h3>
+                <div class="d-flex align-items-center mb-3">
+                    <button type="button" data-target="GantryQuantity" class="qty-decrement btn btn-danger btn-sm">-</button>
+                    <input type="number" id="GantryQuantity" name="Gantry.Quantity" class="mx-2 form-control text-center" value="@Model.Gantry.Quantity" min="0" style="max-width:80px;" />
+                    <button type="button" data-target="GantryQuantity" class="qty-increment btn btn-success btn-sm">+</button>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Gantry Images</label>
+                    <input type="file" name="Gantry.Images" multiple accept="image/*" capture="environment" />
+                    <button type="button" id="captureGantryImage" class="btn btn-primary btn-sm mt-2">Capture Image</button>
+                </div>
+                <div>
+                    <label class="form-label">Gantry Remarks</label>
+                    <textarea name="Gantry.Remarks" rows="2" class="form-control">@Model.Gantry.Remarks</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Distance between poles (meters)</label>
+            <textarea name="Distance" rows="2" class="form-control">@Model.Distance</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Is permission required?</label>
+            <div class="d-flex gap-3 mt-2 flex-wrap">
+                <label class="form-check-label"><input type="radio" class="form-check-input" name="PermissionRequired" value="yes" @(Model.PermissionRequired == "yes" ? "checked" : "") /> Yes</label>
+                <label class="form-check-label"><input type="radio" class="form-check-input" name="PermissionRequired" value="no" @(Model.PermissionRequired == "no" ? "checked" : "") /> No</label>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary px-4 py-2">Save & Upload</button>
+        </div>
+    </form>
+
+    @* Survey Navigation Buttons *@
+    @await Html.PartialAsync("_SurveyNavigation", "PoleInfrastructure")
+</div>
+
+@section Scripts {
+    <script src="~/js/poleInfrastructure.js"></script>
+}

@@ -1,0 +1,509 @@
+@model AnalyticaDocs.Models.SurveysListViewModel
+@{
+    ViewData["Title"] = "Surveys";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .surveys-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .surveys-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .surveys-title h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    .surveys-title-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .btn-primary-custom:hover {
+        background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        color: white;
+    }
+
+    .btn-secondary-custom {
+        background: white;
+        color: #4f46e5;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        border: 2px solid #4f46e5;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .btn-secondary-custom:hover {
+        background: #4f46e5;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .status-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 0.5rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .status-tab {
+        flex: 1;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #64748b;
+        font-weight: 600;
+        transition: all 0.2s;
+        text-align: center;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .status-tab:hover {
+        background: #f1f5f9;
+        color: #1e293b;
+    }
+
+    .status-tab.active {
+        background: #4f46e5;
+        color: white;
+    }
+
+    .status-tab .count {
+        background: rgba(0, 0, 0, 0.1);
+        padding: 0.25rem 0.625rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+    }
+
+    .status-tab.active .count {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .surveys-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .survey-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .survey-card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+        border-color: #4f46e5;
+    }
+
+    .survey-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .survey-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+    }
+
+    .survey-meta {
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .survey-status-badge {
+        padding: 0.375rem 0.875rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: lowercase;
+    }
+
+    .survey-status-badge.ongoing {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .survey-status-badge.completed {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .survey-status-badge.missed {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .survey-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .survey-detail-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .survey-detail-row i {
+        width: 16px;
+        text-align: center;
+    }
+
+    .survey-progress {
+        margin-top: 1rem;
+    }
+
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .progress-bar-container {
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+        transition: width 0.3s;
+        border-radius: 4px;
+    }
+
+    .progress-bar-fill.completed {
+        background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    }
+
+    .progress-bar-fill.missed {
+        background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+    }
+
+    .survey-footer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .team-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .team-avatars {
+        display: flex;
+        margin-left: 0.5rem;
+    }
+
+    .team-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: 2px solid white;
+        margin-left: -8px;
+    }
+
+    .team-avatar:first-child {
+        margin-left: 0;
+    }
+
+    .survey-action-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .survey-action-btn.view {
+        background: #f3f4f6;
+        color: #1e293b;
+    }
+
+    .survey-action-btn.view:hover {
+        background: #4f46e5;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+        color: #64748b;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #94a3b8;
+    }
+
+    .priority-badge {
+        display: inline-block;
+        padding: 0.25rem 0.625rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .priority-badge.high {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .priority-badge.medium {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .priority-badge.low {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+</style>
+
+<div class="surveys-header">
+    <div class="surveys-title">
+        <div class="surveys-title-icon">
+            <i class="bi bi-clipboard-data"></i>
+        </div>
+        <h1>Survey Dashboard</h1>
+    </div>
+    <div class="action-buttons">
+        <a href="@Url.Action("StartNewSurvey", "Surveys")" class="btn-primary-custom">
+            <i class="bi bi-plus-circle-fill"></i>
+            Start New Survey
+        </a>
+        @if (Model.IsSuperAdmin)
+        {
+            <a href="@Url.Action("Index", "SurveyAssignment")" class="btn-secondary-custom">
+                <i class="bi bi-list-check"></i>
+                Manage Assignments
+            </a>
+        }
+    </div>
+</div>
+
+<!-- Status Tabs -->
+<div class="status-tabs">
+    <a href="@Url.Action("Index", new { filter = "Ongoing" })" 
+       class="status-tab @(Model.CurrentFilter == "Ongoing" ? "active" : "")">
+        Ongoing
+        <span class="count">@Model.OngoingCount</span>
+    </a>
+    <a href="@Url.Action("Index", new { filter = "Completed" })" 
+       class="status-tab @(Model.CurrentFilter == "Completed" ? "active" : "")">
+        Completed
+        <span class="count">@Model.CompletedCount</span>
+    </a>
+    <a href="@Url.Action("Index", new { filter = "Missed" })" 
+       class="status-tab @(Model.CurrentFilter == "Missed" ? "active" : "")">
+        Missed
+        <span class="count">@Model.MissedCount</span>
+    </a>
+</div>
+
+<!-- Surveys Grid -->
+@if (Model.Surveys.Any())
+{
+    <div class="surveys-grid">
+        @foreach (var survey in Model.Surveys)
+        {
+            <div class="survey-card">
+                <div class="survey-card-header">
+                    <div>
+                        <div class="survey-title">@survey.SurveyNumber</div>
+                        <div class="survey-meta">
+                            Created: @survey.CreatedDate.ToString("MMM dd, yyyy")
+                        </div>
+                    </div>
+                    <span class="survey-status-badge @survey.DisplayStatus.ToLower()">
+                        @survey.DisplayStatus
+                    </span>
+                </div>
+
+                <div class="survey-details">
+                    @if (survey.DueDate.HasValue)
+                    {
+                        <div class="survey-detail-row">
+                            <i class="bi bi-calendar-event"></i>
+                            <span>Due: @survey.DueDate.Value.ToString("MMM dd, yyyy")</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(survey.Priority))
+                    {
+                        <div class="survey-detail-row">
+                            <i class="bi bi-flag-fill"></i>
+                            <span class="priority-badge @survey.Priority.ToLower()">@survey.Priority Priority</span>
+                        </div>
+                    }
+                    @if (survey.TeamMemberCount > 0)
+                    {
+                        <div class="survey-detail-row">
+                            <i class="bi bi-people-fill"></i>
+                            <span>Team: @survey.TeamMemberCount member@(survey.TeamMemberCount != 1 ? "s" : "")</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="survey-progress">
+                    <div class="progress-label">
+                        <span>Progress</span>
+                        <span>@survey.CompletedSteps/@survey.TotalSteps steps</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill @survey.DisplayStatus.ToLower()" 
+                             style="width: @survey.ProgressPercentage%"></div>
+                    </div>
+                </div>
+
+                <div class="survey-footer">
+                    <div class="team-info">
+                        @if (survey.IsTeamMember)
+                        {
+                            <i class="bi bi-person-check-fill text-success"></i>
+                            <span>You're in the team</span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-person-fill"></i>
+                            <span>By: @survey.CreatedBy</span>
+                        }
+                    </div>
+                    <a href="@Url.Action("Details", "Surveys", new { id = survey.Id })" class="survey-action-btn view">
+                        <i class="bi bi-arrow-right-circle"></i>
+                        View Details
+                    </a>
+                        @{
+                            var sessionUserId = Context.Session.GetString("UserID") ?? "";
+                        }
+                        @if (survey.Status.ToLower() != "completed" && survey.CreatedBy == sessionUserId)
+                        {
+                            <a href="@Url.Action("ResumeSurvey", "Surveys", new { id = survey.Id })" class="survey-action-btn view" style="background:#e0f7fa;color:#00796b;">
+                                <i class="bi bi-play-circle"></i>
+                                Resume
+                            </a>
+                            <a href="@Url.Action("EditSurvey", "Surveys", new { id = survey.Id })" class="survey-action-btn view" style="background:#fff3e0;color:#e65100;">
+                                <i class="bi bi-pencil-square"></i>
+                                Edit
+                            </a>
+                            <a href="@Url.Action("DeleteSurvey", "Surveys", new { id = survey.Id })" class="survey-action-btn view" style="background:#ffebee;color:#c62828;" onclick="return confirm('Are you sure you want to delete this survey?');">
+                                <i class="bi bi-trash"></i>
+                                Delete
+                            </a>
+                        }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        <h3>No @Model.CurrentFilter Surveys</h3>
+        <p>@(Model.CurrentFilter == "Ongoing" ? "Start a new survey to get started!" : 
+           Model.CurrentFilter == "Completed" ? "No surveys have been completed yet." : 
+           "No surveys have missed their deadline.")</p>
+    </div>
+}

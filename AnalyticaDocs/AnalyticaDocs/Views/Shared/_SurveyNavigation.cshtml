@@ -1,0 +1,136 @@
+@* Current form name *@
+@model string
+@inject AnalyticaDocs.Repo.ISurveyNavigation SurveyNavigation
+
+@{
+    var currentForm = Model ?? "GeneralInfo";
+    var hasPrevious = SurveyNavigation.HasPrevious(currentForm);
+    var hasNext = SurveyNavigation.HasNext(currentForm);
+    var previousRoute = SurveyNavigation.GetPreviousFormRoute(currentForm);
+    var nextRoute = SurveyNavigation.GetNextFormRoute(currentForm);
+    var currentIndex = SurveyNavigation.GetFormIndex(currentForm) + 1;
+    var totalForms = SurveyNavigation.GetTotalForms();
+}
+
+<style>
+    .survey-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 0;
+        margin-top: 2rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-previous {
+        background-color: #f3f4f6;
+        color: #374151;
+    }
+
+    .btn-previous:hover {
+        background-color: #e5e7eb;
+        color: #1f2937;
+        transform: translateX(-2px);
+    }
+
+    .btn-previous:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-next {
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        color: white;
+    }
+
+    .btn-next:hover {
+        background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+        transform: translateX(2px);
+        color: white;
+    }
+
+    .btn-next:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        color: white;
+    }
+
+    .btn-submit:hover {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        transform: translateX(2px);
+        color: white;
+    }
+
+    .form-progress {
+        font-size: 0.875rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .survey-navigation {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-progress {
+            order: -1;
+        }
+    }
+</style>
+
+<div class="survey-navigation">
+    @if (hasPrevious)
+    {
+        <a href="@previousRoute" class="nav-btn btn-previous">
+            <i class="bi bi-arrow-left"></i>
+            Previous
+        </a>
+    }
+    else
+    {
+        <button type="button" class="nav-btn btn-previous" disabled>
+            <i class="bi bi-arrow-left"></i>
+            Previous
+        </button>
+    }
+
+    <span class="form-progress">
+        Step @currentIndex of @totalForms
+    </span>
+
+    @if (hasNext)
+    {
+        <a href="@nextRoute" class="nav-btn btn-next">
+            Next
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    }
+    else
+    {
+        <button type="submit" class="nav-btn btn-submit">
+            Submit Survey
+            <i class="bi bi-check-circle"></i>
+        </button>
+    }
+</div>

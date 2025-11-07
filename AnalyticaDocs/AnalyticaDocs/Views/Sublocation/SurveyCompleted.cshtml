@@ -1,0 +1,85 @@
+@model SurveyCompletionViewModel
+
+@{
+    ViewData["Title"] = "Survey Completed - Survey App";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="py-5">
+                        <i class="fas fa-check-circle fa-5x text-success mb-4"></i>
+                        <h2 class="text-success mb-3">Survey Successfully Completed!</h2>
+                        <p class="lead text-muted mb-4">
+                            Survey "@Model.SurveyName" has been finalized and is now complete.
+                        </p>
+
+                        <!-- Completion Summary -->
+                        <div class="row mb-4">
+                            <div class="col-md-8 offset-md-2">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Final Summary</h5>
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <h3 class="text-primary">@Model.TotalSublocations</h3>
+                                                <small class="text-muted">Sublocations</small>
+                                            </div>
+                                            <div class="col-4">
+                                                <h3 class="text-success">@Model.TotalDevices</h3>
+                                                <small class="text-muted">Devices Surveyed</small>
+                                            </div>
+                                            <div class="col-4">
+                                                <h3 class="text-info">@DateTime.Now.ToString("MM/dd/yyyy")</h3>
+                                                <small class="text-muted">Completion Date</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="btn-group mb-4" role="group">
+                            <a href="@Url.Action("GenerateReport", new { surveyId = Model.SurveyId })" class="btn btn-success btn-lg">
+                                <i class="fas fa-download"></i> Download Final Report
+                            </a>
+                            <a href="@Url.Action("List", "Surveys")" class="btn btn-primary btn-lg">
+                                <i class="fas fa-list"></i> View All Surveys
+                            </a>
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-home"></i> Return to Dashboard
+                            </a>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    <strong>What's Next?</strong><br>
+                                    Your survey data has been saved and the final Excel report is ready for download. 
+                                    You can access this survey anytime from the Surveys list to view or regenerate reports.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Add some celebration effects
+            setTimeout(function() {
+                $('.fa-check-circle').addClass('animate__animated animate__pulse');
+            }, 500);
+        });
+    </script>
+}

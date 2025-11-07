@@ -1,0 +1,312 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var userName = Context.Session.GetString("UserName") ?? "User";
+    var userId = Context.Session.GetString("UserID") ?? "";
+    var userRole = Context.Session.GetString("RoleId") ?? "";
+    var isSuperAdmin = userRole == "100";
+    var isAdmin = userRole == "101";
+    var userInitials = userName.Length >= 2 ? userName.Substring(0, 2).ToUpper() : userName.ToUpper();
+    var roleDisplay = isSuperAdmin ? "Super Admin" : (isAdmin ? "Administrator" : "User");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>@ViewData["Title"] - VL Access Survey</title>
+    
+    <link rel="icon" type="image/x-icon" href="~/img/favicon/favicon.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core Styles -->
+    @await Html.PartialAsync("Sections/_Styles")
+    
+    <!-- Sidebar Layout CSS -->
+    <link rel="stylesheet" href="~/css/sidebar-layout.css">
+    
+    <!-- Mobile Responsive CSS -->
+    <link rel="stylesheet" href="~/css/mobile-responsive.css">
+    
+    <!-- Mobile-First Modern UI -->
+    <link rel="stylesheet" href="~/css/mobile-first.css">
+    
+    @RenderSection("Styles", required: false)
+    @RenderSection("VendorStyles", required: false)
+    @RenderSection("PageStyles", required: false)
+    
+    @await Html.PartialAsync("Sections/_ScriptsIncludes")
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <img src="~/img/icons/vlaccess_logo copy.png" alt="Logo">
+                <span>Survey</span>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="@Url.Action("Index", "Home")" class="sidebar-menu-link active">
+                        <i class="bi bi-speedometer2"></i>
+                        <span class="sidebar-menu-text">Dashboard</span>
+                    </a>
+                </li>
+                
+                @* @if (isSuperAdmin)
+                {
+                    <li class="sidebar-menu-item">
+                        <a href="@Url.Action("Index", "SurveyAssignment")" class="sidebar-menu-link">
+                            <i class="bi bi-clipboard-check"></i>
+                            <span class="sidebar-menu-text">Survey Assignment</span>
+                        </a>
+                    </li>
+                } *@
+                
+                <li class="sidebar-menu-item">
+                    <a href="@Url.Action("Index", "Surveys")" class="sidebar-menu-link">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <span class="sidebar-menu-text">Surveys</span>
+                    </a>
+                </li>
+                
+                @if (isSuperAdmin || isAdmin)
+                {
+                    <li class="sidebar-menu-item">
+                        <a href="@Url.Action("Index", "Users")" class="sidebar-menu-link">
+                            <i class="bi bi-people"></i>
+                            <span class="sidebar-menu-text">Users</span>
+                        </a>
+                    </li>
+                }
+                
+                <li class="sidebar-menu-item">
+                    <a href="#" class="sidebar-menu-link">
+                        <i class="bi bi-bar-chart"></i>
+                        <span class="sidebar-menu-text">Reports</span>
+                    </a>
+                </li>
+                
+                @if (isSuperAdmin || isAdmin)
+                {
+                    <li class="sidebar-menu-item">
+                        <a href="@Url.Action("Index", "DeviceModules")" class="sidebar-menu-link">
+                            <i class="bi bi-cpu"></i>
+                            <span class="sidebar-menu-text">Device Modules</span>
+                        </a>
+                    </li>
+                    
+                    <li class="sidebar-menu-item">
+                        <a href="@Url.Action("Index", "Devices")" class="sidebar-menu-link">
+                            <i class="bi bi-hdd"></i>
+                            <span class="sidebar-menu-text">Devices</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-menu-item">
+                        <a href="@Url.Action("Index", "NoticeBoard")" class="sidebar-menu-link">
+                            <i class="bi bi-bell"></i>
+                            <span class="sidebar-menu-text">Notice Board</span>
+                        </a>
+                    </li>
+                }
+                
+                <li class="sidebar-menu-item">
+                    <a href="#" class="sidebar-menu-link">
+                        <i class="bi bi-chat-dots"></i>
+                        <span class="sidebar-menu-text">Message</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <a href="@Url.Action("Index", "UserLogin")" class="sidebar-logout">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-title">
+                    <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h1>VL Access Survey</h1>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Notification Bell -->
+                    <button class="notification-bell">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    
+                    <!-- User Profile Dropdown -->
+                    <div class="user-profile" id="userProfile">
+                        <button class="user-profile-btn" onclick="toggleUserDropdown()">
+                            <div class="user-avatar">@userInitials</div>
+                            <div class="user-info">
+                                <span class="user-name">@userName</span>
+                                <span class="user-role-text">@roleDisplay</span>
+                            </div>
+                            <i class="bi bi-chevron-down user-dropdown-icon"></i>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div class="user-dropdown-menu">
+                            <div class="user-dropdown-header">
+                                <div class="signed-in-text">Signed in as</div>
+                                <div class="user-name-display">@userName</div>
+                            </div>
+                            <div class="user-dropdown-body">
+                                <a href="#" class="user-dropdown-item">
+                                    <i class="bi bi-person"></i>
+                                    <span>Your Profile</span>
+                                </a>
+                                <a href="#" class="user-dropdown-item" onclick="showPasswordModal(); return false;">
+                                    <i class="bi bi-gear"></i>
+                                    <span>Settings</span>
+                                </a>
+                                <a href="@Url.Action("Index", "UserLogin")" class="user-dropdown-item sign-out">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    <span>Sign Out</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="content-area">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    
+    <!-- Core Scripts -->
+    @await Html.PartialAsync("Sections/_Scripts")
+    
+    @RenderSection("VendorScripts", required: false)
+    
+    <script src='~/js/main.js'></script>
+    
+    <!-- Mobile Enhancements -->
+    <script src='~/js/mobile-enhancements.js'></script>
+    
+    @RenderSection("PageScripts", required: false)
+    
+    <!-- Sidebar & Dropdown Script -->
+    <script>
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('show');
+            
+            // Prevent body scroll when sidebar is open
+            if (sidebar.classList.contains('mobile-open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Close sidebar
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.remove('mobile-open');
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+        
+        // Close sidebar when clicking on a menu link (mobile)
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuLinks = document.querySelectorAll('.sidebar-menu-link');
+            
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    // Only close sidebar on mobile
+                    if (window.innerWidth <= 768) {
+                        closeSidebar();
+                    }
+                });
+            });
+        });
+        
+        // Toggle user dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userProfile').classList.toggle('show');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userProfile = document.getElementById('userProfile');
+            if (!userProfile.contains(event.target)) {
+                userProfile.classList.remove('show');
+            }
+        });
+        
+        // Set active menu item based on current URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const menuLinks = document.querySelectorAll('.sidebar-menu-link');
+            
+            menuLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Close sidebar on window resize if switching to desktop view
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeSidebar();
+            }
+        });
+        
+        // Handle escape key to close sidebar
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeSidebar();
+                document.getElementById('userProfile').classList.remove('show');
+            }
+        });
+    </script>
+    
+    <!-- Include DataTables CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.5/js/dataTables.bootstrap5.min.js"></script>
+    
+    <script>
+        $(document).ready(function () {
+            $('#searchDataTable').DataTable({pageLength: 50});
+        });
+    </script>
+    
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <partial name="_ValidationScriptsPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+    @await Html.PartialAsync("_ChangePasswordModal")
+    @await Html.PartialAsync("_BackConfirmModal")
+</body>
+</html>

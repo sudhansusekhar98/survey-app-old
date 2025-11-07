@@ -1,0 +1,221 @@
+/* Survey Assignment - Team Assignment Styles */
+
+/* Page Background and Layout */
+body {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+}
+
+.container {
+    background-color: #ffffff;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e0e6ed;
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    background-color: #ffffff !important;
+    border: 1px solid #ced4da !important;
+    color: #495057 !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff !important;
+    border-color: #007bff !important;
+    color: #495057 !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* Form Labels and Text */
+.form-label {
+    color: #495057 !important;
+    font-weight: 600;
+}
+
+.form-text {
+    color: #6c757d !important;
+}
+
+/* Textarea */
+textarea.form-control {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+    border: 1px solid #ced4da !important;
+}
+
+/* Progress Steps */
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.progress-steps::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e0e6ed;
+    z-index: 1;
+}
+
+.step {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e0e6ed;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 8px auto;
+    font-size: 14px;
+}
+
+.step-label {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.step.completed .step-number {
+    background: #28a745;
+    color: white;
+}
+
+.step.completed .step-label {
+    color: #28a745;
+}
+
+.step.active .step-number {
+    background: #007bff;
+    color: white;
+}
+
+.step.active .step-label {
+    color: #007bff;
+    font-weight: 600;
+}
+
+/* Required Field Indicator */
+.required::after {
+    content: " *";
+    color: #dc3545;
+}
+
+/* Member Badge */
+.member-badge {
+    background: #e8f5e8;
+    border: 1px solid #c3e6c3;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #155724 !important;
+}
+
+/* Text Elements */
+h5, h6, p, small, .text-muted {
+    color: #333333 !important;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Button Styles */
+.btn {
+    color: #ffffff !important;
+}
+
+.btn-secondary {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+.btn-primary {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+/* User Selection */
+.user-selection {
+    position: relative;
+}
+
+.user-card {
+    display: block;
+    padding: 12px;
+    border: 2px solid #e0e6ed;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #ffffff !important;
+    color: #333333 !important;
+}
+
+.user-card:hover {
+    border-color: #007bff;
+    background: #f8f9fa !important;
+    color: #333333 !important;
+}
+
+.form-check-input:checked + .user-card {
+    border-color: #007bff;
+    background: #e7f3ff !important;
+    color: #333333 !important;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #2c3e50 !important;
+    margin-bottom: 4px;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #6c757d !important;
+}
+
+.form-check-input {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .progress-steps {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .progress-steps::before {
+        display: none;
+    }
+    
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .step-number {
+        margin: 0;
+    }
+}

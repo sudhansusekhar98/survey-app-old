@@ -1,0 +1,114 @@
+@model AnalyticaDocs.Models.DeviceModulesModel.DeviceModuleModel
+@{
+    ViewData["Title"] = "Device Module Details";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/device-modules-form.css" asp-append-version="true" />
+
+<div class="device-module-form-container">
+    <div class="form-header">
+        <a asp-action="Index" class="back-button">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+        <h1 class="form-title">
+            <i class="bi bi-eye"></i>
+            Device Module Details
+        </h1>
+        <p class="form-subtitle">View complete module information</p>
+    </div>
+
+    <div class="form-card">
+        <div class="details-header">
+            <h2>@Model.ModuleName</h2>
+            @if (Model.IsActive)
+            {
+                <span class="badge badge-active">
+                    <i class="bi bi-check-circle"></i> Active
+                </span>
+            }
+            else
+            {
+                <span class="badge badge-inactive">
+                    <i class="bi bi-x-circle"></i> Inactive
+                </span>
+            }
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="bi bi-hash"></i>
+                </div>
+                <div class="detail-content">
+                    <span class="detail-label">Module ID</span>
+                    <span class="detail-value">#@Model.Id</span>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="bi bi-file-text"></i>
+                </div>
+                <div class="detail-content">
+                    <span class="detail-label">Description</span>
+                    <span class="detail-value">@(string.IsNullOrEmpty(Model.Description) ? "N/A" : Model.Description)</span>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div class="detail-content">
+                    <span class="detail-label">Created By</span>
+                    <span class="detail-value">@Model.CreatedBy</span>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="bi bi-calendar"></i>
+                </div>
+                <div class="detail-content">
+                    <span class="detail-label">Created Date</span>
+                    <span class="detail-value">@Model.CreatedDate?.ToString("MMMM dd, yyyy hh:mm tt")</span>
+                </div>
+            </div>
+
+            @if (Model.ModifiedDate.HasValue)
+            {
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label">Modified By</span>
+                        <span class="detail-value">@Model.ModifiedBy</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label">Modified Date</span>
+                        <span class="detail-value">@Model.ModifiedDate.Value.ToString("MMMM dd, yyyy hh:mm tt")</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn-cancel">
+                <i class="bi bi-arrow-left"></i>
+                Back to List
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-submit">
+                <i class="bi bi-pencil"></i>
+                Edit Module
+            </a>
+        </div>
+    </div>
+</div>

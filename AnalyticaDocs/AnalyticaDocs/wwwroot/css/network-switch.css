@@ -1,0 +1,541 @@
+/* Network Switch Styling */
+.network-switch-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 2rem;
+}
+
+.network-switch-container {
+    background-color: #ffffff;
+    /* padding: 3rem; */
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.network-switch-container h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.network-switch-container .subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+/* Switch Card */
+.switch-card {
+    position: relative;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 2rem;
+}
+
+.switch-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Remove Switch Button */
+.remove-switch-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 10;
+    padding: 0.5rem;
+    color: #9ca3af;
+    border-radius: 9999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.remove-switch-btn:hover:not(:disabled) {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.remove-switch-btn:disabled {
+    color: #d1d5db;
+    cursor: not-allowed;
+}
+
+.remove-switch-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Port Section */
+.port-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.port-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.port-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.quantity-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: #ffffff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.quantity-btn-decrement {
+    background-color: #ef4444;
+}
+
+.quantity-btn-decrement:hover:not(:disabled) {
+    background-color: #dc2626;
+}
+
+.quantity-btn-decrement:disabled {
+    background-color: #fecaca;
+    cursor: not-allowed;
+}
+
+.quantity-btn-increment {
+    background-color: #22c55e;
+}
+
+.quantity-btn-increment:hover:not(:disabled) {
+    background-color: #16a34a;
+}
+
+.quantity-btn-increment:disabled {
+    background-color: #bbf7d0;
+    cursor: not-allowed;
+}
+
+.quantity-display {
+    color: #1f2937;
+    font-weight: 500;
+    width: 2rem;
+    text-align: center;
+}
+
+.quantity-display.disabled {
+    color: #9ca3af;
+}
+
+/* Remarks Field */
+.remarks-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.remarks-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.remarks-textarea {
+    display: block;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    resize: vertical;
+}
+
+.remarks-textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Custom Port Card */
+.custom-port-card {
+    position: relative;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background-color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.remove-port-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem;
+    color: #9ca3af;
+    border-radius: 9999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.remove-port-btn:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.remove-port-btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.custom-port-input {
+    display: block;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.custom-port-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Add Port Button */
+.add-port-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    border: 1px dashed #d1d5db;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    color: #374151;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 0;
+}
+
+.add-port-btn:hover {
+    background-color: #f9fafb;
+}
+
+.add-port-btn svg {
+    margin-right: 0.5rem;
+}
+
+/* Add Switch Button */
+.add-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    color: #ffffff;
+    background: linear-gradient(to right, #6366f1, #8b5cf6);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.add-switch-btn:hover {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+}
+
+.add-switch-btn svg {
+    margin-right: 0.5rem;
+}
+
+/* Submit Section */
+.submit-section {
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.submit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    color: #ffffff;
+    background: linear-gradient(to right, #6366f1, #8b5cf6);
+    cursor: pointer;
+    transition: all 0.2s;
+    transform: scale(1);
+}
+
+.submit-button:hover:not(:disabled) {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    transform: scale(1.05);
+}
+
+.submit-button:disabled {
+    background: linear-gradient(to right, #9ca3af, #6b7280);
+    cursor: not-allowed;
+}
+
+.submit-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #6366f1;
+}
+
+/* Alert Messages */
+.alert {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.alert-icon {
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+}
+
+.alert-success .alert-icon {
+    color: #22c55e;
+}
+
+.alert-error .alert-icon {
+    color: #ef4444;
+}
+
+/* Overall Remarks */
+.overall-remarks {
+    margin-top: 1.5rem;
+}
+
+.overall-remarks-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.overall-remarks-textarea {
+    display: block;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    resize: vertical;
+}
+
+.overall-remarks-textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .network-switch-wrapper {
+        padding: 1.5rem;
+    }
+
+    .network-switch-container {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .network-switch-wrapper {
+        padding: 1rem;
+    }
+
+    .network-switch-container {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    .network-switch-container h2 {
+        font-size: 1.25rem;
+    }
+
+    .network-switch-container .subtitle {
+        font-size: 0.8125rem;
+    }
+
+    .switch-card {
+        padding: 0.875rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .port-section {
+        gap: 0.875rem;
+    }
+
+    .port-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .quantity-btn {
+        width: 1.625rem;
+        height: 1.625rem;
+        font-size: 1rem;
+    }
+
+    .add-switch-btn,
+    .submit-button {
+        width: 100%;
+        padding: 0.75rem 1.25rem;
+    }
+
+    .add-port-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .submit-section {
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .network-switch-wrapper {
+        padding: 0.75rem;
+    }
+
+    .network-switch-container {
+        padding: 1rem;
+    }
+
+    .network-switch-container h2 {
+        font-size: 1.125rem;
+    }
+
+    .switch-card {
+        padding: 0.75rem;
+    }
+
+    .custom-port-card {
+        padding: 0.875rem;
+    }
+
+    .port-label,
+    .remarks-label,
+    .overall-remarks-label {
+        font-size: 0.8125rem;
+    }
+
+    .quantity-btn {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.9375rem;
+    }
+
+    .quantity-display {
+        width: 1.75rem;
+        font-size: 0.9375rem;
+    }
+
+    .remarks-textarea,
+    .custom-port-input,
+    .overall-remarks-textarea {
+        padding: 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .remove-switch-btn,
+    .remove-port-btn {
+        padding: 0.375rem;
+    }
+
+    .submit-button {
+        padding: 0.625rem 1rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .quantity-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .remove-switch-btn,
+    .remove-port-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .add-switch-btn,
+    .add-port-btn,
+    .submit-button {
+        min-height: 48px;
+    }
+
+    .remarks-textarea,
+    .custom-port-input,
+    .overall-remarks-textarea {
+        min-height: 44px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}

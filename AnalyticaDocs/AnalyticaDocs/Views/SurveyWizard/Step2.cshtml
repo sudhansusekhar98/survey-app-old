@@ -1,0 +1,142 @@
+
+@model AnalyticaDocs.Models.SurveyWizardViewModel
+@{
+    ViewBag.Title = "Step 2: Cable";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Step2", "SurveyWizard", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Cable</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div id="cables-container">
+            @for (int i = 0; i < Model.Cable.Cables.Count; i++)
+            {
+                <div class="cable-card" data-cable-index="@i">
+                    @if (i > 0)
+                    {
+                        <button type="button" class="delete-btn" onclick="removeCable(this)">Remove</button>
+                    }
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Cable.Cables[i].Cat6Outdoor, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Cable.Cables[i].Cat6Outdoor, new { @class = "form-control", type = "number", min = "0" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Cable.Cables[i].Cat6Indoor, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Cable.Cables[i].Cat6Indoor, new { @class = "form-control", type = "number", min = "0" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Cable.Cables[i].OFC, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Cable.Cables[i].OFC, new { @class = "form-control", type = "number", min = "0" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Cable.Cables[i].Remarks, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.Cable.Cables[i].Remarks, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="button" class="btn btn-default" onclick="addCable()">Add Cable</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Next" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        let cableIndex = @Model.Cable.Cables.Count;
+
+        function addCable() {
+            const container = document.getElementById('cables-container');
+
+            const cableHtml = `
+                <div class="cable-card" data-cable-index="${cableIndex}">
+                    <button type="button" class="delete-btn" onclick="removeCable(this)">Remove</button>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-2" for="Cable_Cables_${cableIndex}__Cat6Outdoor">Cat6Outdoor</label>
+                        <div class="col-md-10">
+                            <input class="form-control text-box single-line" id="Cable_Cables_${cableIndex}__Cat6Outdoor" name="Cable.Cables[${cableIndex}].Cat6Outdoor" type="number" value="" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-2" for="Cable_Cables_${cableIndex}__Cat6Indoor">Cat6Indoor</label>
+                        <div class="col-md-10">
+                            <input class="form-control text-box single-line" id="Cable_Cables_${cableIndex}__Cat6Indoor" name="Cable.Cables[${cableIndex}].Cat6Indoor" type="number" value="" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-2" for="Cable_Cables_${cableIndex}__OFC">OFC</label>
+                        <div class="col-md-10">
+                            <input class="form-control text-box single-line" id="Cable_Cables_${cableIndex}__OFC" name="Cable.Cables[${cableIndex}].OFC" type="number" value="" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-2" for="Cable_Cables_${cableIndex}__Remarks">Remarks</label>
+                        <div class="col-md-10">
+                            <textarea class="form-control" id="Cable_Cables_${cableIndex}__Remarks" name="Cable.Cables[${cableIndex}].Remarks"></textarea>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', cableHtml);
+            cableIndex++;
+        }
+
+        function removeCable(button) {
+            const card = button.closest('.cable-card');
+            card.remove();
+            reindexCables();
+        }
+
+        function reindexCables() {
+            const cards = document.querySelectorAll('.cable-card');
+            cards.forEach((card, index) => {
+                card.setAttribute('data-cable-index', index);
+
+                const inputs = card.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    const name = input.getAttribute('name');
+                    if (name) {
+                        const newName = name.replace(/Cables\[\d+\]/, `Cables[${index}]`);
+                        input.setAttribute('name', newName);
+                    }
+                });
+            });
+
+            cableIndex = cards.length;
+        }
+    </script>
+}

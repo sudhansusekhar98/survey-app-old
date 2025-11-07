@@ -1,0 +1,354 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.NetworkSwitchModel
+@{
+    ViewData["Title"] = "Network Switch Configuration";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/network-switch.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="network-switch-container">
+    <h2>Network Switch</h2>
+    <p class="subtitle">Configure and document network switch specifications.</p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <form asp-action="Index" method="post" enctype="multipart/form-data" id="network-switch-form">
+        <div id="switches-container">
+            @for (int i = 0; i < Model.Switches.Count; i++)
+            {
+                <div class="switch-card" data-switch-index="@i">
+                    <button type="button" class="remove-switch-btn" onclick="removeSwitch(@i)" data-can-remove="@(Model.Switches.Count > 1)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+
+                    <div class="switch-card-inner">
+                        <!-- Multi SFP -->
+                        <div class="port-section">
+                            <div class="port-header">
+                                <label class="port-label">Multi SFP</label>
+                                <div class="quantity-selector">
+                                    <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('multiSFP-@i')">-</button>
+                                    <span class="quantity-display" id="multiSFP-@i-display">@Model.Switches[i].MultiSFP.ToString("D2")</span>
+                                    <input type="hidden" name="Switches[@i].MultiSFP" id="multiSFP-@i" value="@Model.Switches[i].MultiSFP" />
+                                    <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('multiSFP-@i')">+</button>
+                                </div>
+                            </div>
+                            <div class="remarks-field">
+                                <label class="remarks-label">Remarks</label>
+                                <textarea name="Switches[@i].MultiSFPRemarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine">@Model.Switches[i].MultiSFPRemarks</textarea>
+                            </div>
+                        </div>
+
+                        <!-- 4 Port SFP -->
+                        <div class="port-section">
+                            <div class="port-header">
+                                <label class="port-label">4 Port SFP</label>
+                                <div class="quantity-selector">
+                                    <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('fourPortSFP-@i')">-</button>
+                                    <span class="quantity-display" id="fourPortSFP-@i-display">@Model.Switches[i].FourPortSFP.ToString("D2")</span>
+                                    <input type="hidden" name="Switches[@i].FourPortSFP" id="fourPortSFP-@i" value="@Model.Switches[i].FourPortSFP" />
+                                    <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('fourPortSFP-@i')">+</button>
+                                </div>
+                            </div>
+                            <div class="remarks-field">
+                                <label class="remarks-label">Remarks</label>
+                                <textarea name="Switches[@i].FourPortSFPRemarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine">@Model.Switches[i].FourPortSFPRemarks</textarea>
+                            </div>
+                        </div>
+
+                        <!-- 2 Port SFP -->
+                        <div class="port-section">
+                            <div class="port-header">
+                                <label class="port-label">2 Port SFP</label>
+                                <div class="quantity-selector">
+                                    <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('twoPortSFP-@i')">-</button>
+                                    <span class="quantity-display" id="twoPortSFP-@i-display">@Model.Switches[i].TwoPortSFP.ToString("D2")</span>
+                                    <input type="hidden" name="Switches[@i].TwoPortSFP" id="twoPortSFP-@i" value="@Model.Switches[i].TwoPortSFP" />
+                                    <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('twoPortSFP-@i')">+</button>
+                                </div>
+                            </div>
+                            <div class="remarks-field">
+                                <label class="remarks-label">Remarks</label>
+                                <textarea name="Switches[@i].TwoPortSFPRemarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine">@Model.Switches[i].TwoPortSFPRemarks</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Custom Ports Container -->
+                        <div id="custom-ports-@i">
+                            @if (Model.Switches[i].CustomPorts != null)
+                            {
+                                @for (int j = 0; j < Model.Switches[i].CustomPorts.Count; j++)
+                                {
+                                    <div class="custom-port-card" data-port-index="@j">
+                                        <button type="button" class="remove-port-btn" onclick="removeCustomPort(@i, @j)">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                        <input type="text" name="Switches[@i].CustomPorts[@j].Name" class="custom-port-input" placeholder="Port Name e.g., 6 Port SFP" value="@Model.Switches[i].CustomPorts[j].Name" />
+                                        <div class="port-header">
+                                            <label class="port-label">Quantity</label>
+                                            <div class="quantity-selector">
+                                                <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('customPort-@i-@j')">-</button>
+                                                <span class="quantity-display" id="customPort-@i-@j-display">@Model.Switches[i].CustomPorts[j].Quantity.ToString("D2")</span>
+                                                <input type="hidden" name="Switches[@i].CustomPorts[@j].Quantity" id="customPort-@i-@j" value="@Model.Switches[i].CustomPorts[j].Quantity" />
+                                                <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('customPort-@i-@j')">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="remarks-field">
+                                            <label class="remarks-label">Remarks</label>
+                                            <textarea name="Switches[@i].CustomPorts[@j].Remarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine">@Model.Switches[i].CustomPorts[j].Remarks</textarea>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                        <!-- Add Custom Port Button -->
+                        <button type="button" class="add-port-btn" onclick="addCustomPort(@i)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            Add New Port
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Add Switch Button -->
+        <div style="margin-top: 1.5rem;">
+            <button type="button" class="add-switch-btn" onclick="addSwitch()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Add Another Switch
+            </button>
+        </div>
+
+        <!-- Overall Remarks -->
+        <div class="overall-remarks">
+            <label class="overall-remarks-label">Overall Remarks</label>
+            <textarea name="OverallRemarks" class="overall-remarks-textarea" rows="3" placeholder="General notes about all network switches...">@Model.OverallRemarks</textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-section">
+            <button type="submit" class="submit-button">
+                <span>Save Configuration</span>
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+let switchCount = @Model.Switches.Count;
+
+// Quantity selector functions
+function incrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    const display = document.getElementById(inputId + '-display');
+    const currentValue = parseInt(input.value) || 0;
+    const newValue = currentValue + 1;
+    input.value = newValue;
+    display.textContent = String(newValue).padStart(2, '0');
+}
+
+function decrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    const display = document.getElementById(inputId + '-display');
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue > 0) {
+        const newValue = currentValue - 1;
+        input.value = newValue;
+        display.textContent = String(newValue).padStart(2, '0');
+    }
+}
+
+// Add custom port
+function addCustomPort(switchIndex) {
+    const container = document.getElementById('custom-ports-' + switchIndex);
+    const portCount = container.querySelectorAll('.custom-port-card').length;
+    const portId = 'customPort-' + switchIndex + '-' + portCount;
+    
+    const portHtml = `
+        <div class="custom-port-card" data-port-index="${portCount}">
+            <button type="button" class="remove-port-btn" onclick="removeCustomPort(${switchIndex}, ${portCount})">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </button>
+            <input type="text" name="Switches[${switchIndex}].CustomPorts[${portCount}].Name" class="custom-port-input" placeholder="Port Name e.g., 6 Port SFP" />
+            <div class="port-header">
+                <label class="port-label">Quantity</label>
+                <div class="quantity-selector">
+                    <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('${portId}')">-</button>
+                    <span class="quantity-display" id="${portId}-display">00</span>
+                    <input type="hidden" name="Switches[${switchIndex}].CustomPorts[${portCount}].Quantity" id="${portId}" value="0" />
+                    <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('${portId}')">+</button>
+                </div>
+            </div>
+            <div class="remarks-field">
+                <label class="remarks-label">Remarks</label>
+                <textarea name="Switches[${switchIndex}].CustomPorts[${portCount}].Remarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine"></textarea>
+            </div>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', portHtml);
+}
+
+// Remove custom port
+function removeCustomPort(switchIndex, portIndex) {
+    const container = document.getElementById('custom-ports-' + switchIndex);
+    const ports = container.querySelectorAll('.custom-port-card');
+    if (ports[portIndex]) {
+        ports[portIndex].remove();
+        
+        // Reindex remaining ports
+        container.querySelectorAll('.custom-port-card').forEach((port, newIndex) => {
+            port.setAttribute('data-port-index', newIndex);
+            // Update input names
+            const inputs = port.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                const name = input.getAttribute('name');
+                if (name) {
+                    const newName = name.replace(/CustomPorts\[\d+\]/, `CustomPorts[${newIndex}]`);
+                    input.setAttribute('name', newName);
+                }
+                const id = input.getAttribute('id');
+                if (id && id.startsWith('customPort-')) {
+                    const newId = `customPort-${switchIndex}-${newIndex}`;
+                    input.setAttribute('id', newId);
+                }
+            });
+            // Update display span
+            const display = port.querySelector('.quantity-display');
+            if (display && display.id.startsWith('customPort-')) {
+                display.id = `customPort-${switchIndex}-${newIndex}-display`;
+            }
+        });
+    }
+}
+
+// Add switch
+function addSwitch() {
+    const container = document.getElementById('switches-container');
+    const newIndex = switchCount++;
+    
+    const switchHtml = `
+        <div class="switch-card" data-switch-index="${newIndex}">
+            <button type="button" class="remove-switch-btn" onclick="removeSwitch(${newIndex})" data-can-remove="true">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </button>
+            <div class="switch-card-inner">
+                <div class="port-section">
+                    <div class="port-header">
+                        <label class="port-label">Multi SFP</label>
+                        <div class="quantity-selector">
+                            <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('multiSFP-${newIndex}')">-</button>
+                            <span class="quantity-display" id="multiSFP-${newIndex}-display">00</span>
+                            <input type="hidden" name="Switches[${newIndex}].MultiSFP" id="multiSFP-${newIndex}" value="0" />
+                            <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('multiSFP-${newIndex}')">+</button>
+                        </div>
+                    </div>
+                    <div class="remarks-field">
+                        <label class="remarks-label">Remarks</label>
+                        <textarea name="Switches[${newIndex}].MultiSFPRemarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine"></textarea>
+                    </div>
+                </div>
+                <div class="port-section">
+                    <div class="port-header">
+                        <label class="port-label">4 Port SFP</label>
+                        <div class="quantity-selector">
+                            <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('fourPortSFP-${newIndex}')">-</button>
+                            <span class="quantity-display" id="fourPortSFP-${newIndex}-display">00</span>
+                            <input type="hidden" name="Switches[${newIndex}].FourPortSFP" id="fourPortSFP-${newIndex}" value="0" />
+                            <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('fourPortSFP-${newIndex}')">+</button>
+                        </div>
+                    </div>
+                    <div class="remarks-field">
+                        <label class="remarks-label">Remarks</label>
+                        <textarea name="Switches[${newIndex}].FourPortSFPRemarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine"></textarea>
+                    </div>
+                </div>
+                <div class="port-section">
+                    <div class="port-header">
+                        <label class="port-label">2 Port SFP</label>
+                        <div class="quantity-selector">
+                            <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('twoPortSFP-${newIndex}')">-</button>
+                            <span class="quantity-display" id="twoPortSFP-${newIndex}-display">00</span>
+                            <input type="hidden" name="Switches[${newIndex}].TwoPortSFP" id="twoPortSFP-${newIndex}" value="0" />
+                            <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('twoPortSFP-${newIndex}')">+</button>
+                        </div>
+                    </div>
+                    <div class="remarks-field">
+                        <label class="remarks-label">Remarks</label>
+                        <textarea name="Switches[${newIndex}].TwoPortSFPRemarks" class="remarks-textarea" rows="2" placeholder="e.g., Working fine"></textarea>
+                    </div>
+                </div>
+                <div id="custom-ports-${newIndex}"></div>
+                <button type="button" class="add-port-btn" onclick="addCustomPort(${newIndex})">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Add New Port
+                </button>
+            </div>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', switchHtml);
+    updateRemoveButtons();
+}
+
+// Remove switch
+function removeSwitch(switchIndex) {
+    const switches = document.querySelectorAll('.switch-card');
+    if (switches.length > 1) {
+        switches.forEach((sw, idx) => {
+            if (sw.getAttribute('data-switch-index') == switchIndex) {
+                sw.remove();
+                switchCount--;
+                updateRemoveButtons();
+            }
+        });
+    }
+}
+
+// Update remove button states
+function updateRemoveButtons() {
+    const switches = document.querySelectorAll('.switch-card');
+    const removeButtons = document.querySelectorAll('.remove-switch-btn');
+    removeButtons.forEach(btn => {
+        btn.disabled = switches.length <= 1;
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateRemoveButtons();
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "NetworkSwitch")
+</div>

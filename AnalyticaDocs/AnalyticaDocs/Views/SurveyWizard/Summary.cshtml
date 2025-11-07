@@ -1,0 +1,191 @@
+
+@model AnalyticaDocs.Models.SurveyWizardViewModel
+@{
+    ViewBag.Title = "Summary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div>
+    <h4>General Information</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ProjectName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ProjectName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ClientContactName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ClientContactName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ClientContactNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ClientContactNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ClientEmail)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ClientEmail)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ProjectReferenceNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ProjectReferenceNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.DateOfSurvey)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.DateOfSurvey)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.SurveyTeamName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.SurveyTeamName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.SurveyTeamContact)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.SurveyTeamContact)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ImplementationAgencyName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ImplementationAgencyName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.LocationSiteName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.LocationSiteName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.CityDistrict)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.CityDistrict)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ZoneSectorWardNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ZoneSectorWardNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.ScopeOfWork)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.ScopeOfWork)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.Latitude)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.Latitude)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.Longitude)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.Longitude)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GeneralInfo.MapMarking)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GeneralInfo.MapMarking)
+        </dd>
+
+    </dl>
+</div>
+<div>
+    <h4>Cable</h4>
+    <hr />
+    <table class="table">
+        <tr>
+            <th>
+                Cat6 Outdoor
+            </th>
+            <th>
+                Cat6 Indoor
+            </th>
+            <th>
+                OFC
+            </th>
+            <th>
+                Remarks
+            </th>
+        </tr>
+
+        @foreach (var item in Model.Cable.Cables)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cat6Outdoor)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cat6Indoor)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OFC)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Remarks)
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>
+
+@using (Html.BeginForm("Submit", "SurveyWizard", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-actions no-color">
+        <input type="submit" value="Submit" class="btn btn-default" />
+    </div>
+}

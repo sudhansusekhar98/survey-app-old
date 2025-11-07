@@ -1,0 +1,171 @@
+﻿
+@model AnalyticaDocs.Models.UserLoginModel
+@{
+    Layout = "~/Views/Shared/_BlankLayout.cshtml";
+    ViewData["Title"] = "Login - VL Access Survey";
+}
+
+@section PageStyles {
+    <link rel="stylesheet" href="~/css/login-modern.css" asp-append-version="true">
+}
+
+<script></script>
+
+@* ************** Content ************** *@
+
+<div class="container-xxl">
+    <div class="authentication-wrapper">
+        <div class="authentication-inner">
+            <div class="card">
+                <div class="card-body">
+                    <!-- Logo -->
+                    <div class="app-brand">
+                        <a href="https://www.vlaccess.com/" target="_blank">
+                            <span class="app-brand-logo">
+                                <img src="~/img/icons/vlaccess_logo.png" alt="VL Access Logo">
+                            </span>
+                        </a>
+                    </div>
+                    
+                    <!-- Welcome Heading -->
+                    <h4>Welcome to <span class="text-shadow">Survey App</span> 👋</h4>
+
+                    <!-- Login Form -->
+                    <form asp-controller="UserLogin" asp-action="Index" method="post" id="loginForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <!-- Login ID Field -->
+                        <div class="form-control-validation">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <label class="col-form-label" for="LoginId">
+                                        <i class="bi bi-person-circle me-2"></i>Login ID
+                                    </label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <input asp-for="LoginId" 
+                                           type="text" 
+                                           class="form-control" 
+                                           id="LoginId"
+                                           placeholder="Enter your username or email"
+                                           required
+                                           autocomplete="username">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div class="form-control-validation">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <label class="col-form-label" for="LoginPassword">
+                                        <i class="bi bi-lock-fill me-2"></i>Password
+                                    </label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="input-group">
+                                        <input asp-for="LoginPassword" 
+                                               type="password" 
+                                               class="form-control" 
+                                               id="LoginPassword"
+                                               placeholder="Enter your password"
+                                               required
+                                               autocomplete="current-password">
+                                        <span class="input-group-text" onclick="togglePassword()">
+                                            <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alert Messages -->
+                        @if (TempData["LoginMessage"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                @Html.Raw(TempData["LoginMessage"])
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        }
+
+                        @if (TempData["LoginFailed"] != null)
+                        {
+                            <div class="alert alert-danger d-flex align-items-center" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2 fs-4"></i>
+                                <div>
+                                    @Html.Raw(TempData["LoginFailed"])
+                                </div>
+                            </div>
+                        }
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="mb-6">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="remember-me">
+                                    <label class="form-check-label" for="remember-me">
+                                        Remember Me
+                                    </label>
+                                </div>
+                                <a href="javascript:void(0)">
+                                    <span>Forgot Password?</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="mb-4">
+                            <button class="btn btn-primary d-grid w-100" type="submit" id="loginBtn">
+                                <span id="btnText">Sign In</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageScripts {
+    <script>
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('LoginPassword');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            }
+        }
+        
+        // Form submission with loading state
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = document.getElementById('btnText');
+            
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+            btnText.textContent = 'Signing in...';
+        });
+        
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+        
+        // Focus first input on load
+        window.addEventListener('load', function() {
+            document.getElementById('LoginId').focus();
+        });
+    </script>
+}

@@ -1,0 +1,190 @@
+@model AnalyticaDocs.Models.DeviceModulesModel.DeviceModuleManagementViewModel
+@{
+    ViewData["Title"] = "Device Modules Management";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/device-modules-admin.css" asp-append-version="true" />
+
+<div class="device-modules-admin-container">
+    <!-- Header Section -->
+    <div class="admin-header">
+        <div class="header-content">
+            <h1 class="admin-title">
+                <i class="bi bi-cpu-fill"></i>
+                Device Modules Management
+            </h1>
+            <p class="admin-subtitle">Manage all device modules available in the survey system</p>
+        </div>
+        <div class="header-actions">
+            <a asp-action="Create" class="btn-create">
+                <i class="bi bi-plus-circle"></i>
+                Add New Module
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <div class="stat-icon">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-value">@Model.AllModules.Count</h3>
+                <p class="stat-label">Total Modules</p>
+            </div>
+        </div>
+        <div class="stat-card stat-active">
+            <div class="stat-icon">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-value">@Model.TotalActiveModules</h3>
+                <p class="stat-label">Active Modules</p>
+            </div>
+        </div>
+        <div class="stat-card stat-inactive">
+            <div class="stat-icon">
+                <i class="bi bi-x-circle-fill"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-value">@Model.TotalInactiveModules</h3>
+                <p class="stat-label">Inactive Modules</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules Table -->
+    <div class="table-container">
+        <div class="table-header">
+            <h2 class="table-title">All Device Modules</h2>
+            <div class="table-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="searchInput" placeholder="Search modules..." class="search-input" />
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="modules-table" id="modulesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Module Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Created By</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var module in Model.AllModules)
+                    {
+                        <tr>
+                            <td class="td-id">#@module.Id</td>
+                            <td class="td-name">
+                                <div class="module-name-cell">
+                                    <i class="bi bi-cpu"></i>
+                                    <strong>@module.ModuleName</strong>
+                                </div>
+                            </td>
+                            <td class="td-description">@module.Description</td>
+                            <td class="td-status">
+                                @if (module.IsActive)
+                                {
+                                    <span class="badge badge-active">
+                                        <i class="bi bi-check-circle"></i> Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-inactive">
+                                        <i class="bi bi-x-circle"></i> Inactive
+                                    </span>
+                                }
+                            </td>
+                            <td class="td-created-by">@module.CreatedBy</td>
+                            <td class="td-date">@module.CreatedDate?.ToString("MMM dd, yyyy")</td>
+                            <td class="td-actions">
+                                <div class="action-buttons">
+                                    <a asp-controller="Devices" asp-action="Index" asp-route-moduleId="@module.Id" class="btn-action btn-devices" title="View Devices" style="background: #d4f5eb;">
+                                        <i class="bi bi-hdd-stack"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@module.Id" class="btn-action btn-view" title="View Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@module.Id" class="btn-action btn-edit" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@module.Id" class="btn-action btn-delete" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.AllModules.Any())
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <p>No device modules found</p>
+                    <a asp-action="Create" class="btn-create-empty">Create First Module</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        const searchValue = this.value.toLowerCase();
+        const table = document.getElementById('modulesTable');
+        const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const cells = row.getElementsByTagName('td');
+            let found = false;
+
+            for (let j = 0; j < cells.length; j++) {
+                const cellText = cells[j].textContent || cells[j].innerText;
+                if (cellText.toLowerCase().indexOf(searchValue) > -1) {
+                    found = true;
+                    break;
+                }
+            }
+
+            row.style.display = found ? '' : 'none';
+        }
+    });
+
+    // Auto-hide alerts after 5 seconds
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            alert.style.opacity = '0';
+            setTimeout(() => alert.remove(), 300);
+        });
+    }, 5000);
+</script>

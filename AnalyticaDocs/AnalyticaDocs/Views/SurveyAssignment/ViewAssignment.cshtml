@@ -1,0 +1,588 @@
+@model AnalyticaDocs.Models.SurveyAssignmentModel
+@{
+    ViewData["Title"] = "View Assignment";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/general-info.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignment-views.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/view-assignment.css" asp-append-version="true" />
+
+<div class="general-info-container">
+    <div class="general-info-content">
+        <!-- Back Link -->
+        <a href="@Url.Action("Index")" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Assignments
+        </a>
+
+        <!-- Header -->
+        <div class="page-header">
+            <i class="bi bi-eye-fill text-primary"></i>
+            <h1 class="page-title">Assignment Details</h1>
+            <p class="page-subtitle">View and manage survey assignment</p>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Assignment Details -->
+        <div class="form-card">
+            <!-- Survey Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi bi-clipboard-data"></i>
+                    Survey Information
+                </h3>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-hash"></i>
+                            Survey Number
+                        </label>
+                        <div class="detail-value">@Model.SurveyNumber</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-flag-fill"></i>
+                            Survey Status
+                        </label>
+                        <div class="detail-value">
+                            <span class="status-badge status-@Model.SurveyStatus.ToLower()">
+                                @Model.SurveyStatus
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-person"></i>
+                            Created By
+                        </label>
+                        <div class="detail-value">@Model.CreatedBy</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-calendar-check"></i>
+                            Created Date
+                        </label>
+                        <div class="detail-value">@Model.CreatedDate.ToString("MMM dd, yyyy HH:mm")</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignment Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi bi-person-plus"></i>
+                    Assignment Information
+                </h3>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-person-check"></i>
+                            Assigned By
+                        </label>
+                        <div class="detail-value">@Model.AssignedBy</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-calendar-date"></i>
+                            Assigned Date
+                        </label>
+                        <div class="detail-value">@Model.AssignedDate.ToString("MMM dd, yyyy HH:mm")</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-calendar-x"></i>
+                            Due Date
+                        </label>
+                        <div class="detail-value">
+                            @if (Model.DueDate.HasValue)
+                            {
+                                @Model.DueDate.Value.ToString("MMM dd, yyyy HH:mm")
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not set</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Priority
+                        </label>
+                        <div class="detail-value">
+                            <span class="priority-badge priority-@Model.Priority.ToLower()">
+                                @Model.Priority
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-activity"></i>
+                            Assignment Status
+                        </label>
+                        <div class="detail-value">
+                            <span class="status-badge status-@Model.AssignmentStatus.ToLower()">
+                                @Model.AssignmentStatus
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-bar-chart"></i>
+                            Progress
+                        </label>
+                        <div class="detail-value">
+                            <div class="progress-info">
+                                @Model.CompletedSteps of @Model.TotalSteps steps (@Model.ProgressPercentage%)
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: @Model.ProgressPercentage%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Members Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi bi-people"></i>
+                    Team Members (@Model.TeamMembers.Count)
+                </h3>
+                
+                @if (Model.TeamMembers.Any())
+                {
+                    <div class="team-members-list">
+                        @foreach (var member in Model.TeamMembers)
+                        {
+                            <div class="team-member-card">
+                                <div class="member-avatar">
+                                    <i class="bi bi-person-circle"></i>
+                                </div>
+                                <div class="member-details">
+                                    <div class="member-name">@member.UserName</div>
+                                    <div class="member-role">@member.UserRole</div>
+                                </div>
+                                <div class="member-status">
+                                    <span class="status-indicator status-active"></span>
+                                    Active
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="no-members">
+                        <i class="bi bi-people"></i>
+                        <p>No team members assigned</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Notes Section -->
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-chat-square-text"></i>
+                        Notes
+                    </h3>
+                    <div class="notes-content">
+                        @Model.Notes
+                    </div>
+                </div>
+            }
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                @if (ViewBag.CanCancel && Model.AssignmentStatus != "Cancelled" && Model.AssignmentStatus != "Completed")
+                {
+                    <button type="button" class="btn-danger" onclick="showCancelModal()">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Cancel Assignment
+                    </button>
+                }
+
+                @{
+                    // Check if user can delete survey (creator or super admin)  
+                    bool canDeleteSurvey = ViewBag.IsSuperAdmin == true || Model.CreatedBy == ViewContext.HttpContext.Session.GetString("UserID");
+                }
+
+                @if (canDeleteSurvey)
+                {
+                    <button type="button" class="btn-delete-survey" onclick="showDeleteSurveyModal()">
+                        <i class="bi bi-trash me-2"></i>
+                        Delete Survey
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Assignment Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cancelModalLabel">
+                    <i class="bi bi-exclamation-triangle text-warning"></i>
+                    Cancel Assignment
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3">Are you sure you want to cancel this assignment? This action cannot be undone.</p>
+                <div class="form-group">
+                    <label for="cancelReason" class="form-label">Reason for cancellation (optional):</label>
+                    <textarea id="cancelReason" class="form-control" rows="3" placeholder="Enter reason for cancellation..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x me-2"></i>
+                    Keep Assignment
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmCancel()">
+                    <i class="bi bi-check me-2"></i>
+                    Yes, Cancel Assignment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Delete Survey Modal -->
+<div class="modal fade" id="deleteSurveyModal" tabindex="-1" aria-labelledby="deleteSurveyModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteSurveyModalLabel">
+                    <i class="bi bi-exclamation-triangle text-danger"></i>
+                    Delete Survey
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action will permanently delete the entire survey and all its data!
+                </div>
+                <p class="mb-3">
+                    Are you sure you want to delete survey <strong>@Model.SurveyNumber</strong>? 
+                    This will remove:
+                </p>
+                <ul class="mb-3">
+                    <li>All survey form data</li>
+                    <li>Assignment information</li>
+                    <li>Team member assignments</li>
+                    <li>Survey progress and history</li>
+                </ul>
+                <p class="text-danger mb-3">
+                    <strong>This action cannot be undone!</strong>
+                </p>
+                <div class="form-group">
+                    <label for="deleteConfirmation" class="form-label">Type "<strong>DELETE</strong>" to confirm:</label>
+                    <input type="text" id="deleteConfirmation" class="form-control" placeholder="Type DELETE to confirm" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x me-2"></i>
+                    Cancel
+                </button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger" onclick="confirmDeleteSurvey()" disabled>
+                    <i class="bi bi-trash me-2"></i>
+                    Yes, Delete Survey
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showCancelModal() {
+    // Clear any existing blur effects
+    document.body.style.filter = 'none';
+    document.body.style.webkitFilter = 'none';
+    
+    const modalElement = document.getElementById('cancelModal');
+    
+    // Ensure modal is properly styled
+    modalElement.style.filter = 'none';
+    modalElement.style.webkitFilter = 'none';
+    modalElement.style.backdropFilter = 'none';
+    modalElement.style.webkitBackdropFilter = 'none';
+    
+    // Initialize and show modal
+    const modal = new bootstrap.Modal(modalElement, {
+        backdrop: true,
+        keyboard: true,
+        focus: true
+    });
+    
+    modal.show();
+    
+    // Additional fix after modal is shown
+    setTimeout(() => {
+        const modalDialog = modalElement.querySelector('.modal-dialog');
+        const modalContent = modalElement.querySelector('.modal-content');
+        
+        if (modalDialog) {
+            modalDialog.style.filter = 'none';
+            modalDialog.style.webkitFilter = 'none';
+            modalDialog.style.opacity = '1';
+            modalDialog.style.transform = 'none';
+        }
+        
+        if (modalContent) {
+            modalContent.style.filter = 'none';
+            modalContent.style.webkitFilter = 'none';
+            modalContent.style.opacity = '1';
+        }
+    }, 100);
+}
+
+function confirmCancel() {
+    const reason = document.getElementById('cancelReason').value;
+    const assignmentId = @Model.AssignmentId;
+    
+    // Create form data
+    const formData = new FormData();
+    formData.append('assignmentId', assignmentId);
+    formData.append('cancelReason', reason);
+    formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+    
+    fetch('@Url.Action("CancelAssignment")', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message and reload
+            alert('Assignment cancelled successfully');
+            location.reload();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('An error occurred: ' + error.message);
+    });
+    
+    // Hide modal
+    bootstrap.Modal.getInstance(document.getElementById('cancelModal')).hide();
+}
+
+// Fix modal blur issues on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const cancelModal = document.getElementById('cancelModal');
+    
+    if (cancelModal) {
+        // Fix blur when modal is shown
+        cancelModal.addEventListener('shown.bs.modal', function () {
+            // Remove any blur effects
+            this.style.filter = 'none';
+            this.style.webkitFilter = 'none';
+            this.style.backdropFilter = 'none';
+            this.style.webkitBackdropFilter = 'none';
+            
+            const modalDialog = this.querySelector('.modal-dialog');
+            const modalContent = this.querySelector('.modal-content');
+            
+            if (modalDialog) {
+                modalDialog.style.filter = 'none';
+                modalDialog.style.webkitFilter = 'none';
+                modalDialog.style.opacity = '1';
+            }
+            
+            if (modalContent) {
+                modalContent.style.filter = 'none';
+                modalContent.style.webkitFilter = 'none';
+                modalContent.style.opacity = '1';
+            }
+            
+            // Ensure backdrop is not blurred
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) {
+                backdrop.style.backdropFilter = 'none';
+                backdrop.style.webkitBackdropFilter = 'none';
+            }
+        });
+        
+        // Additional fix for modal showing event
+        cancelModal.addEventListener('show.bs.modal', function () {
+            // Pre-clear any blur effects
+            document.body.style.filter = 'none';
+            document.body.style.webkitFilter = 'none';
+        });
+    }
+    
+    // Delete Survey Modal functionality
+    const deleteSurveyModal = document.getElementById('deleteSurveyModal');
+    const deleteConfirmationInput = document.getElementById('deleteConfirmation');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    
+    if (deleteSurveyModal && deleteConfirmationInput && confirmDeleteBtn) {
+        // Enable/disable delete button based on confirmation input
+        deleteConfirmationInput.addEventListener('input', function() {
+            const isConfirmed = this.value.trim().toUpperCase() === 'DELETE';
+            confirmDeleteBtn.disabled = !isConfirmed;
+            
+            if (isConfirmed) {
+                confirmDeleteBtn.classList.remove('btn-secondary');
+                confirmDeleteBtn.classList.add('btn-danger');
+            } else {
+                confirmDeleteBtn.classList.remove('btn-danger');
+                confirmDeleteBtn.classList.add('btn-secondary');
+            }
+        });
+        
+        // Clear input when modal is hidden
+        deleteSurveyModal.addEventListener('hidden.bs.modal', function () {
+            deleteConfirmationInput.value = '';
+            confirmDeleteBtn.disabled = true;
+            confirmDeleteBtn.classList.remove('btn-danger');
+            confirmDeleteBtn.classList.add('btn-secondary');
+        });
+        
+        // Fix blur issues for delete modal too
+        deleteSurveyModal.addEventListener('shown.bs.modal', function () {
+            this.style.filter = 'none';
+            this.style.webkitFilter = 'none';
+            this.style.backdropFilter = 'none';
+            this.style.webkitBackdropFilter = 'none';
+            
+            const modalDialog = this.querySelector('.modal-dialog');
+            const modalContent = this.querySelector('.modal-content');
+            
+            if (modalDialog) {
+                modalDialog.style.filter = 'none';
+                modalDialog.style.webkitFilter = 'none';
+                modalDialog.style.opacity = '1';
+            }
+            
+            if (modalContent) {
+                modalContent.style.filter = 'none';
+                modalContent.style.webkitFilter = 'none';
+                modalContent.style.opacity = '1';
+            }
+        });
+    }
+});
+
+// Show Delete Survey Modal
+function showDeleteSurveyModal() {
+    // Clear any existing blur effects
+    document.body.style.filter = 'none';
+    document.body.style.webkitFilter = 'none';
+    
+    const modalElement = document.getElementById('deleteSurveyModal');
+    
+    // Ensure modal is properly styled
+    modalElement.style.filter = 'none';
+    modalElement.style.webkitFilter = 'none';
+    modalElement.style.backdropFilter = 'none';
+    modalElement.style.webkitBackdropFilter = 'none';
+    
+    // Initialize and show modal
+    const modal = new bootstrap.Modal(modalElement, {
+        backdrop: true,
+        keyboard: true,
+        focus: true
+    });
+    
+    modal.show();
+    
+    // Focus on confirmation input
+    setTimeout(() => {
+        const confirmInput = document.getElementById('deleteConfirmation');
+        if (confirmInput) {
+            confirmInput.focus();
+        }
+    }, 500);
+}
+
+// Confirm Delete Survey
+function confirmDeleteSurvey() {
+    const confirmationInput = document.getElementById('deleteConfirmation');
+    
+    if (confirmationInput.value.trim().toUpperCase() !== 'DELETE') {
+        alert('Please type "DELETE" to confirm survey deletion.');
+        return;
+    }
+    
+    const surveyId = @Model.SurveyId;
+    const surveyNumber = '@Model.SurveyNumber';
+    
+    // Show loading state
+    const confirmBtn = document.getElementById('confirmDeleteBtn');
+    const originalText = confirmBtn.innerHTML;
+    confirmBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Deleting...';
+    confirmBtn.disabled = true;
+    
+    // Create form data
+    const formData = new FormData();
+    formData.append('surveyId', surveyId);
+    formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+    
+    fetch('@Url.Action("DeleteSurvey", "SurveyAssignment")', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Survey "' + surveyNumber + '" has been deleted successfully.');
+            // Redirect to assignments list
+            window.location.href = '@Url.Action("Index", "SurveyAssignment")';
+        } else {
+            alert('Error deleting survey: ' + data.message);
+            // Restore button state
+            confirmBtn.innerHTML = originalText;
+            confirmBtn.disabled = false;
+        }
+    })
+    .catch(error => {
+        alert('An error occurred while deleting the survey: ' + error.message);
+        // Restore button state
+        confirmBtn.innerHTML = originalText;
+        confirmBtn.disabled = false;
+    });
+});
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

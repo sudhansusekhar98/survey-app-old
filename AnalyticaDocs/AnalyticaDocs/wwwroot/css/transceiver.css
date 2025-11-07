@@ -1,0 +1,533 @@
+/* Transceiver Module Styling */
+.transceiver-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 2rem;
+}
+
+.transceiver-container {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.transceiver-container h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.transceiver-container .subtitle {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    margin-bottom: 2rem;
+}
+
+/* Main Section */
+.main-section {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 1.5rem;
+}
+
+/* Configuration Row */
+.config-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.config-item {
+    flex: 1;
+    min-width: 250px;
+}
+
+.config-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.quantity-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.quantity-btn-decrement {
+    background-color: #fca5a5;
+}
+
+.quantity-btn-decrement:hover:not(:disabled) {
+    background-color: #f87171;
+}
+
+.quantity-btn-decrement:disabled {
+    background-color: #fecaca;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.quantity-btn-increment {
+    background-color: #86efac;
+}
+
+.quantity-btn-increment:hover:not(:disabled) {
+    background-color: #4ade80;
+}
+
+.quantity-btn-increment:disabled {
+    background-color: #bbf7d0;
+    cursor: not-allowed;
+}
+
+.quantity-display {
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 1.25rem;
+    width: 3rem;
+    text-align: center;
+}
+
+/* Remarks Field */
+.remarks-field {
+    margin-top: 0.75rem;
+}
+
+.remarks-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.remarks-textarea {
+    display: block;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    resize: vertical;
+    transition: all 0.2s;
+}
+
+.remarks-textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.remarks-textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Custom Ports Section */
+.custom-ports-section {
+    background-color: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px dashed #d1d5db;
+    margin-top: 1.5rem;
+}
+
+.custom-port-card {
+    position: relative;
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.custom-port-card:last-child {
+    margin-bottom: 0;
+}
+
+.port-name-input {
+    display: block;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+}
+
+.port-name-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.port-name-input::placeholder {
+    color: #9ca3af;
+}
+
+.port-config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Add Port Button */
+.add-port-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px dashed #9ca3af;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    color: #4b5563;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+}
+
+.add-port-btn:hover {
+    background-color: #f9fafb;
+    border-color: #6b7280;
+    color: #1f2937;
+}
+
+.add-port-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Submit Button */
+.submit-section {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.submit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    color: #ffffff;
+    background: #4f46e5;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: #4338ca;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.15);
+}
+
+.submit-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Alert Messages */
+.alert {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.alert-success {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.alert-icon {
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+    font-weight: 700;
+}
+
+/* Remove Button */
+.remove-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem;
+    color: #9ca3af;
+    background: transparent;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.remove-btn:hover {
+    color: #ef4444;
+    background-color: #fee2e2;
+}
+
+.remove-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .transceiver-wrapper {
+        padding: 1.5rem;
+    }
+
+    .transceiver-container {
+        padding: 2rem;
+    }
+
+    .transceiver-container h2 {
+        font-size: 1.625rem;
+    }
+
+    .main-section {
+        padding: 1.25rem;
+    }
+
+    .config-row {
+        gap: 1.25rem;
+    }
+
+    .config-item {
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .transceiver-wrapper {
+        padding: 1rem;
+    }
+
+    .transceiver-container {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    .transceiver-container h2 {
+        font-size: 1.5rem;
+    }
+
+    .transceiver-container .subtitle {
+        font-size: 0.8125rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .main-section {
+        padding: 1.25rem;
+        border-radius: 8px;
+        margin-bottom: 1.25rem;
+    }
+
+    .config-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .config-item {
+        min-width: 100%;
+        width: 100%;
+    }
+
+    .config-label {
+        font-size: 0.8125rem;
+        margin-bottom: 0.625rem;
+    }
+
+    .quantity-selector {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .quantity-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.125rem;
+    }
+
+    .quantity-display {
+        font-size: 1.25rem;
+        min-width: 60px;
+    }
+
+    .dropdown-select {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .port-config-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .form-input {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .submit-section {
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 0.875rem 2rem;
+        font-size: 0.9375rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .transceiver-wrapper {
+        padding: 0.75rem;
+    }
+
+    .transceiver-container {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .transceiver-container h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.375rem;
+    }
+
+    .transceiver-container .subtitle {
+        font-size: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .main-section {
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+    }
+
+    .config-row {
+        gap: 0.875rem;
+    }
+
+    .config-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .quantity-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .quantity-display {
+        font-size: 1.125rem;
+        min-width: 50px;
+    }
+
+    .dropdown-select {
+        padding: 0.625rem;
+        font-size: 0.8125rem;
+        border-radius: 6px;
+    }
+
+    .port-config-grid {
+        gap: 0.875rem;
+    }
+
+    .form-input {
+        padding: 0.625rem;
+        font-size: 0.8125rem;
+        border-radius: 6px;
+    }
+
+    .submit-section {
+        margin-top: 1.25rem;
+    }
+
+    .submit-btn {
+        padding: 0.75rem 1.75rem;
+        font-size: 0.875rem;
+        border-radius: 6px;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .quantity-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .submit-btn {
+        min-height: 48px;
+    }
+
+    .dropdown-select,
+    .form-input {
+        min-height: 44px;
+        font-size: 16px; /* Prevent iOS zoom */
+    }
+
+    .config-item {
+        min-height: 60px;
+    }
+}
+
+/* Keep desktop layout constraint */
+@media (min-width: 769px) {
+    .config-item {
+        max-width: 45%;
+    }
+}
+

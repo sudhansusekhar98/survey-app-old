@@ -1,0 +1,210 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.ImplementationTypeModel
+@{
+    ViewData["Title"] = "Implementation Type - Step 1 of 4";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/implementation-type.css" asp-append-version="true" />
+}
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="general-info-container">
+    <div class="general-info-content">
+        <!-- Header with Back Button -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="text-muted mb-0">Step 1 of 4: Select Implementation Approach</h6>
+            <a href="#" class="text-muted text-decoration-none">
+                <i class="fas fa-arrow-left"></i> Back to Survey Selection
+            </a>
+        </div>
+
+    <!-- Progress Steps -->
+    <div class="progress-container mb-4">
+        <div class="progress-steps">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div class="step-label">Implementation Type</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-label">General Information</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-label">Team Assignment</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-label">Finalize</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span>
+                <span>@TempData["Success"]</span>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                <span class="alert-icon">✕</span>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+        @if (TempData["Warning"] != null)
+        {
+            <div class="alert alert-warning">
+                <span class="alert-icon">⚠</span>
+                <span>@TempData["Warning"]</span>
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(Model?.ImplementationType))
+        {
+            <div class="alert alert-info">
+                <span class="alert-icon">📋</span>
+                <span>Draft data restored. Previously selected: <strong>@Model.ImplementationType</strong></span>
+            </div>
+        }
+
+        <form asp-action="ImplementationType" method="post" id="implementation-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="surveyId" value="@(Model?.SurveyId ?? ViewBag.SurveyId ?? 0)" />
+            
+            <div class="options-container">
+                @if (Model?.ImplementationTypes != null && Model.ImplementationTypes.Any())
+                {
+                    @foreach (var implementationType in Model.ImplementationTypes)
+                    {
+                        if (!string.IsNullOrEmpty(implementationType))
+                        {
+                            var sanitizedId = implementationType.Replace(" ", "-").ToLower();
+                            <div class="radio-option">
+                                <input type="radio" 
+                                       name="implementationType" 
+                                       value="@implementationType" 
+                                       id="@sanitizedId" 
+                                       class="radio-input"
+                                       @(Model?.ImplementationType == implementationType ? "checked" : "") />
+                                <label for="@sanitizedId" class="radio-label">
+                                    <div class="radio-circle"></div>
+                                    <span class="radio-text">@implementationType</span>
+                                </label>
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <span class="alert-icon">⚠</span>
+                        <span>No implementation types available. Please add implementation types in Device Management.</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Implementation Description (Optional) -->
+            <div class="description-section">
+                <label for="implementationDescription" class="form-label">Implementation Notes (Optional)</label>
+                <textarea name="implementationDescription" 
+                          id="implementationDescription" 
+                          class="form-control" 
+                          rows="3" 
+                          placeholder="Add any specific notes or requirements for this implementation...">@(Model?.Description ?? "")</textarea>
+                <div class="form-text">Provide additional details about the implementation approach or special requirements.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <div class="button-group">
+                    <button type="button" class="btn btn-outline-secondary" onclick="saveDraft()">
+                        <i class="fas fa-save"></i> Save as Draft
+                    </button>
+                    <button type="submit" class="submit-button" @(Model?.ImplementationTypes == null || !Model.ImplementationTypes.Any() ? "disabled" : "")>
+                        <i class="fas fa-arrow-right"></i> Continue to General Info
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+
+<script>
+// Form validation and interaction
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('implementation-form');
+    const submitButton = form.querySelector('.submit-button');
+
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        const selectedOption = form.querySelector('input[name="implementationType"]:checked');
+        
+        if (!selectedOption) {
+            e.preventDefault();
+            alert('Please select an implementation type before continuing.');
+            return false;
+        }
+    });
+
+    // Enable/disable submit button based on selection
+    const radioButtons = form.querySelectorAll('input[name="implementationType"]');
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', function() {
+            submitButton.disabled = false;
+        });
+    });
+
+    console.log('Implementation Type form initialized');
+});
+
+// Save as draft functionality
+function saveDraft() {
+    const form = document.getElementById('implementation-form');
+    const selectedOption = form.querySelector('input[name="implementationType"]:checked');
+    const description = form.querySelector('#implementationDescription').value;
+    
+    if (!selectedOption) {
+        alert('Please select an implementation type before saving as draft.');
+        return;
+    }
+    
+    // Create FormData to send via AJAX
+    const formData = new FormData();
+    formData.append('surveyId', form.querySelector('input[name="surveyId"]').value);
+    formData.append('implementationType', selectedOption.value);
+    formData.append('implementationDescription', description);
+    formData.append('isDraft', 'true');
+    
+    // Add anti-forgery token
+    const token = form.querySelector('input[name="__RequestVerificationToken"]').value;
+    formData.append('__RequestVerificationToken', token);
+    
+    // Send AJAX request to save draft
+    fetch('@Url.Action("SaveImplementationTypeDraft", "SurveyAssignment")', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Draft saved successfully!');
+        } else {
+            alert('Error saving draft: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Error saving draft:', error);
+        alert('Error saving draft. Please try again.');
+    });
+}
+</script>

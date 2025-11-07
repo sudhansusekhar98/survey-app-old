@@ -1,0 +1,314 @@
+@model AnalyticaDocs.Models.FinalizeAssignmentViewModel
+@{
+    ViewData["Title"] = "Finalize Survey Assignment";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/general-info.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignment-views.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/survey-assignment-finalize.css" asp-append-version="true" />
+
+<div class="general-info-container">
+    <div class="general-info-content">
+        <!-- Back Link -->
+        <a href="@Url.Action("GeneralInfo", "SurveyAssignment", new { assignmentId = Model.AssignmentId })" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to General Info
+        </a>
+
+        <!-- Header -->
+        <div class="page-header">
+            <i class="bi bi-check-circle-fill text-success"></i>
+            <h1 class="page-title">Finalize Survey Assignment</h1>
+            <p class="page-subtitle">Review all requirements and confirm survey assignment activation</p>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Validation Status -->
+        <div class="validation-status-card">
+            @if (Model.IsReadyForAssignment)
+            {
+                <div class="validation-success">
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                    <h3>Survey Ready for Assignment</h3>
+                    <p>All requirements have been completed successfully.</p>
+                </div>
+            }
+            else
+            {
+                <div class="validation-error">
+                    <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                    <h3>Requirements Not Met</h3>
+                    <p>@Model.ValidationMessage</p>
+                </div>
+            }
+        </div>
+
+        <!-- Requirements Checklist -->
+        <div class="form-card">
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi bi-list-check"></i>
+                    Requirements Checklist
+                </h3>
+                
+                <div class="requirements-list">
+                    @if (Model.CompletedRequirements.Any())
+                    {
+                        @foreach (var requirement in Model.CompletedRequirements)
+                        {
+                            <div class="requirement-item completed">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <span>@requirement.Replace("✓ ", "")</span>
+                            </div>
+                        }
+                    }
+                    
+                    @if (Model.MissingRequirements.Any())
+                    {
+                        @foreach (var requirement in Model.MissingRequirements)
+                        {
+                            <div class="requirement-item missing">
+                                <i class="bi bi-x-circle-fill text-danger"></i>
+                                <span>@requirement.Replace("✗ ", "")</span>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignment Summary -->
+        <div class="form-card">
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi bi-clipboard-check"></i>
+                    Assignment Summary
+                </h3>
+                
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <label class="summary-label">
+                            <i class="bi bi-hash"></i>
+                            Survey Number
+                        </label>
+                        <div class="summary-value">@Model.SurveyNumber</div>
+                    </div>
+
+                    <div class="summary-item">
+                        <label class="summary-label">
+                            <i class="bi bi-calendar-check"></i>
+                            Assignment Date
+                        </label>
+                        <div class="summary-value">@Model.AssignedDate.ToString("MMM dd, yyyy HH:mm")</div>
+                    </div>
+
+                    <div class="summary-item">
+                        <label class="summary-label">
+                            <i class="bi bi-flag-fill"></i>
+                            Current Status
+                        </label>
+                        <div class="summary-value">
+                            <span class="status-badge status-@Model.AssignmentStatus.ToLower()">
+                                @Model.AssignmentStatus
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="summary-item">
+                        <label class="summary-label">
+                            <i class="bi bi-people-fill"></i>
+                            Team Members
+                        </label>
+                        <div class="summary-value">
+                            @Model.TeamMemberCount member(s) assigned
+                            @if (Model.TeamMemberNames.Any())
+                            {
+                                <div class="team-members-list">
+                                    @foreach (var memberName in Model.TeamMemberNames)
+                                    {
+                                        <span class="team-member-tag">@memberName</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ImplementationType))
+                    {
+                        <div class="summary-item">
+                            <label class="summary-label">
+                                <i class="bi bi-gear-fill"></i>
+                                Implementation Type
+                            </label>
+                            <div class="summary-value">@Model.ImplementationType</div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.ProjectName))
+                    {
+                        <div class="summary-item">
+                            <label class="summary-label">
+                                <i class="bi bi-building"></i>
+                                Project Details
+                            </label>
+                            <div class="summary-value">@Model.ProjectName</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Actions -->
+        @if (Model.IsReadyForAssignment)
+        {
+            <form asp-action="FinalizeAssignment" method="post" id="finalizeForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="AssignmentId" />
+
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-chat-square-text"></i>
+                        Final Notes (Optional)
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label asp-for="Notes" class="form-label">
+                            <i class="bi bi-pencil-square"></i>
+                            Additional Notes
+                        </label>
+                        <textarea asp-for="Notes" class="form-control" rows="4" 
+                                  placeholder="Enter any final notes or instructions for the team members..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Final Warning and Confirmation -->
+                <div class="confirmation-section">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        <strong>Ready to Activate:</strong> All requirements have been met. Click the button below to activate the survey assignment.
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <a href="@Url.Action("GeneralInfo", "SurveyAssignment", new { assignmentId = Model.AssignmentId })" class="btn-cancel">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to General Info
+                    </a>
+                    <button type="button" class="btn-submit" onclick="showConfirmationModal()">
+                        <i class="bi bi-rocket-takeoff me-2"></i>
+                        Activate Survey Assignment
+                    </button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <!-- Cannot Proceed Section -->
+            <div class="cannot-proceed-section">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Cannot Activate Assignment:</strong> Please complete all missing requirements before activating the survey assignment.
+                </div>
+                <div class="form-actions">
+                    <a href="@Url.Action("GeneralInfo", "SurveyAssignment", new { assignmentId = Model.AssignmentId })" class="btn-primary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Complete Missing Requirements
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div id="confirmationModal" class="custom-modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="bi bi-exclamation-triangle text-warning"></i> Confirm Survey Assignment Activation</h3>
+        </div>
+        <div class="modal-body">
+            <p><strong>You are about to activate this survey assignment.</strong></p>
+            <p>Once activated:</p>
+            <ul>
+                <li>Team members will be able to access and work on the survey</li>
+                <li>The assignment status will change to "Active"</li>
+                <li>You can still make changes, but team members will see them immediately</li>
+            </ul>
+            <p><strong>Survey:</strong> @Model.SurveyNumber</p>
+            <p><strong>Team Members:</strong> @Model.TeamMemberCount assigned</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-cancel" onclick="hideConfirmationModal()">
+                <i class="bi bi-x-circle me-2"></i>Cancel
+            </button>
+            <button type="button" class="btn-confirm" onclick="confirmActivation()">
+                <i class="bi bi-check-circle me-2"></i>Yes, Activate Assignment
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        function showConfirmationModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.setAttribute('data-visible', 'true');
+            }, 10);
+        }
+
+        function hideConfirmationModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.setAttribute('data-visible', 'false');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        function confirmActivation() {
+            // Hide the modal
+            hideConfirmationModal();
+            
+            // Submit the form
+            document.getElementById('finalizeForm').submit();
+        }
+
+        // Close modal when clicking overlay
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('confirmationModal');
+            const overlay = modal.querySelector('.modal-overlay');
+            
+            overlay.addEventListener('click', hideConfirmationModal);
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideConfirmationModal();
+                }
+            });
+        });
+    </script>
+}

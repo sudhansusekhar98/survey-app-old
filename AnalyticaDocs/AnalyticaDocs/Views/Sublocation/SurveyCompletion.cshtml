@@ -1,0 +1,20 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.SurveyCompletionViewModel
+
+@{
+    ViewData["Title"] = "Survey Completion";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Sublocation Complete</h1>
+    <p class="lead">You have successfully added a sublocation.</p>
+    <hr />
+    <h2>What would you like to do next?</h2>
+
+    <form asp-action="SurveyCompletionDecision" method="post">
+        <input type="hidden" asp-for="SurveyId" />
+        <div class="mt-4">
+            <button type="submit" name="decision" value="AddSublocation" class="btn btn-primary btn-lg">Add Another Sublocation</button>
+            <button type="submit" name="decision" value="FinalSubmission" class="btn btn-success btn-lg">Final Submission</button>
+        </div>
+    </form>
+</div>

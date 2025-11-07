@@ -1,0 +1,404 @@
+/* Survey Side Navbar Styles */
+
+.survey-workflow-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+/* Side Navbar */
+.survey-sidebar {
+    width: 250px;
+    background: #1e293b;
+    color: white;
+    padding: 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.survey-sidebar-header {
+    padding: 1.5rem 1rem;
+    background: #0f172a;
+    border-bottom: 1px solid #334155;
+}
+
+.survey-sidebar-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+}
+
+.survey-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.survey-nav-item {
+    border-bottom: 1px solid #334155;
+}
+
+.survey-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.survey-nav-link:hover {
+    background: #334155;
+    color: white;
+    padding-left: 1.5rem;
+}
+
+.survey-nav-link.active {
+    background: #10b981;
+    color: white;
+    border-left: 4px solid #34d399;
+}
+
+.survey-nav-link.active:hover {
+    background: #059669;
+}
+
+.survey-nav-icon {
+    margin-right: 0.75rem;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content Area */
+.survey-main-content {
+    margin-left: 250px;
+    flex: 1;
+    min-height: 100vh;
+}
+
+.survey-content-wrapper {
+    padding: 1rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Header */
+.survey-content-header {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e5e7eb;
+    margin: -2rem -2rem 0rem -2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.survey-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+    padding: 0.5rem 0;
+    margin-bottom: -1.75rem;
+}
+
+.survey-breadcrumb a {
+    color: #10b981;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    margin: 0 0.25rem;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.survey-breadcrumb a:hover {
+    text-decoration: underline;
+    background: #f0fdf4;
+}
+
+.survey-user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    margin-bottom: -1.75rem;
+}
+
+.survey-user-email {
+    font-size: 0.875rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.survey-user-role {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+/* Navigation Buttons */
+.survey-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-previous,
+.btn-next {
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-previous {
+    background: white;
+    color: #6b7280;
+    border: 1px solid #d1d5db;
+}
+
+.btn-previous:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.btn-next {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .survey-sidebar {
+        width: 220px;
+    }
+
+    .survey-main-content {
+        margin-left: 220px;
+    }
+
+    .survey-sidebar-header {
+        padding: 1.25rem 0.875rem;
+    }
+
+    .survey-sidebar-header h3 {
+        font-size: 1.125rem;
+    }
+
+    .survey-nav-link {
+        padding: 0.875rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .survey-content-wrapper {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .survey-sidebar {
+        width: 60px;
+        transition: width 0.3s ease;
+    }
+
+    .survey-sidebar-header h3,
+    .survey-nav-link span {
+        display: none;
+    }
+
+    .survey-sidebar-header {
+        padding: 1rem;
+    }
+
+    .survey-nav-link {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .survey-nav-icon {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+
+    .survey-main-content {
+        margin-left: 60px;
+    }
+
+    .survey-content-wrapper {
+        padding: 1rem;
+    }
+
+    .survey-content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.25rem 1rem;
+        margin: -1rem -1rem 1rem -1rem;
+    }
+
+    .survey-breadcrumb {
+        flex-wrap: wrap;
+        margin-bottom: 0;
+    }
+
+    .survey-user-info {
+        width: 100%;
+        padding: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .survey-user-email {
+        font-size: 0.8125rem;
+    }
+
+    .survey-nav-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+    }
+
+    .btn-previous,
+    .btn-next {
+        width: 100%;
+        justify-content: center;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.9375rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .survey-sidebar {
+        width: 56px;
+    }
+
+    .survey-sidebar-header {
+        padding: 0.875rem 0.5rem;
+    }
+
+    .survey-nav-link {
+        padding: 0.875rem 0.5rem;
+    }
+
+    .survey-nav-icon {
+        font-size: 1.125rem;
+    }
+
+    .survey-main-content {
+        margin-left: 56px;
+    }
+
+    .survey-content-wrapper {
+        padding: 0.75rem;
+    }
+
+    .survey-content-header {
+        padding: 1rem 0.75rem;
+        margin: -0.75rem -0.75rem 0.75rem -0.75rem;
+        border-radius: 0;
+    }
+
+    .survey-breadcrumb {
+        font-size: 0.75rem;
+    }
+
+    .survey-breadcrumb a {
+        padding: 0.125rem 0.375rem;
+        margin: 0 0.125rem;
+    }
+
+    .survey-user-info {
+        gap: 0.5rem;
+        padding: 0.375rem;
+    }
+
+    .survey-user-email {
+        font-size: 0.75rem;
+    }
+
+    .survey-user-role {
+        font-size: 0.6875rem;
+    }
+
+    .survey-nav-buttons {
+        gap: 0.625rem;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+    }
+
+    .btn-previous,
+    .btn-next {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.875rem;
+        border-radius: 6px;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .survey-nav-link {
+        min-height: 48px;
+    }
+
+    .btn-previous,
+    .btn-next {
+        min-height: 48px;
+    }
+
+    .survey-breadcrumb a {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* Mobile Sidebar Toggle (if implementing) */
+@media (max-width: 768px) {
+    .survey-sidebar.collapsed {
+        width: 0;
+        overflow: hidden;
+    }
+
+    .survey-main-content.sidebar-collapsed {
+        margin-left: 0;
+    }
+}
+
+/* Scrollbar Styling */
+.survey-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.survey-sidebar::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+.survey-sidebar::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+}
+
+.survey-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}

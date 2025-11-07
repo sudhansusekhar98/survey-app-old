@@ -1,0 +1,391 @@
+/* =============================================
+   View Assignment Styling
+   Created: October 24, 2025
+   Description: Comprehensive styling for ViewAssignment page with white background theme
+   ============================================= */
+
+/* Override any dark styles that might be interfering */
+body {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+.general-info-container {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.general-info-content {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+.form-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.page-title {
+    color: #1f2937 !important;
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.page-subtitle {
+    color: #6b7280 !important;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.section-title {
+    color: #1f2937 !important;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    color: #4b5563 !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-value {
+    color: #1f2937 !important;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.status-badge, .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-pending { 
+    background-color: #fbbf24; 
+    color: #92400e; 
+}
+
+.status-ongoing { 
+    background-color: #60a5fa; 
+    color: #1e40af; 
+}
+
+.status-completed { 
+    background-color: #34d399; 
+    color: #065f46; 
+}
+
+.status-cancelled { 
+    background-color: #f87171; 
+    color: #991b1b; 
+}
+
+.status-assigned { 
+    background-color: #a78bfa; 
+    color: #5b21b6; 
+}
+
+.priority-high { 
+    background-color: #fca5a5; 
+    color: #991b1b; 
+}
+
+.priority-medium { 
+    background-color: #fbbf24; 
+    color: #92400e; 
+}
+
+.priority-low { 
+    background-color: #86efac; 
+    color: #166534; 
+}
+
+.progress-info {
+    color: #1f2937 !important;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    background-color: #e5e7eb;
+    border-radius: 9999px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background-color: #3b82f6;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.team-members-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.team-member-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.member-avatar {
+    color: #6b7280;
+    font-size: 2rem;
+}
+
+.member-details {
+    flex: 1;
+}
+
+.member-name {
+    color: #1f2937 !important;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.member-role {
+    color: #6b7280 !important;
+    font-size: 0.875rem;
+}
+
+.member-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #10b981;
+    font-size: 0.875rem;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-active {
+    background-color: #10b981;
+}
+
+.no-members {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280 !important;
+}
+
+.no-members i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #d1d5db;
+}
+
+.notes-content {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    color: #1f2937 !important;
+    line-height: 1.6;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-cancel {
+    background-color: #6b7280 !important;
+    color: white !important;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #4b5563 !important;
+}
+
+.btn-secondary {
+    background-color: #3b82f6 !important;
+    color: white !important;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #2563eb !important;
+}
+
+.btn-danger {
+    background-color: #dc2626 !important;
+    color: white !important;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c !important;
+}
+
+.btn-delete-survey {
+    background-color: #dc2626 !important;
+    color: white !important;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-delete-survey:hover {
+    background-color: #b91c1c !important;
+}
+
+.back-link {
+    color: #3b82f6 !important;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: #2563eb !important;
+}
+
+/* Alert Styling */
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.alert-danger {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    border: 1px solid #bbf7d0;
+}
+
+/* Modal Overrides */
+.modal-content {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+.modal-header {
+    background-color: #f9fafb !important;
+    color: #1f2937 !important;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-body {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+.modal-footer {
+    background-color: #f9fafb !important;
+    border-top: 1px solid #e5e7eb;
+}
+
+.form-control {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}

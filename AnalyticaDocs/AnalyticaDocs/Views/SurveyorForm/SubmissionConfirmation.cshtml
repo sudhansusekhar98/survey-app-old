@@ -1,0 +1,260 @@
+@model AnalyticaDocs.Controllers.SurveyorFormControllers.SubmissionConfirmationViewModel
+@{
+    ViewData["Title"] = "Survey Submitted Successfully";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<style>
+    .survey-navigation { display: none !important; }
+</style>
+
+<link rel="stylesheet" href="~/css/submission-confirmation.css" asp-append-version="true" />
+
+<div class="confirmation-content">
+    <div class="confirmation-header">
+        <div class="success-icon">
+            <i class="icon-check-circle"></i>
+        </div>
+        <h1>Survey Submitted Successfully!</h1>
+        <p class="subtitle">Your survey data has been submitted and is now being processed.</p>
+    </div>
+
+    <div class="confirmation-details">
+        <div class="detail-card">
+            <div class="card-header">
+                <h3>Submission Details</h3>
+            </div>
+            <div class="card-content">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Survey ID:</label>
+                        <span class="detail-value">@Model.SurveyId</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Submission Time:</label>
+                        <span class="detail-value">@Model.SubmissionTime.ToString("MMMM dd, yyyy 'at' HH:mm")</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Confirmation ID:</label>
+                        <span class="detail-value confirmation-id">@Model.ConfirmationId</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Total Pages Completed:</label>
+                        <span class="detail-value">@Model.CompletedPages</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Images Uploaded:</label>
+                        <span class="detail-value">@Model.TotalImages</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Status:</label>
+                        <span class="detail-value status-submitted">Submitted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="card-header">
+                <h3>Next Steps</h3>
+            </div>
+            <div class="card-content">
+                <ul class="next-steps">
+                    <li>
+                        <i class="icon-clock"></i>
+                        <span>Your submission is being processed and will be reviewed by the admin team.</span>
+                    </li>
+                    <li>
+                        <i class="icon-notification"></i>
+                        <span>You will receive an email confirmation shortly at your registered email address.</span>
+                    </li>
+                    <li>
+                        <i class="icon-report"></i>
+                        <span>A detailed report will be generated and made available in your dashboard.</span>
+                    </li>
+                    <li>
+                        <i class="icon-contact"></i>
+                        <span>If you have any questions, please contact your supervisor or admin.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="download-card">
+            <div class="card-header">
+                <h3>Download Options</h3>
+            </div>
+            <div class="card-content">
+                <div class="download-options">
+                    <button type="button" class="btn-download" onclick="downloadReport()">
+                        <i class="icon-excel"></i>
+                        <div class="btn-content">
+                            <div class="btn-title">Excel Report</div>
+                            <div class="btn-description">Complete survey data with images</div>
+                        </div>
+                    </button>
+                    
+                    <button type="button" class="btn-download" onclick="downloadConfirmation()">
+                        <i class="icon-pdf"></i>
+                        <div class="btn-content">
+                            <div class="btn-title">PDF Confirmation</div>
+                            <div class="btn-description">Submission confirmation document</div>
+                        </div>
+                    </button>
+                    
+                    <button type="button" class="btn-download" onclick="emailReport()">
+                        <i class="icon-email"></i>
+                        <div class="btn-content">
+                            <div class="btn-title">Email Report</div>
+                            <div class="btn-description">Send report to your email</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.AuditLogs?.Any() == true)
+        {
+            <div class="audit-card">
+                <div class="card-header">
+                    <h3>Submission Timeline</h3>
+                </div>
+                <div class="card-content">
+                    <div class="timeline">
+                        @foreach (var log in Model.AuditLogs.OrderBy(a => a.Timestamp).Take(10))
+                        {
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-action">@log.Action</div>
+                                    <div class="timeline-time">@log.Timestamp.ToString("MMM dd, HH:mm")</div>
+                                    @if (!string.IsNullOrEmpty(log.PageName))
+                                    {
+                                        <div class="timeline-page">Page: @log.PageName</div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="confirmation-actions">
+        <a href="@Url.Action("Index", "SurveyAssignment")" class="btn-primary">
+            <i class="icon-dashboard"></i>
+            Back to Dashboard
+        </a>
+        
+        <a href="@Url.Action("Index", "Surveys")" class="btn-secondary">
+            <i class="icon-survey"></i>
+            Start New Survey
+        </a>
+        
+        <button type="button" class="btn-secondary" onclick="printConfirmation()">
+            <i class="icon-print"></i>
+            Print Confirmation
+        </button>
+    </div>
+
+    <div class="important-note">
+        <div class="note-icon">
+            <i class="icon-info"></i>
+        </div>
+        <div class="note-content">
+            <h4>Important Note</h4>
+            <p>Please save your confirmation ID (<strong>@Model.ConfirmationId</strong>) for your records. 
+               This ID can be used to reference your submission in future communications.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Download Excel report
+function downloadReport() {
+    window.location.href = '@Url.Action("GenerateReport", "SurveyPreview", new { surveyId = Model.SurveyId })';
+}
+
+// Download PDF confirmation
+function downloadConfirmation() {
+    window.location.href = '@Url.Action("GeneratePdfConfirmation", new { confirmationId = Model.ConfirmationId })';
+}
+
+// Email report
+function emailReport() {
+    if (confirm('Do you want to send the survey report to your registered email address?')) {
+        fetch('@Url.Action("EmailReport")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+            },
+            body: JSON.stringify({
+                surveyId: @Model.SurveyId,
+                confirmationId: '@Model.ConfirmationId'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification('Report sent successfully to your email!', 'success');
+            } else {
+                showNotification('Error sending email: ' + data.message, 'error');
+            }
+        })
+        .catch(error => {
+            showNotification('Error: ' + error.message, 'error');
+        });
+    }
+}
+
+// Print confirmation
+function printConfirmation() {
+    window.print();
+}
+
+// Show notification
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+        <span class="notification-icon">${type === 'success' ? '✓' : '✕'}</span>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.classList.add('fade-out');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// Copy confirmation ID to clipboard
+function copyConfirmationId() {
+    const confirmationId = '@Model.ConfirmationId';
+    navigator.clipboard.writeText(confirmationId).then(() => {
+        showNotification('Confirmation ID copied to clipboard!', 'success');
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+    });
+}
+
+// Add click event to confirmation ID for copying
+document.addEventListener('DOMContentLoaded', function() {
+    const confirmationIdElement = document.querySelector('.confirmation-id');
+    if (confirmationIdElement) {
+        confirmationIdElement.style.cursor = 'pointer';
+        confirmationIdElement.title = 'Click to copy';
+        confirmationIdElement.addEventListener('click', copyConfirmationId);
+    }
+});
+</script>
+
+@* Add anti-forgery token for AJAX requests *@
+@Html.AntiForgeryToken()
+
+@* Survey Navigation - Hide navigation for confirmation page *@

@@ -1,0 +1,91 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.ImplementationTypeModel
+@{
+    ViewData["Title"] = "Implementation Vertical";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/implementation-type.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="implementation-content">
+    <div class="implementation-header">
+        <h2>Implementation Vertical</h2>
+        <p class="subtitle">Please select the type of implementation for this survey.</p>
+    </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span>
+                <span>@TempData["Success"]</span>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                <span class="alert-icon">✕</span>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+
+        <form asp-action="Index" method="post" id="implementation-form">
+            <div class="options-container">
+                @if (Model.ImplementationTypes != null && Model.ImplementationTypes.Any())
+                {
+                    @foreach (var implementationType in Model.ImplementationTypes)
+                    {
+                        var sanitizedId = implementationType.Replace(" ", "-").ToLower();
+                        <div class="radio-option">
+                            <input type="radio" 
+                                   name="ImplementationType" 
+                                   value="@implementationType" 
+                                   id="@sanitizedId" 
+                                   class="radio-input"
+                                   @(Model.ImplementationType == implementationType ? "checked" : "") />
+                            <label for="@sanitizedId" class="radio-label">
+                                <div class="radio-circle"></div>
+                                <span class="radio-text">@implementationType</span>
+                            </label>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <span class="alert-icon">⚠</span>
+                        <span>No implementation types available. Please add implementation types in Device Management.</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-button" @(Model.ImplementationTypes == null || !Model.ImplementationTypes.Any() ? "disabled" : "")>
+                    Continue
+                </button>
+            </div>
+        </form>
+</div>
+
+<script>
+// Form validation
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('implementation-form');
+    const submitButton = form.querySelector('.submit-button');
+
+    form.addEventListener('submit', function(e) {
+        const selectedOption = form.querySelector('input[name="ImplementationType"]:checked');
+        
+        if (!selectedOption) {
+            e.preventDefault();
+            alert('Please select an implementation type before continuing.');
+            return false;
+        }
+    });
+
+    console.log('Implementation Type form initialized');
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "ImplementationType")

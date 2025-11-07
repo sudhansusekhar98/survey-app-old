@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Survey Completed";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Survey Completed!</h1>
+    <p class="lead">Thank you for your submission.</p>
+    <hr />
+    <p>Your survey has been successfully submitted and marked as complete.</p>
+
+    <div class="mt-4">
+        <a href="@Url.Action("GenerateReport", "Sublocation", new { surveyId = ViewBag.SurveyId })" class="btn btn-success btn-lg">Download Excel Report</a>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary btn-lg">Back to Home</a>
+    </div>
+</div>

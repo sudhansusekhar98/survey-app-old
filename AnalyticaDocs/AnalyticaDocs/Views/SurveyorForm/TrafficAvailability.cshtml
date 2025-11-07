@@ -1,0 +1,101 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.TrafficAvailabilityModel
+@{
+    ViewData["Title"] = "Traffic Availability";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/traffic-availability.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="traffic-container">
+    <div class="traffic-content">
+        <h2>Existing Traffic Availability</h2>
+        <p class="subtitle">Indicate if there is existing traffic availability and provide details.</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span>
+                <span>@TempData["Success"]</span>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                <span class="alert-icon">✕</span>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+
+        <form asp-action="Index" method="post" id="traffic-form">
+            <!-- Traffic Question Card -->
+            <div class="traffic-question-card">
+                <label class="question-label">Is traffic available?</label>
+                
+                <div class="toggle-buttons">
+                    <input type="radio" 
+                           name="IsTrafficAvailable" 
+                           value="true" 
+                           id="traffic-yes" 
+                           class="toggle-input"
+                           @(Model.IsTrafficAvailable ? "checked" : "") />
+                    <label for="traffic-yes" 
+                           class="toggle-btn @(Model.IsTrafficAvailable ? "active" : "")" 
+                           id="yes-btn">
+                        Yes
+                    </label>
+
+                    <input type="radio" 
+                           name="IsTrafficAvailable" 
+                           value="false" 
+                           id="traffic-no" 
+                           class="toggle-input"
+                           @(!Model.IsTrafficAvailable ? "checked" : "") />
+                    <label for="traffic-no" 
+                           class="toggle-btn @(!Model.IsTrafficAvailable ? "active" : "")" 
+                           id="no-btn">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-button">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Toggle button active state
+document.addEventListener('DOMContentLoaded', function() {
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const yesRadio = document.getElementById('traffic-yes');
+    const noRadio = document.getElementById('traffic-no');
+
+    // Yes button click
+    yesBtn.addEventListener('click', function() {
+        yesRadio.checked = true;
+        noRadio.checked = false;
+        yesBtn.classList.add('active');
+        noBtn.classList.remove('active');
+    });
+
+    // No button click
+    noBtn.addEventListener('click', function() {
+        noRadio.checked = true;
+        yesRadio.checked = false;
+        noBtn.classList.add('active');
+        yesBtn.classList.remove('active');
+    });
+
+    console.log('Traffic Availability form initialized');
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "TrafficAvailability")

@@ -1,0 +1,221 @@
+@model SublocationDetailsViewModel
+
+@{
+    ViewData["Title"] = "Sublocation Details - Survey App";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Sublocation Information Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="card-title">@Model.Sublocation.SublocationName</h4>
+                    <p class="text-muted mb-0">Survey: @Model.SurveyName (ID: @Model.Sublocation.SurveyId)</p>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Location Type:</strong><br>
+                            @(Model.Sublocation.LocationType ?? "Not specified")
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Floor Level:</strong><br>
+                            @(Model.Sublocation.FloorLevel?.ToString() ?? "Not specified")
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Area:</strong><br>
+                            @(Model.Sublocation.Area?.ToString("N2") ?? "Not specified") sq ft
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Capacity:</strong><br>
+                            @(Model.Sublocation.Capacity?.ToString() ?? "Not specified")
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Sublocation.Description))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <strong>Description:</strong><br>
+                                @Model.Sublocation.Description
+                            </div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Sublocation.AccessRequirements))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <strong>Access Requirements:</strong><br>
+                                @Model.Sublocation.AccessRequirements
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Device Selection Card -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Device Management</h4>
+                    <span class="badge badge-info">@Model.SelectedDevices.Count devices selected</span>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Device Selection Form -->
+                    <form asp-action="AddDevice" method="post" class="mb-4">
+                        <input type="hidden" name="sublocationId" value="@Model.Sublocation.SublocationId" />
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="deviceId" class="form-label">Select Device</label>
+                                    <select name="deviceId" class="form-select" required>
+                                        <option value="">Choose a device...</option>
+                                        @foreach (var device in Model.AvailableDevices)
+                                        {
+                                            <option value="@device.DeviceId">@device.DeviceName (@device.DeviceType)</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="quantity" class="form-label">Quantity</label>
+                                    <input type="number" name="quantity" class="form-control" value="1" min="1" required />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="condition" class="form-label">Condition</label>
+                                    <select name="condition" class="form-select">
+                                        <option value="Excellent">Excellent</option>
+                                        <option value="Good" selected>Good</option>
+                                        <option value="Fair">Fair</option>
+                                        <option value="Poor">Poor</option>
+                                        <option value="Not Working">Not Working</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Selected Devices List -->
+                    @if (Model.SelectedDevices.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Device Name</th>
+                                        <th>Type</th>
+                                        <th>Quantity</th>
+                                        <th>Condition</th>
+                                        <th>Notes</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var device in Model.SelectedDevices)
+                                    {
+                                        <tr>
+                                            <td>@device.DeviceName</td>
+                                            <td>@device.DeviceType</td>
+                                            <td>@device.Quantity</td>
+                                            <td>
+                                                <span class="badge badge-@(device.DeviceCondition == "Excellent" ? "success" : 
+                                                                          device.DeviceCondition == "Good" ? "primary" : 
+                                                                          device.DeviceCondition == "Fair" ? "warning" : "danger")">
+                                                    @device.DeviceCondition
+                                                </span>
+                                            </td>
+                                            <td>@(device.Notes ?? "-")</td>
+                                            <td>
+                                                <form asp-action="RemoveDevice" method="post" style="display: inline-block;">
+                                                    <input type="hidden" name="sublocationId" value="@Model.Sublocation.SublocationId" />
+                                                    <input type="hidden" name="deviceDataId" value="@device.DeviceDataId" />
+                                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                                            onclick="return confirm('Remove this device?')">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-info-circle fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No devices selected for this sublocation yet.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("List", new { surveyId = Model.Sublocation.SurveyId })" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Sublocations
+                        </a>
+                        
+                        <div>
+                            @if (Model.SelectedDevices.Any())
+                            {
+                                <form asp-action="CompleteSublocation" method="post" style="display: inline-block;">
+                                    <input type="hidden" name="sublocationId" value="@Model.Sublocation.SublocationId" />
+                                    <button type="submit" class="btn btn-success me-2">
+                                        <i class="fas fa-check"></i> Complete Sublocation
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-success me-2" disabled title="Add at least one device to complete">
+                                    <i class="fas fa-check"></i> Complete Sublocation
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+}

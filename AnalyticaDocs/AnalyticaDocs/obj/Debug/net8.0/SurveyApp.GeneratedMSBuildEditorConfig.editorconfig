@@ -1,0 +1,369 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = SurveyApp
+build_property.RootNamespace = SurveyApp
+build_property.ProjectDir = D:\VL Access\Survey\SurveyApp2.0\AnalyticaDocs\AnalyticaDocs\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\VL Access\Survey\SurveyApp2.0\AnalyticaDocs\AnalyticaDocs
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/DeviceModules/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlTW9kdWxlc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/DeviceModules/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlTW9kdWxlc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/DeviceModules/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlTW9kdWxlc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/DeviceModules/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlTW9kdWxlc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/DeviceModules/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlTW9kdWxlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Devices/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Devices/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Devices/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Devices/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Devices/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2aWNlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Home/TextValidations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxUZXh0VmFsaWRhdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/NoticeBoard/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTm90aWNlQm9hcmRcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/NoticeBoard/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTm90aWNlQm9hcmRcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/NoticeBoard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTm90aWNlQm9hcmRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/NoticeBoard/ViewAll.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTm90aWNlQm9hcmRcVmlld0FsbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/Sections/_Scripts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFNlY3Rpb25zXF9TY3JpcHRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/Sections/_ScriptsIncludes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFNlY3Rpb25zXF9TY3JpcHRzSW5jbHVkZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/Sections/_Styles.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFNlY3Rpb25zXF9TdHlsZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/Sections/_Variables.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFNlY3Rpb25zXF9WYXJpYWJsZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/SessionTimeout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFNlc3Npb25UaW1lb3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/Unauthorized.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFVuYXV0aG9yaXplZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_BackConfirmModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CYWNrQ29uZmlybU1vZGFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_BlankLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CbGFua0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_ChangePasswordModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9DaGFuZ2VQYXNzd29yZE1vZGFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_DeleteConfirmModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EZWxldGVDb25maXJtTW9kYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_ErrorModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9FcnJvck1vZGFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_InvalidInputModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9JbnZhbGlkSW5wdXRNb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_LayoutSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRTaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_PopupModel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Qb3B1cE1vZGVsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_SuccessModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9TdWNjZXNzTW9kYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_SurveyLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9TdXJ2ZXlMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_SurveyNavigation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9TdXJ2ZXlOYXZpZ2F0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/CompletedSurvey.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cQ29tcGxldGVkU3VydmV5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/SurveyCompleted.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cU3VydmV5Q29tcGxldGVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/SurveyCompletion.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cU3VydmV5Q29tcGxldGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Sublocation/SurveyCompletionDecision.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VibG9jYXRpb25cU3VydmV5Q29tcGxldGlvbkRlY2lzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/EditAssignment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxFZGl0QXNzaWdubWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/FinalizeAssignment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxGaW5hbGl6ZUFzc2lnbm1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/GeneralInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxHZW5lcmFsSW5mby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/ImplementationType.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxJbXBsZW1lbnRhdGlvblR5cGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/TeamAssignment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxUZWFtQXNzaWdubWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyAssignment/ViewAssignment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5QXNzaWdubWVudFxWaWV3QXNzaWdubWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/Announcements.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXEFubm91bmNlbWVudHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/Cable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXENhYmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/Camera.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXENhbWVyYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/DeviceModuleSelector.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXERldmljZU1vZHVsZVNlbGVjdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/GeneralInfoSurveyorForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXEdlbmVyYWxJbmZvU3VydmV5b3JGb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/ImplementationType.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXEltcGxlbWVudGF0aW9uVHlwZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/NetworkSwitch.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXE5ldHdvcmtTd2l0Y2guY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/PatchPanel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFBhdGNoUGFuZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/PoleInfrastructure.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFBvbGVJbmZyYXN0cnVjdHVyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/Rack.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFJhY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/SubLocationSelectorSurveyorForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFN1YkxvY2F0aW9uU2VsZWN0b3JTdXJ2ZXlvckZvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/SubmissionConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFN1Ym1pc3Npb25Db25maXJtYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/SurveyPreview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFN1cnZleVByZXZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/TrafficAvailability.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFRyYWZmaWNBdmFpbGFiaWxpdHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/Transceiver.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFRyYW5zY2VpdmVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyorForm/UPS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5b3JGb3JtXFVQUy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Surveys/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5c1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Surveys/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5c1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyWizard/Step1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5V2l6YXJkXFN0ZXAxLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyWizard/Step2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5V2l6YXJkXFN0ZXAyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyWizard/Success.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5V2l6YXJkXFN1Y2Nlc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/SurveyWizard/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VydmV5V2l6YXJkXFN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/UserLogin/LoginBasic.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlckxvZ2luXExvZ2luQmFzaWMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/UserRights/UserRightsView - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJpZ2h0c1xVc2VyUmlnaHRzVmlldyAtIENvcHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/UserRights/UserRightsView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJpZ2h0c1xVc2VyUmlnaHRzVmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/UserRights/_UserRightsPartialView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJpZ2h0c1xfVXNlclJpZ2h0c1BhcnRpYWxWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Users/Create - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcQ3JlYXRlIC0gQ29weS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Users/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Users/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Users/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Users/_UserDetailModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcX1VzZXJEZXRhaWxNb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/VL Access/Survey/SurveyApp2.0/AnalyticaDocs/AnalyticaDocs/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-2qrzfsi3u8

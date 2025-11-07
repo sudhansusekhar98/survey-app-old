@@ -1,0 +1,244 @@
+/* Styling for the main container */
+.general-info-container {
+    color: #374151;
+    width: 100%;
+    padding: 1rem; 
+    background-color: white; 
+    border-radius: 0.5rem; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+}
+.page-header{
+    color: #374151;
+}
+/* Styling for the main heading */
+.general-info-heading {
+    font-size: 1.25rem; /* text-xl */
+    font-weight: 600; /* font-semibold */
+    color: #1f2937; /* text-gray-800 */
+    border-bottom: 1px solid #e5e7eb; /* border-b */
+    padding-bottom: 0.75rem; /* pb-3 */
+}
+
+/* Styling for labels */
+.form-label {
+    display: block;
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500; /* font-medium */
+    color: #374151; /* text-gray-700 */
+    margin-bottom: 0.25rem; /* mb-1/mb-2 */
+}
+
+/* Styling for text inputs and textareas */
+.form-input,
+.form-textarea {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem; /* px-3 py-2 */
+    border: 1px solid #d1d5db; /* border */
+    border-radius: 0.375rem; /* rounded-md */
+}
+
+/* Specific styling for the grid layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.5rem; /* gap-x-6 gap-y-4 */
+}
+
+@media (min-width: 768px) { /* md:grid-cols-2 */
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Styles for grid column spanning */
+.col-span-full {
+    grid-column: span 1 / span 1;
+}
+
+@media (min-width: 768px) { /* md:col-span-2 */
+    .col-span-full {
+        grid-column: span 2 / span 2;
+    }
+}
+
+/* GPS button group styling */
+.gps-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem; /* gap-4 */
+}
+
+/* Styles for buttons */
+.btn-gps-current {
+    padding: 0.5rem 1rem; /* px-4 py-2 */
+    background-color: #059669; /* bg-green-600 */
+    color: white;
+    border-radius: 0.25rem; /* rounded */
+}
+
+.btn-clear-location {
+    padding: 0.5rem 1rem; /* px-4 py-2 */
+    background-color: #dc2626; /* bg-red-600 */
+    color: white;
+    border-radius: 0.25rem; /* rounded */
+}
+
+.btn-submit {
+    padding: 0.5rem 1.5rem; /* px-6 py-2 */
+    background-color: #2563eb; /* bg-blue-600 */
+    color: white;
+    border-radius: 0.25rem; /* rounded */
+}
+
+/* GPS input width adjustments */
+.gps-input-latitude,
+.gps-input-longitude {
+    width: 100%;
+}
+
+@media (min-width: 640px) { /* sm:w-48 */
+    .gps-input-latitude,
+    .gps-input-longitude {
+        width: 12rem; /* w-48 equivalent */
+    }
+}
+
+/* GPS message styling */
+.gps-message {
+    font-size: 0.875rem; /* text-sm */
+    margin-top: 0.5rem; /* mt-2 */
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .general-info-container {
+        padding: 0.875rem;
+        border-radius: 0.375rem;
+    }
+
+    .general-info-heading {
+        font-size: 1.125rem;
+        padding-bottom: 0.625rem;
+    }
+
+    .form-grid {
+        gap: 1.25rem;
+    }
+
+    .form-label {
+        font-size: 0.8125rem;
+    }
+
+    .form-input,
+    .form-textarea {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .gps-controls {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .btn-gps-current,
+    .btn-clear-location,
+    .btn-submit {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        font-size: 0.9375rem;
+    }
+
+    .gps-input-latitude,
+    .gps-input-longitude {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .general-info-container {
+        padding: 0.75rem;
+    }
+
+    .general-info-heading {
+        font-size: 1rem;
+    }
+
+    .form-grid {
+        gap: 1rem;
+    }
+
+    .form-input,
+    .form-textarea {
+        padding: 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .btn-gps-current,
+    .btn-clear-location,
+    .btn-submit {
+        padding: 0.625rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .btn-gps-current,
+    .btn-clear-location,
+    .btn-submit {
+        min-height: 44px;
+    }
+
+    .form-input,
+    .form-textarea {
+        min-height: 44px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Additional styles from GeneralInfo.cshtml */
+/* Force white backgrounds for all form inputs - highest specificity */
+.general-info-container input.form-control,
+.general-info-container textarea.form-control,
+.general-info-container select.form-control,
+.general-info-container .form-control,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+textarea,
+select {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #1f2937 !important;
+    border: 2px solid #e2e8f0 !important;
+}
+
+.general-info-container input.form-control:focus,
+.general-info-container textarea.form-control:focus,
+.general-info-container select.form-control:focus,
+.general-info-container .form-control:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+textarea:focus,
+select:focus {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #1f2937 !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+}
+
+/* Ensure placeholder text is visible */
+.general-info-container input::placeholder,
+.general-info-container textarea::placeholder {
+    color: #9ca3af !important;
+    opacity: 1 !important;
+}

@@ -1,0 +1,208 @@
+@model SurveyCompletionViewModel
+
+@{
+    ViewData["Title"] = "Survey Completion - Survey App";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h4 class="card-title mb-0">Survey Completion Decision</h4>
+                    <p class="text-muted">Survey: @Model.SurveyName (ID: @Model.SurveyId)</p>
+                </div>
+                <div class="card-body">
+                    <!-- Survey Summary -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Survey Summary</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td><strong>Total Sublocations:</strong></td>
+                                        <td>@Model.TotalSublocations</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Completed Sublocations:</strong></td>
+                                        <td>@Model.CompletedSublocations</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total Devices Surveyed:</strong></td>
+                                        <td>@Model.TotalDevices</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Survey Started:</strong></td>
+                                        <td>@Model.SurveyStartDate.ToString("MMMM dd, yyyy 'at' hh:mm tt")</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Current Status:</strong></td>
+                                        <td>
+                                            <span class="badge badge-@(Model.CompletedSublocations == Model.TotalSublocations ? "success" : "warning")">
+                                                @(Model.CompletedSublocations == Model.TotalSublocations ? "All Sublocations Completed" : "In Progress")
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sublocation Summary -->
+                    @if (Model.SublocationSummary.Any())
+                    {
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5>Sublocation Overview</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Sublocation</th>
+                                                <th>Type</th>
+                                                <th>Devices</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var sublocation in Model.SublocationSummary)
+                                            {
+                                                <tr>
+                                                    <td>@sublocation.SublocationName</td>
+                                                    <td>@(sublocation.LocationType ?? "-")</td>
+                                                    <td>@sublocation.DeviceCount</td>
+                                                    <td>
+                                                        <span class="badge badge-@(sublocation.IsCompleted ? "success" : "warning")">
+                                                            @(sublocation.IsCompleted ? "Completed" : "In Progress")
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Decision Options -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="text-center mb-4">What would you like to do next?</h5>
+                            
+                            <div class="row">
+                                <!-- Add Another Sublocation -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 border-primary">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-plus-circle fa-3x text-primary mb-3"></i>
+                                            <h5 class="card-title">Add Another Sublocation</h5>
+                                            <p class="card-text">
+                                                Continue surveying by adding more sublocations to this survey. 
+                                                You can add as many sublocations as needed.
+                                            </p>
+                                            <form asp-action="AddAnotherSublocation" method="post">
+                                                <input type="hidden" name="surveyId" value="@Model.SurveyId" />
+                                                <button type="submit" class="btn btn-primary btn-lg">
+                                                    <i class="fas fa-plus"></i> Add Another Sublocation
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Finalize Survey -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 border-success">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                            <h5 class="card-title">Finalize Survey</h5>
+                                            <p class="card-text">
+                                                Complete the survey process. This will mark the survey as finished 
+                                                and generate the final report.
+                                            </p>
+                                            <form asp-action="FinalizeSurvey" method="post">
+                                                <input type="hidden" name="surveyId" value="@Model.SurveyId" />
+                                                <button type="submit" class="btn btn-success btn-lg" 
+                                                        onclick="return confirm('Are you sure you want to finalize this survey? This action cannot be undone.')">
+                                                    <i class="fas fa-flag-checkered"></i> Finalize Survey
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title">Additional Options</h6>
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("List", new { surveyId = Model.SurveyId })" class="btn btn-outline-secondary">
+                                            <i class="fas fa-list"></i> Review Sublocations
+                                        </a>
+                                        <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#previewReportModal">
+                                            <i class="fas fa-file-excel"></i> Preview Report
+                                        </button>
+                                        <a href="@Url.Action("GenerateReport", new { surveyId = Model.SurveyId })" class="btn btn-outline-success">
+                                            <i class="fas fa-download"></i> Download Current Report
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview Report Modal -->
+<div class="modal fade" id="previewReportModal" tabindex="-1" aria-labelledby="previewReportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewReportModalLabel">Survey Report Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <i class="fas fa-file-excel fa-3x text-success mb-3"></i>
+                    <h6>Report Contents:</h6>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> Survey Information & Metadata</li>
+                        <li><i class="fas fa-check text-success"></i> Implementation Type & General Information</li>
+                        <li><i class="fas fa-check text-success"></i> Sublocation Details (@Model.TotalSublocations sublocations)</li>
+                        <li><i class="fas fa-check text-success"></i> Device Inventory (@Model.TotalDevices devices)</li>
+                        <li><i class="fas fa-check text-success"></i> Summary Statistics</li>
+                        <li><i class="fas fa-check text-success"></i> Completion Status</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="@Url.Action("GenerateReport", new { surveyId = Model.SurveyId })" class="btn btn-success">
+                    <i class="fas fa-download"></i> Download Report
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Add hover effects to decision cards
+            $('.card.border-primary, .card.border-success').hover(
+                function() { $(this).addClass('shadow-lg'); },
+                function() { $(this).removeClass('shadow-lg'); }
+            );
+        });
+    </script>
+}

@@ -1,0 +1,581 @@
+@model AnalyticaDocs.Models.SurveyDetailsViewModel
+@{
+    ViewData["Title"] = "Survey Details";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/general-info.css" asp-append-version="true" />
+
+<div class="general-info-container">
+    <div class="general-info-content">
+        <!-- Back Link -->
+        <a href="@Url.Action("Index", "Surveys")" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Surveys
+        </a>
+
+        <!-- Header -->
+        <div class="page-header">
+            <i class="bi bi-file-earmark-text-fill text-primary"></i>
+            <h1 class="page-title">Survey Details</h1>
+            <p class="page-subtitle">@Model.SurveyNumber - Comprehensive survey information</p>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Survey Overview -->
+        <div class="form-card">
+            <!-- Basic Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi bi-info-circle-fill"></i>
+                    Survey Overview
+                </h3>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-hash"></i>
+                            Survey Number
+                        </label>
+                        <div class="detail-value">@Model.SurveyNumber</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-person"></i>
+                            Created By
+                        </label>
+                        <div class="detail-value">@Model.CreatedBy</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-calendar-check"></i>
+                            Created Date
+                        </label>
+                        <div class="detail-value">@Model.CreatedDate.ToString("MMM dd, yyyy HH:mm")</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-flag-fill"></i>
+                            Status
+                        </label>
+                        <div class="detail-value">
+                            <span class="status-badge status-@Model.Status.ToLower().Replace(" ", "-")">
+                                @Model.Status
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">
+                            <i class="bi bi-bar-chart"></i>
+                            Progress
+                        </label>
+                        <div class="detail-value">
+                            <div class="progress-info">
+                                @Model.CompletedSteps of @Model.TotalSteps steps (@Model.ProgressPercentage%)
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: @Model.ProgressPercentage%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.AssignmentId.HasValue)
+                    {
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="bi bi-person-check"></i>
+                                Assignment Status
+                            </label>
+                            <div class="detail-value">
+                                @if (Model.IsTeamMember)
+                                {
+                                    <span class="team-member-badge">
+                                        <i class="bi bi-person-check-fill"></i>
+                                        You're assigned to this survey
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not assigned to you</span>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @if (Model.AssignmentId.HasValue)
+            {
+                <!-- Assignment Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-person-plus"></i>
+                        Assignment Information
+                    </h3>
+                    
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="bi bi-person-badge"></i>
+                                Assigned By
+                            </label>
+                            <div class="detail-value">@Model.AssignedBy</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="bi bi-calendar-date"></i>
+                                Assigned Date
+                            </label>
+                            <div class="detail-value">
+                                @if (Model.AssignedDate.HasValue)
+                                {
+                                    @Model.AssignedDate.Value.ToString("MMM dd, yyyy HH:mm")
+                                }
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="bi bi-calendar-x"></i>
+                                Due Date
+                            </label>
+                            <div class="detail-value">
+                                @if (Model.DueDate.HasValue)
+                                {
+                                    var daysLeft = (Model.DueDate.Value - DateTime.Now).Days;
+                                    var dueDateClass = daysLeft < 0 ? "text-danger" : (daysLeft <= 3 ? "text-warning" : "text-success");
+                                    <span class="@dueDateClass">
+                                        @Model.DueDate.Value.ToString("MMM dd, yyyy HH:mm")
+                                        @if (daysLeft < 0)
+                                        {
+                                            <br /><small class="text-danger"><i class="bi bi-exclamation-triangle"></i> Overdue by @Math.Abs(daysLeft) days</small>
+                                        }
+                                        else if (daysLeft <= 3)
+                                        {
+                                            <br /><small class="text-warning"><i class="bi bi-clock"></i> @daysLeft days left</small>
+                                        }
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No deadline set</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                Priority
+                            </label>
+                            <div class="detail-value">
+                                @if (!string.IsNullOrEmpty(Model.Priority))
+                                {
+                                    <span class="priority-badge priority-@Model.Priority.ToLower()">
+                                        @Model.Priority
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not set</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Members Section -->
+                @if (Model.TeamMembers.Any())
+                {
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="bi bi-people"></i>
+                            Team Members (@Model.TeamMembers.Count)
+                        </h3>
+                        
+                        <div class="team-members-list">
+                            @foreach (var member in Model.TeamMembers)
+                            {
+                                <div class="team-member-card">
+                                    <div class="member-avatar">
+                                        <i class="bi bi-person-circle"></i>
+                                    </div>
+                                    <div class="member-details">
+                                        <div class="member-name">@member.UserName</div>
+                                        <div class="member-role">@member.UserRole</div>
+                                    </div>
+                                    <div class="member-status">
+                                        <span class="status-indicator status-active"></span>
+                                        Active
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+
+            @if (Model.GeneralInfo != null)
+            {
+                <!-- General Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Survey General Information
+                    </h3>
+                    
+                    <div class="details-grid">
+                        @if (Model.GeneralInfo.DateOfSurvey.HasValue)
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-calendar-event"></i>
+                                    Date of Survey
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.DateOfSurvey.Value.ToString("MMM dd, yyyy HH:mm")</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.SurveyTeamName))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-people-fill"></i>
+                                    Survey Team Name
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.SurveyTeamName</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.SurveyTeamContact))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-telephone-fill"></i>
+                                    Team Contact
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.SurveyTeamContact</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.ImplementationAgencyName))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-building-fill"></i>
+                                    Implementation Agency
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.ImplementationAgencyName</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.LocationSiteName))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-geo-alt"></i>
+                                    Location/Site Name
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.LocationSiteName</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.CityDistrict))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-pin-map"></i>
+                                    City/District
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.CityDistrict</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.ZoneSectorWardNumber))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-signpost"></i>
+                                    Zone/Sector/Ward
+                                </label>
+                                <div class="detail-value">@Model.GeneralInfo.ZoneSectorWardNumber</div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.GeneralInfo.Latitude) || !string.IsNullOrEmpty(Model.GeneralInfo.Longitude))
+                        {
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="bi bi-crosshair"></i>
+                                    Coordinates
+                                </label>
+                                <div class="detail-value">
+                                    @if (!string.IsNullOrEmpty(Model.GeneralInfo.Latitude) && !string.IsNullOrEmpty(Model.GeneralInfo.Longitude))
+                                    {
+                                        @($"{Model.GeneralInfo.Latitude}, {Model.GeneralInfo.Longitude}")
+                                    }
+                                    else if (!string.IsNullOrEmpty(Model.GeneralInfo.Latitude))
+                                    {
+                                        @($"Lat: {Model.GeneralInfo.Latitude}")
+                                    }
+                                    else if (!string.IsNullOrEmpty(Model.GeneralInfo.Longitude))
+                                    {
+                                        @($"Lng: {Model.GeneralInfo.Longitude}")
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.GeneralInfo.ScopeOfWork))
+                    {
+                        <div class="form-group">
+                            <label class="detail-label">
+                                <i class="bi bi-list-check"></i>
+                                Scope of Work
+                            </label>
+                            <div class="notes-content">
+                                @Model.GeneralInfo.ScopeOfWork
+                            </div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.GeneralInfo.MapMarking))
+                    {
+                        <div class="form-group">
+                            <label class="detail-label">
+                                <i class="bi bi-map"></i>
+                                Map Marking / Notes
+                            </label>
+                            <div class="notes-content">
+                                @Model.GeneralInfo.MapMarking
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <!-- Notes Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-chat-square-text"></i>
+                        Notes
+                    </h3>
+                    <div class="notes-content">
+                        @Model.Notes
+                    </div>
+                </div>
+            }
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <a href="@Url.Action("Index", "Surveys")" class="btn-cancel">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Back to Surveys
+                </a>
+                
+                @if (Model.AssignmentId.HasValue && Model.IsTeamMember)
+                {
+                    <a href="#" class="btn-submit">
+                        <i class="bi bi-play-circle me-2"></i>
+                        Start Survey
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #4f46e5;
+}
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.detail-label i {
+    margin-right: 0.5rem;
+    color: #4f46e5;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-active { background-color: #d1fae5; color: #065f46; }
+.status-assigned { background-color: #e0e7ff; color: #3730a3; }
+.status-completed { background-color: #d1fae5; color: #065f46; }
+.status-in-progress { background-color: #fef3c7; color: #92400e; }
+.status-on-hold { background-color: #fed7aa; color: #ea580c; }
+.status-cancelled { background-color: #fecaca; color: #dc2626; }
+.status-draft { background-color: #f1f5f9; color: #64748b; }
+
+.priority-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.priority-high { background-color: #fecaca; color: #dc2626; }
+.priority-medium { background-color: #fed7aa; color: #ea580c; }
+.priority-low { background-color: #d1fae5; color: #065f46; }
+
+.team-member-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background-color: #d1fae5;
+    color: #065f46;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.team-member-badge i {
+    margin-right: 0.5rem;
+}
+
+.progress-info {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    transition: width 0.3s ease;
+}
+
+.team-members-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.team-member-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.member-avatar {
+    margin-right: 1rem;
+}
+
+.member-avatar i {
+    font-size: 2.5rem;
+    color: #4f46e5;
+}
+
+.member-details {
+    flex: 1;
+}
+
+.member-name {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+}
+
+.member-role {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.member-status {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #059669;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+.status-indicator.status-active {
+    background-color: #10b981;
+}
+
+.notes-content {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #374151;
+    white-space: pre-wrap;
+    margin-top: 0.5rem;
+}
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

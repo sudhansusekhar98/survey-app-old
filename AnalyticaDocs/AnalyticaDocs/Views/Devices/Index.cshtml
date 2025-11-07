@@ -1,0 +1,328 @@
+@model AnalyticaDocs.Models.DeviceModulesModel.DeviceManagementViewModel
+
+@{
+    ViewData["Title"] = "Devices Management";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+    var selectedModule = Model.AvailableModules.FirstOrDefault(m => m.Id == Model.SelectedModuleId);
+    var pageTitle = selectedModule != null ? $"{selectedModule.ModuleName} - Devices" : "All Devices";
+}
+
+<link rel="stylesheet" href="~/css/device-modules-admin.css" asp-append-version="true" />
+
+<div class="page-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a asp-controller="DeviceModules" asp-action="Index" class="back-link">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Device Modules
+                </a>
+                <h1 class="page-title">
+                    <i class="bi bi-hdd-stack"></i>
+                    @pageTitle
+                </h1>
+            </div>
+            <a asp-action="Create" asp-route-moduleId="@Model.SelectedModuleId" class="btn-create">
+                <i class="bi bi-plus-circle"></i>
+                Add New Device
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" id="successAlert">
+            <i class="bi bi-check-circle"></i>
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error" id="errorAlert">
+            <i class="bi bi-exclamation-circle"></i>
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <div class="stat-icon">
+                <i class="bi bi-hdd-stack"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-label">Total Devices</span>
+                <span class="stat-value">@Model.TotalDevices</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-active">
+            <div class="stat-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-label">Active Devices</span>
+                <span class="stat-value">@Model.TotalActiveDevices</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-inactive">
+            <div class="stat-icon">
+                <i class="bi bi-x-circle"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-label">Inactive Devices</span>
+                <span class="stat-value">@Model.TotalInactiveDevices</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter and Table Section -->
+    <div class="table-container">
+        <div class="table-header">
+            <div class="filter-section">
+                <label for="moduleFilter">Filter by Module:</label>
+                <select id="moduleFilter" class="filter-dropdown" onchange="filterByModule(this.value)">
+                    <option value="">All Modules</option>
+                    @foreach (var module in Model.AvailableModules)
+                    {
+                        <option value="@module.Id" selected="@(module.Id == Model.SelectedModuleId)">@module.ModuleName</option>
+                    }
+                </select>
+            </div>
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" id="searchInput" placeholder="Search devices...">
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table" id="devicesTable">
+                <thead>
+                    <tr>
+                        <th>Device Name</th>
+                        <th>Device Code</th>
+                        <th>Module</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Display Order</th>
+                        <th>Created By</th>
+                        <th>Created Date</th>
+                        <th class="th-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var device in Model.AllDevices)
+                    {
+                        <tr>
+                            <td class="td-name">
+                                <strong>@device.DeviceName</strong>
+                            </td>
+                            <td class="td-code">
+                                @if (!string.IsNullOrEmpty(device.DeviceCode))
+                                {
+                                    <span class="device-code">@device.DeviceCode</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td class="td-module">
+                                <span class="module-badge">@device.DeviceModuleName</span>
+                            </td>
+                            <td class="td-description">
+                                @if (!string.IsNullOrEmpty(device.Description))
+                                {
+                                    <span>@(device.Description.Length > 50 ? device.Description.Substring(0, 50) + "..." : device.Description)</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td class="td-status">
+                                @if (device.IsActive)
+                                {
+                                    <span class="status-badge status-active">
+                                        <i class="bi bi-check-circle"></i> Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive">
+                                        <i class="bi bi-x-circle"></i> Inactive
+                                    </span>
+                                }
+                            </td>
+                            <td class="td-order">
+                                <span class="order-badge">@device.DisplayOrder</span>
+                            </td>
+                            <td class="td-created-by">@device.CreatedBy</td>
+                            <td class="td-date">@device.CreatedDate?.ToString("MMM dd, yyyy")</td>
+                            <td class="td-actions">
+                                <div class="action-buttons">
+                                    <a asp-action="Details" asp-route-id="@device.Id" class="btn-action btn-view" title="View Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@device.Id" class="btn-action btn-edit" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@device.Id" class="btn-action btn-delete" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.AllDevices.Any())
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <p>No devices found</p>
+                    <a asp-action="Create" asp-route-moduleId="@Model.SelectedModuleId" class="btn-create-empty">Add First Device</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        const searchValue = this.value.toLowerCase();
+        const table = document.getElementById('devicesTable');
+        const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const cells = row.getElementsByTagName('td');
+            let found = false;
+
+            for (let j = 0; j < cells.length; j++) {
+                const cellText = cells[j].textContent || cells[j].innerText;
+                if (cellText.toLowerCase().indexOf(searchValue) > -1) {
+                    found = true;
+                    break;
+                }
+            }
+
+            row.style.display = found ? '' : 'none';
+        }
+    });
+
+    // Filter by module
+    function filterByModule(moduleId) {
+        if (moduleId) {
+            window.location.href = '@Url.Action("Index", "Devices")?moduleId=' + moduleId;
+        } else {
+            window.location.href = '@Url.Action("Index", "Devices")';
+        }
+    }
+
+    // Auto-hide alerts
+    setTimeout(function() {
+        const successAlert = document.getElementById('successAlert');
+        const errorAlert = document.getElementById('errorAlert');
+        if (successAlert) successAlert.style.display = 'none';
+        if (errorAlert) errorAlert.style.display = 'none';
+    }, 5000);
+</script>
+
+<style>
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #64748b;
+        text-decoration: none;
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+        transition: color 0.2s;
+    }
+
+    .back-link:hover {
+        color: #4f46e5;
+    }
+
+    .module-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .device-code {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: #f1f5f9;
+        color: #475569;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-family: monospace;
+        font-weight: 600;
+    }
+
+    .order-badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: #e0e7ff;
+        color: #4f46e5;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .filter-section {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .filter-section label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #475569;
+    }
+
+    .filter-dropdown {
+        padding: 0.5rem 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        color: #1e293b;
+        background-color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-width: 200px;
+    }
+
+    .filter-dropdown:hover {
+        border-color: #4f46e5;
+    }
+
+    .filter-dropdown:focus {
+        outline: none;
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .td-description {
+        max-width: 200px;
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .text-muted {
+        color: #94a3b8;
+    }
+</style>

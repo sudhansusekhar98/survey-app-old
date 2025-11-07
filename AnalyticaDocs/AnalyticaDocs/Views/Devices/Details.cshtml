@@ -1,0 +1,209 @@
+@model AnalyticaDocs.Models.DeviceModulesModel.DeviceModel
+
+@{
+    ViewData["Title"] = "Device Details";
+}
+
+<link rel="stylesheet" href="~/css/device-modules-form.css" />
+
+<div class="form-container">
+    <div class="form-header">
+        <a asp-action="Index" asp-route-moduleId="@Model.DeviceModuleId" class="back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to Devices
+        </a>
+        <h1 class="form-title">
+            <i class="bi bi-info-circle"></i>
+            Device Details
+        </h1>
+    </div>
+
+    <div class="details-container">
+        <!-- Main Information Card -->
+        <div class="detail-card">
+            <div class="detail-card-header">
+                <i class="bi bi-hdd-stack"></i>
+                <h3>Basic Information</h3>
+            </div>
+            <div class="detail-card-body">
+                <div class="detail-content">
+                    <span class="detail-label">Device Name</span>
+                    <span class="detail-value"><strong>@Model.DeviceName</strong></span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.DeviceCode))
+                {
+                    <div class="detail-content">
+                        <span class="detail-label">Device Code</span>
+                        <span class="detail-value">
+                            <span class="device-code-badge">@Model.DeviceCode</span>
+                        </span>
+                    </div>
+                }
+
+                <div class="detail-content">
+                    <span class="detail-label">Device Module</span>
+                    <span class="detail-value">
+                        <span class="module-badge">@Model.DeviceModuleName</span>
+                    </span>
+                </div>
+
+                <div class="detail-content">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value">
+                        @if (Model.IsActive)
+                        {
+                            <span class="status-badge status-active">
+                                <i class="bi bi-check-circle"></i> Active
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status-badge status-inactive">
+                                <i class="bi bi-x-circle"></i> Inactive
+                            </span>
+                        }
+                    </span>
+                </div>
+
+                <div class="detail-content">
+                    <span class="detail-label">Display Order</span>
+                    <span class="detail-value">
+                        <span class="order-badge">@Model.DisplayOrder</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description Card -->
+        @if (!string.IsNullOrEmpty(Model.Description) || !string.IsNullOrEmpty(Model.Specifications))
+        {
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <i class="bi bi-file-text"></i>
+                    <h3>Description & Specifications</h3>
+                </div>
+                <div class="detail-card-body">
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="detail-content">
+                            <span class="detail-label">Description</span>
+                            <span class="detail-value">@Model.Description</span>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Specifications))
+                    {
+                        <div class="detail-content">
+                            <span class="detail-label">Technical Specifications</span>
+                            <span class="detail-value specifications">@Model.Specifications</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Audit Information Card -->
+        <div class="detail-card">
+            <div class="detail-card-header">
+                <i class="bi bi-clock-history"></i>
+                <h3>Audit Information</h3>
+            </div>
+            <div class="detail-card-body">
+                <div class="detail-content">
+                    <span class="detail-label">Created By</span>
+                    <span class="detail-value">@Model.CreatedBy</span>
+                </div>
+
+                <div class="detail-content">
+                    <span class="detail-label">Created Date</span>
+                    <span class="detail-value">@Model.CreatedDate?.ToString("MMMM dd, yyyy hh:mm tt")</span>
+                </div>
+
+                @if (Model.ModifiedDate.HasValue)
+                {
+                    <div class="detail-content">
+                        <span class="detail-label">Last Modified By</span>
+                        <span class="detail-value">@Model.ModifiedBy</span>
+                    </div>
+
+                    <div class="detail-content">
+                        <span class="detail-label">Last Modified Date</span>
+                        <span class="detail-value">@Model.ModifiedDate?.ToString("MMMM dd, yyyy hh:mm tt")</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="details-actions">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-submit">
+                <i class="bi bi-pencil"></i>
+                Edit Device
+            </a>
+            <a asp-action="Index" asp-route-moduleId="@Model.DeviceModuleId" class="btn-cancel">
+                <i class="bi bi-arrow-left"></i>
+                Back to List
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .device-code-badge {
+        display: inline-block;
+        padding: 0.375rem 0.75rem;
+        background: #f1f5f9;
+        color: #475569;
+        border-radius: 8px;
+        font-family: monospace;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    .module-badge {
+        display: inline-block;
+        padding: 0.375rem 0.875rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 12px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .status-badge.status-active {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-badge.status-inactive {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .order-badge {
+        display: inline-block;
+        padding: 0.375rem 0.75rem;
+        background: #e0e7ff;
+        color: #4f46e5;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .specifications {
+        white-space: pre-wrap;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+    }
+</style>

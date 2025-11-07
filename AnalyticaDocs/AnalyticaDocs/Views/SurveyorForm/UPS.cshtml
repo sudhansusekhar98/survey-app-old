@@ -1,0 +1,122 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.UPSModel
+@{
+    ViewData["Title"] = "UPS and Power Supply";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/ups.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="ups-container">
+    <div class="ups-content">
+        <h2>UPS</h2>
+        <p class="subtitle">Configure and document uninterruptible power supply specifications.</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span>
+                <span>@TempData["Success"]</span>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                <span class="alert-icon">✕</span>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+
+        <form asp-action="Index" method="post" id="ups-form">
+            <!-- Online UPS -->
+            <div class="ups-card">
+                <div class="ups-header">
+                    <h3 class="ups-title">Online UPS</h3>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('online')">-</button>
+                        <span class="quantity-display" id="online-display">@Model.OnlineUPSQuantity.ToString("D2")</span>
+                        <input type="hidden" name="OnlineUPSQuantity" id="online-quantity" value="@Model.OnlineUPSQuantity" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('online')">+</button>
+                    </div>
+                </div>
+                <div class="remarks-section">
+                    <label class="remarks-label">Remarks</label>
+                    <textarea name="OnlineUPSRemarks" class="remarks-textarea" placeholder="e.g., Working fine, requires maintenance.">@Model.OnlineUPSRemarks</textarea>
+                </div>
+            </div>
+
+            <!-- Offline UPS -->
+            <div class="ups-card">
+                <div class="ups-header">
+                    <h3 class="ups-title">Offline UPS</h3>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('offline')">-</button>
+                        <span class="quantity-display" id="offline-display">@Model.OfflineUPSQuantity.ToString("D2")</span>
+                        <input type="hidden" name="OfflineUPSQuantity" id="offline-quantity" value="@Model.OfflineUPSQuantity" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('offline')">+</button>
+                    </div>
+                </div>
+                <div class="remarks-section">
+                    <label class="remarks-label">Remarks</label>
+                    <textarea name="OfflineUPSRemarks" class="remarks-textarea" placeholder="e.g., Working fine, requires maintenance.">@Model.OfflineUPSRemarks</textarea>
+                </div>
+            </div>
+
+            <!-- Line-Interactive UPS -->
+            <div class="ups-card">
+                <div class="ups-header">
+                    <h3 class="ups-title">Line-Interactive UPS</h3>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('interactive')">-</button>
+                        <span class="quantity-display" id="interactive-display">@Model.LineInteractiveUPSQuantity.ToString("D2")</span>
+                        <input type="hidden" name="LineInteractiveUPSQuantity" id="interactive-quantity" value="@Model.LineInteractiveUPSQuantity" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('interactive')">+</button>
+                    </div>
+                </div>
+                <div class="remarks-section">
+                    <label class="remarks-label">Remarks</label>
+                    <textarea name="LineInteractiveUPSRemarks" class="remarks-textarea" placeholder="e.g., Working fine, requires maintenance.">@Model.LineInteractiveUPSRemarks</textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-button">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Increment quantity
+function incrementQuantity(type) {
+    const displayElement = document.getElementById(`${type}-display`);
+    const inputElement = document.getElementById(`${type}-quantity`);
+    let currentValue = parseInt(inputElement.value);
+    currentValue++;
+    displayElement.textContent = String(currentValue).padStart(2, '0');
+    inputElement.value = currentValue;
+}
+
+// Decrement quantity
+function decrementQuantity(type) {
+    const displayElement = document.getElementById(`${type}-display`);
+    const inputElement = document.getElementById(`${type}-quantity`);
+    let currentValue = parseInt(inputElement.value);
+    if (currentValue > 0) {
+        currentValue--;
+        displayElement.textContent = String(currentValue).padStart(2, '0');
+        inputElement.value = currentValue;
+    }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('UPS form initialized');
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "UPS")

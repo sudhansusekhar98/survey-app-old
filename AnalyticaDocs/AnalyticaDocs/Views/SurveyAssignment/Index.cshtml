@@ -1,0 +1,382 @@
+@model AnalyticaDocs.Models.SurveyAssignmentsViewModel
+@{
+    ViewData["Title"] = "Survey Assignments";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/assignment-views.css" asp-append-version="true" />
+
+<div class="container-fluid mt-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1">
+                        <i class="fas fa-tasks"></i> Survey Assignments
+                    </h2>
+                    <p class="text-muted">Manage and track survey assignments</p>
+                </div>
+                @if (Model.IsSuperAdmin)
+                {
+                    <div>
+                        <a href="@Url.Action("Create", "SurveyAssignment")" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Assign New Survey
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Assignments Summary -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-primary">Total Assignments</h5>
+                    <h2 class="mb-0">@Model.Assignments.Count</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-warning">In Progress</h5>
+                    <h2 class="mb-0">@Model.Assignments.Count(a => a.AssignmentStatus == "Assigned" || a.AssignmentStatus == "In Progress")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-success">Completed</h5>
+                    <h2 class="mb-0">@Model.Assignments.Count(a => a.AssignmentStatus == "Completed")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-danger">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-danger">Cancelled</h5>
+                    <h2 class="mb-0">@Model.Assignments.Count(a => a.AssignmentStatus == "Cancelled")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignments Table -->
+    <div class="card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">
+                <i class="fas fa-list"></i> All Assignments
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (Model.Assignments.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Survey Number</th>
+                                <th>Created By</th>
+                                <th>Assigned By</th>
+                                <th>Assigned Date</th>
+                                <th>Due Date</th>
+                                <th>Priority</th>
+                                <th>Team Members</th>
+                                <th>Progress</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var assignment in Model.Assignments.OrderByDescending(a => a.AssignedDate))
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@assignment.SurveyNumber</strong>
+                                    </td>
+                                    <td>@assignment.CreatedBy</td>
+                                    <td>@assignment.AssignedBy</td>
+                                    <td>@assignment.AssignedDate.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        @if (assignment.DueDate.HasValue)
+                                        {
+                                            var daysLeft = (assignment.DueDate.Value - DateTime.Now).Days;
+                                            var dueDateClass = daysLeft < 0 ? "text-danger" : (daysLeft <= 3 ? "text-warning" : "text-success");
+                                            <span class="@dueDateClass">
+                                                @assignment.DueDate.Value.ToString("MMM dd, yyyy")
+                                                @if (daysLeft < 0)
+                                                {
+                                                    <br /><small class="text-danger"><i class="fas fa-exclamation-triangle"></i> Overdue</small>
+                                                }
+                                                else if (daysLeft <= 3)
+                                                {
+                                                    <br /><small class="text-warning"><i class="fas fa-clock"></i> @daysLeft days left</small>
+                                                }
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No deadline</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @{
+                                            var priorityClass = assignment.Priority switch
+                                            {
+                                                "Urgent" => "badge bg-danger",
+                                                "High" => "badge bg-warning",
+                                                "Medium" => "badge bg-info",
+                                                "Low" => "badge bg-secondary",
+                                                _ => "badge bg-secondary"
+                                            };
+                                        }
+                                        <span class="@priorityClass">@assignment.Priority</span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#teamModal-@assignment.AssignmentId">
+                                            <i class="fas fa-users"></i> @assignment.TeamMembers.Count Members
+                                        </button>
+
+                                        <!-- Team Members Modal -->
+                                        <div class="modal fade" id="teamModal-@assignment.AssignmentId" tabindex="-1">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">Team Members - @assignment.SurveyNumber</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <ul class="list-group">
+                                                            @foreach (var member in assignment.TeamMembers)
+                                                            {
+                                                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                                    <div>
+                                                                        <strong>@member.UserName</strong>
+                                                                        <br />
+                                                                        <small class="text-muted">@member.UserRole</small>
+                                                                    </div>
+                                                                    <span class="badge bg-primary rounded-pill">Member</span>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 25px;">
+                                            <div class="progress-bar @(assignment.ProgressPercentage == 100 ? "bg-success" : "bg-primary")" 
+                                                 role="progressbar" 
+                                                 style="width: @assignment.ProgressPercentage%"
+                                                 aria-valuenow="@assignment.ProgressPercentage" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                @assignment.ProgressPercentage%
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">@assignment.CompletedSteps / @assignment.TotalSteps steps</small>
+                                    </td>
+                                    <td>
+                                        @{
+                                            var statusClass = assignment.AssignmentStatus switch
+                                            {
+                                                "Completed" => "badge bg-success",
+                                                "In Progress" => "badge bg-primary",
+                                                "Assigned" => "badge bg-info",
+                                                "Cancelled" => "badge bg-danger",
+                                                _ => "badge bg-secondary"
+                                            };
+                                        }
+                                        <span class="@statusClass">@assignment.AssignmentStatus</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <!-- View Assignment Details -->
+                                            <a href="@Url.Action("ViewAssignment", new { assignmentId = assignment.AssignmentId })" 
+                                               class="btn btn-sm btn-outline-primary" 
+                                               title="View Assignment Details">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            
+                                            @{
+                                                // Check permissions - Super admin or assignment creator can edit/cancel
+                                                bool canManage = Model.IsSuperAdmin || assignment.AssignedBy == ViewContext.HttpContext.Session.GetString("UserID");
+                                                bool canEdit = canManage && assignment.AssignmentStatus != "Completed" && assignment.AssignmentStatus != "Cancelled";
+                                                bool canCancel = canManage && assignment.AssignmentStatus != "Completed" && assignment.AssignmentStatus != "Cancelled";
+                                            }
+                                            
+                                            @if (canEdit)
+                                            {
+                                                <!-- Edit Assignment -->
+                                                <a href="@Url.Action("EditAssignment", new { assignmentId = assignment.AssignmentId })" 
+                                                   class="btn btn-sm btn-outline-secondary" 
+                                                   title="Edit Assignment">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            }
+                                            
+                                            @if (canCancel)
+                                            {
+                                                <!-- Cancel Assignment -->
+                                                <button type="button" 
+                                                        class="btn btn-sm btn-outline-danger" 
+                                                        onclick="showCancelConfirm(@assignment.AssignmentId, '@assignment.SurveyNumber')"
+                                                        title="Cancel Assignment">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </button>
+                                            }
+                                            
+                                            @if (Model.IsSuperAdmin && assignment.AssignmentStatus != "Completed" && assignment.AssignmentStatus != "Cancelled")
+                                            {
+                                                <!-- Quick Status Updates for Super Admin -->
+                                                <div class="btn-group" role="group">
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                                                            data-bs-toggle="dropdown" aria-expanded="false" title="Quick Status Update">
+                                                        <i class="bi bi-lightning"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item" href="#" onclick="updateStatus(@assignment.AssignmentId, 'Active')">
+                                                                <i class="bi bi-play-circle text-success"></i> Mark Active
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" href="#" onclick="updateStatus(@assignment.AssignmentId, 'In Progress')">
+                                                                <i class="bi bi-arrow-clockwise text-warning"></i> Mark In Progress
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" href="#" onclick="updateStatus(@assignment.AssignmentId, 'On Hold')">
+                                                                <i class="bi bi-pause-circle text-secondary"></i> Put On Hold
+                                                            </a>
+                                                        </li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li>
+                                                            <a class="dropdown-item" href="#" onclick="updateStatus(@assignment.AssignmentId, 'Completed')">
+                                                                <i class="bi bi-check-circle text-success"></i> Mark Completed
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No assignments found</h5>
+                    @if (Model.IsSuperAdmin)
+                    {
+                        <p class="text-muted">Click the "Assign New Survey" button to create your first assignment.</p>
+                        <a href="@Url.Action("Create", "SurveyAssignment")" class="btn btn-primary mt-3">
+                            <i class="fas fa-plus"></i> Assign New Survey
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function updateStatus(assignmentId, status) {
+            if (!confirm('Are you sure you want to update the assignment status to "' + status + '"?')) {
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("UpdateStatus", "SurveyAssignment")',
+                type: 'POST',
+                data: {
+                    assignmentId: assignmentId,
+                    status: status,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message);
+                        location.reload();
+                    } else {
+                        alert('Error: ' + response.message);
+                    }
+                },
+                error: function () {
+                    alert('An error occurred while updating the status.');
+                }
+            });
+        }
+
+        function showCancelConfirm(assignmentId, surveyNumber) {
+            const reason = prompt('Enter reason for cancelling assignment "' + surveyNumber + '" (optional):');
+            
+            if (reason === null) {
+                // User clicked cancel
+                return;
+            }
+            
+            if (!confirm('Are you sure you want to cancel assignment "' + surveyNumber + '"? This action cannot be undone.')) {
+                return;
+            }
+
+            // Create form data
+            const formData = new FormData();
+            formData.append('assignmentId', assignmentId);
+            formData.append('cancelReason', reason || '');
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+            
+            fetch('@Url.Action("CancelAssignment")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Assignment cancelled successfully');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                alert('An error occurred: ' + error.message);
+            });
+        }
+
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+}

@@ -1,0 +1,93 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|d:\\vl access\\survey\\surveyapp2.0\\analyticadocs\\analyticadocs\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|solutionrelative:analyticadocs\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|d:\\vl access\\survey\\surveyapp2.0\\analyticadocs\\analyticadocs\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|solutionrelative:analyticadocs\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|d:\\vl access\\survey\\surveyapp2.0\\analyticadocs\\analyticadocs\\views\\users\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|solutionrelative:analyticadocs\\views\\users\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|d:\\vl access\\survey\\surveyapp2.0\\analyticadocs\\analyticadocs\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FF2268CB-834D-409D-9BE3-A47A85537DAA}|AnalyticaDocs\\SurveyApp.csproj|solutionrelative:analyticadocs\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 198,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:588731518:0:{83107a3e-496a-485e-b455-16ddb978e55e}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "AnalyticaDocs\\Controllers\\UsersController.cs",
+              "ToolTip": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "AnalyticaDocs\\Controllers\\UsersController.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAowEYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T12:05:19.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Views\\Users\\Users.cshtml",
+              "RelativeDocumentMoniker": "AnalyticaDocs\\Views\\Users\\Users.cshtml",
+              "ToolTip": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Views\\Users\\Users.cshtml",
+              "RelativeToolTip": "AnalyticaDocs\\Views\\Users\\Users.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T12:00:29.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "AnalyticaDocs\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "AnalyticaDocs\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T12:00:08.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "AnalyticaDocs\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\VL Access\\Survey\\SurveyApp2.0\\AnalyticaDocs\\AnalyticaDocs\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "AnalyticaDocs\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T11:59:42.787Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

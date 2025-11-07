@@ -1,0 +1,443 @@
+@model AnalyticaDocs.Controllers.SurveyorFormControllers.SurveyPreviewViewModel
+@{
+    ViewData["Title"] = "Survey Preview & Final Submission";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/survey-preview.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="survey-preview-content">
+    <div class="preview-header">
+        <h2>Survey Preview & Final Submission</h2>
+        <p class="subtitle">Review all your survey data before final submission.</p>
+        
+        <div class="completion-status">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: @Model.CompletionPercentage%"></div>
+            </div>
+            <div class="progress-text">
+                @Model.CompletedPages of @Model.TotalPages pages completed (@Model.CompletionPercentage.ToString("F1")%)
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <div class="preview-sections">
+        <!-- Survey Information -->
+        <div class="preview-section">
+            <div class="section-header">
+                <h3>Survey Information</h3>
+                <div class="section-actions">
+                    <button type="button" class="btn-secondary" onclick="generateReport()">
+                        <i class="icon-download"></i> Download Excel Report
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="viewHtmlPreview()">
+                        <i class="icon-eye"></i> HTML Preview
+                    </button>
+                </div>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Survey ID:</label>
+                    <span>@Model.SurveyId</span>
+                </div>
+                <div class="info-item">
+                    <label>Total Pages:</label>
+                    <span>@Model.TotalPages</span>
+                </div>
+                <div class="info-item">
+                    <label>Completed Pages:</label>
+                    <span>@Model.CompletedPages</span>
+                </div>
+                <div class="info-item">
+                    <label>Total Images:</label>
+                    <span>@Model.Images.Count</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Completion Status -->
+        <div class="preview-section">
+            <div class="section-header">
+                <h3>Page Completion Status</h3>
+            </div>
+            <div class="completion-grid">
+                @foreach (var status in Model.CompletionStatus.OrderBy(c => c.Order).ThenBy(c => c.PageName))
+                {
+                    <div class="completion-item @(status.IsCompleted ? "completed" : "pending")">
+                        <div class="completion-icon">
+                            @if (status.IsCompleted)
+                            {
+                                <i class="icon-check"></i>
+                            }
+                            else
+                            {
+                                <i class="icon-clock"></i>
+                            }
+                        </div>
+                        <div class="completion-info">
+                            <div class="page-name">@status.PageName</div>
+                            <div class="completion-status">
+                                @if (status.IsCompleted)
+                                {
+                                    <span class="status-completed">Completed on @status.CompletedAt?.ToString("MMM dd, yyyy HH:mm")</span>
+                                }
+                                else
+                                {
+                                    <span class="status-pending">Pending</span>
+                                }
+                            </div>
+                        </div>
+                        @if (status.IsCompleted)
+                        {
+                            <button type="button" class="btn-view-data" onclick="viewPageData('@status.PageName')">
+                                View Data
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Survey Data Summary -->
+        <div class="preview-section">
+            <div class="section-header">
+                <h3>Survey Data Summary</h3>
+                <button type="button" class="btn-secondary" onclick="toggleAllSections()">
+                    <i class="icon-expand"></i> Expand All
+                </button>
+            </div>
+            
+            @foreach (var draft in Model.Drafts.OrderBy(d => d.PageName))
+            {
+                <div class="data-section">
+                    <div class="data-header" onclick="toggleSection('@draft.PageName')">
+                        <h4>@draft.PageName</h4>
+                        <div class="data-meta">
+                            <span class="last-updated">Last updated: @draft.LastUpdated.ToString("MMM dd, yyyy HH:mm")</span>
+                            <i class="icon-chevron-down toggle-icon"></i>
+                        </div>
+                    </div>
+                    <div class="data-content" id="data-@draft.PageName" style="display: none;">
+                        <div class="json-preview" id="json-@draft.PageName">
+                            Loading data...
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Uploaded Images -->
+        @if (Model.Images.Any())
+        {
+            <div class="preview-section">
+                <div class="section-header">
+                    <h3>Uploaded Images (@Model.Images.Count)</h3>
+                </div>
+                
+                @foreach (var pageGroup in Model.Images.GroupBy(i => i.PageName))
+                {
+                    <div class="image-page-group">
+                        <h4>@pageGroup.Key</h4>
+                        <div class="image-grid">
+                            @foreach (var image in pageGroup)
+                            {
+                                <div class="image-item">
+                                    <div class="image-thumbnail" onclick="previewImage(@image.Id)">
+                                        <img src="@Url.Action("GetImage", new { imageId = image.Id })" 
+                                             alt="@image.OriginalFileName" 
+                                             loading="lazy" />
+                                    </div>
+                                    <div class="image-info">
+                                        <div class="image-name">@image.OriginalFileName</div>
+                                        <div class="image-meta">
+                                            <span>@(image.FileSize / 1024) KB</span>
+                                            <span>@image.UploadedAt.ToString("MMM dd HH:mm")</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <!-- Final Submission -->
+        <div class="preview-section submission-section">
+            <div class="section-header">
+                <h3>Final Submission</h3>
+            </div>
+            
+            @if (Model.IsReadyForSubmission)
+            {
+                <div class="submission-ready">
+                    <div class="ready-message">
+                        <i class="icon-check-circle"></i>
+                        <span>Your survey is ready for final submission!</span>
+                    </div>
+                    
+                    <form asp-action="FinalSubmit" method="post" id="submission-form">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="submission-checklist">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="data-reviewed" required>
+                                <span class="checkmark"></span>
+                                I have reviewed all the survey data and confirm it is accurate
+                            </label>
+                            
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="images-verified" required>
+                                <span class="checkmark"></span>
+                                I have verified all uploaded images are relevant and correct
+                            </label>
+                            
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="final-confirmation" name="confirmSubmission" value="confirmed" required>
+                                <span class="checkmark"></span>
+                                I understand that once submitted, this survey cannot be modified
+                            </label>
+                        </div>
+                        
+                        <div class="submission-actions">
+                            <button type="button" class="btn-secondary" onclick="clearDraft()">
+                                <i class="icon-trash"></i> Clear Draft
+                            </button>
+                            <button type="submit" class="btn-primary" id="submit-btn" disabled>
+                                <i class="icon-send"></i> Submit Survey
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="submission-not-ready">
+                    <div class="warning-message">
+                        <i class="icon-warning"></i>
+                        <span>Please complete all required pages before submitting the survey.</span>
+                    </div>
+                    
+                    <div class="missing-pages">
+                        <h4>Required pages not completed:</h4>
+                        <ul>
+                            @foreach (var status in Model.CompletionStatus.Where(c => !c.IsCompleted))
+                            {
+                                <li>@status.PageName</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div id="image-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeImageModal()">&times;</span>
+        <img id="modal-image" src="" alt="Preview" />
+        <div id="modal-caption"></div>
+    </div>
+</div>
+
+<!-- Page Data Modal -->
+<div id="data-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="data-modal-title">Page Data</h3>
+            <span class="close" onclick="closeDataModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <pre id="data-modal-content"></pre>
+        </div>
+    </div>
+</div>
+
+<script>
+let allExpanded = false;
+
+// Toggle individual sections
+function toggleSection(pageName) {
+    const content = document.getElementById(`data-${pageName}`);
+    const icon = content.previousElementSibling.querySelector('.toggle-icon');
+    
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        icon.classList.add('rotated');
+        loadPageData(pageName);
+    } else {
+        content.style.display = 'none';
+        icon.classList.remove('rotated');
+    }
+}
+
+// Toggle all sections
+function toggleAllSections() {
+    const sections = document.querySelectorAll('.data-content');
+    const icons = document.querySelectorAll('.toggle-icon');
+    const button = event.target.closest('button');
+    
+    allExpanded = !allExpanded;
+    
+    sections.forEach((section, index) => {
+        if (allExpanded) {
+            section.style.display = 'block';
+            icons[index].classList.add('rotated');
+            const pageName = section.id.replace('data-', '');
+            loadPageData(pageName);
+        } else {
+            section.style.display = 'none';
+            icons[index].classList.remove('rotated');
+        }
+    });
+    
+    button.innerHTML = allExpanded 
+        ? '<i class="icon-collapse"></i> Collapse All'
+        : '<i class="icon-expand"></i> Expand All';
+}
+
+// Load page data via AJAX
+function loadPageData(pageName) {
+    const container = document.getElementById(`json-${pageName}`);
+    
+    fetch(`@Url.Action("GetDraftData")?pageName=${pageName}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                container.innerHTML = `<pre>${JSON.stringify(data.data, null, 2)}</pre>`;
+            } else {
+                container.innerHTML = `<div class="error">Error loading data: ${data.message}</div>`;
+            }
+        })
+        .catch(error => {
+            container.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+        });
+}
+
+// Generate Excel report
+function generateReport() {
+    window.location.href = '@Url.Action("GenerateReport")';
+}
+
+// View HTML preview
+function viewHtmlPreview() {
+    window.open('@Url.Action("HtmlPreview")', '_blank');
+}
+
+// View page data in modal
+function viewPageData(pageName) {
+    fetch(`@Url.Action("GetDraftData")?pageName=${pageName}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('data-modal-title').textContent = `${pageName} Data`;
+                document.getElementById('data-modal-content').textContent = JSON.stringify(data.data, null, 2);
+                document.getElementById('data-modal').style.display = 'block';
+            } else {
+                alert(`Error loading data: ${data.message}`);
+            }
+        })
+        .catch(error => {
+            alert(`Error: ${error.message}`);
+        });
+}
+
+// Preview image in modal
+function previewImage(imageId) {
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('modal-image');
+    
+    modalImg.src = `@Url.Action("GetImage")?imageId=${imageId}`;
+    modal.style.display = 'block';
+}
+
+// Close modals
+function closeImageModal() {
+    document.getElementById('image-modal').style.display = 'none';
+}
+
+function closeDataModal() {
+    document.getElementById('data-modal').style.display = 'none';
+}
+
+// Clear draft data
+function clearDraft() {
+    if (confirm('Are you sure you want to clear all draft data? This action cannot be undone.')) {
+        fetch('@Url.Action("ClearDraft")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Draft data cleared successfully');
+                location.reload();
+            } else {
+                alert(`Error: ${data.message}`);
+            }
+        })
+        .catch(error => {
+            alert(`Error: ${error.message}`);
+        });
+    }
+}
+
+// Enable submit button when all checkboxes are checked
+document.addEventListener('DOMContentLoaded', function() {
+    const checkboxes = document.querySelectorAll('.submission-checklist input[type="checkbox"]');
+    const submitBtn = document.getElementById('submit-btn');
+    
+    if (checkboxes.length > 0 && submitBtn) {
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+                submitBtn.disabled = !allChecked;
+            });
+        });
+    }
+    
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+        const imageModal = document.getElementById('image-modal');
+        const dataModal = document.getElementById('data-modal');
+        
+        if (event.target === imageModal) {
+            imageModal.style.display = 'none';
+        }
+        if (event.target === dataModal) {
+            dataModal.style.display = 'none';
+        }
+    }
+});
+
+// Form submission confirmation
+document.getElementById('submission-form')?.addEventListener('submit', function(e) {
+    if (!confirm('Are you sure you want to submit this survey? This action cannot be undone.')) {
+        e.preventDefault();
+    }
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "SurveyPreview")

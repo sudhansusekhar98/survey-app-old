@@ -1,0 +1,531 @@
+@model AnalyticaDocs.Models.TeamAssignmentViewModel
+
+@{
+    ViewData["Title"] = "Step 3: Team Assignment & Deadline";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/survey-assignment-team.css" />
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progress Steps -->
+            <div class="progress-steps mb-4">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Implementation Type</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <div class="step-label">General Information</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Team & Deadline</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Final Confirmation</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-white text-dark border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2 text-primary"></i>
+                        Step 3: Team Assignment & Deadline
+                    </h5>
+                    <small class="text-muted">Survey: @Model.SurveyNumber</small>
+                </div>
+
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(TempData["ErrorMessage"]?.ToString()))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(TempData["SuccessMessage"]?.ToString()))
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form asp-action="TeamAssignment" method="post">
+                        <input type="hidden" asp-for="AssignmentId" />
+                        <input type="hidden" asp-for="SurveyNumber" />
+
+                        <div class="row">
+                            <!-- Deadline Selection -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label asp-for="DueDate" class="form-label required">
+                                        <i class="fas fa-calendar-alt me-2"></i>
+                                        Survey Deadline
+                                    </label>
+                                    <input type="datetime-local" 
+                                           asp-for="DueDate" 
+                                           class="form-control" 
+                                           required 
+                                           min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                                    <div class="form-text">
+                                        Select when this survey assignment should be completed
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Priority Selection -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label class="form-label">
+                                        <i class="fas fa-flag me-2"></i>
+                                        Priority Level
+                                    </label>
+                                    <select class="form-control" name="Priority">
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="Low">Low</option>
+                                        <option value="High">High</option>
+                                        <option value="Urgent">Urgent</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Member Selection -->
+                        <div class="form-group mb-4">
+                            <label class="form-label required">
+                                <i class="fas fa-user-friends me-2"></i>
+                                Select Team Members
+                            </label>
+                            
+                            <div class="current-members mb-3">
+                                @if (Model.CurrentTeamMembers.Any())
+                                {
+                                    <h6>Currently Assigned Members:</h6>
+                                    <div class="row">
+                                        @foreach (var member in Model.CurrentTeamMembers)
+                                        {
+                                            <div class="col-md-4 mb-2">
+                                                <div class="member-badge">
+                                                    <i class="fas fa-user-check text-success me-2"></i>
+                                                    @member.UserName (@member.UserRole)
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <hr />
+                                }
+                            </div>
+
+                            <div class="available-users">
+                                <h6>Available Users:</h6>
+                                <div class="row">
+                                    @foreach (var user in Model.AvailableUsers)
+                                    {
+                                        <div class="col-md-4 mb-3">
+                                            <div class="form-check user-selection">
+                                                <input class="form-check-input" 
+                                                       type="checkbox" 
+                                                       name="SelectedUserIds" 
+                                                       value="@user.UserId" 
+                                                       id="user_@user.UserId"
+                                                       @(Model.CurrentTeamMembers.Any(m => m.UserId == user.UserId) ? "checked" : "") />
+                                                <label class="form-check-label user-card" for="user_@user.UserId">
+                                                    <div class="user-info">
+                                                        <div class="user-name">@user.UserName</div>
+                                                        <div class="user-role">@user.RoleDescription</div>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes Section -->
+                        <div class="form-group mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-sticky-note me-2"></i>
+                                Assignment Notes (Optional)
+                            </label>
+                            <textarea class="form-control" 
+                                      name="Notes" 
+                                      rows="3" 
+                                      placeholder="Add any special instructions or notes for the team..."></textarea>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("GeneralInfo", new { assignmentId = Model.AssignmentId })" 
+                               class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Back to General Info
+                            </a>
+                            
+                            <div class="d-flex gap-3">
+                                <button type="button" 
+                                        class="btn btn-outline-secondary btn-save-draft" 
+                                        onclick="saveTeamAssignmentDraft()">
+                                    <i class="fas fa-save me-2"></i>
+                                    Save as Draft
+                                </button>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right me-2"></i>
+                                    Continue to Final Confirmation
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Page Background */
+body {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+}
+
+.container {
+    background-color: #ffffff;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e0e6ed;
+}
+
+/* Fix form controls */
+.form-control, .form-select {
+    background-color: #ffffff !important;
+    border: 1px solid #ced4da !important;
+    color: #495057 !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff !important;
+    border-color: #007bff !important;
+    color: #495057 !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* Fix labels and text */
+.form-label {
+    color: #495057 !important;
+    font-weight: 600;
+}
+
+.form-text {
+    color: #6c757d !important;
+}
+
+/* Fix textarea */
+textarea.form-control {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+    border: 1px solid #ced4da !important;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.progress-steps::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e0e6ed;
+    z-index: 1;
+}
+
+.step {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e0e6ed;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 8px auto;
+    font-size: 14px;
+}
+
+.step-label {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.step.completed .step-number {
+    background: #28a745;
+    color: white;
+}
+
+.step.completed .step-label {
+    color: #28a745;
+}
+
+.step.active .step-number {
+    background: #007bff;
+    color: white;
+}
+
+.step.active .step-label {
+    color: #007bff;
+    font-weight: 600;
+}
+
+.required::after {
+    content: " *";
+    color: #dc3545;
+}
+
+.member-badge {
+    background: #e8f5e8;
+    border: 1px solid #c3e6c3;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #155724 !important;
+}
+
+/* Fix other text elements */
+h5, h6, p, small, .text-muted {
+    color: #333333 !important;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Fix buttons */
+.btn {
+    color: #ffffff !important;
+}
+
+.btn-secondary {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+.btn-primary {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+.user-selection {
+    position: relative;
+}
+
+.user-card {
+    display: block;
+    padding: 12px;
+    border: 2px solid #e0e6ed;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #ffffff !important;
+    color: #333333 !important;
+}
+
+.user-card:hover {
+    border-color: #007bff;
+    background: #f8f9fa !important;
+    color: #333333 !important;
+}
+
+.form-check-input:checked + .user-card {
+    border-color: #007bff;
+    background: #e7f3ff !important;
+    color: #333333 !important;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #2c3e50 !important;
+    margin-bottom: 4px;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #6c757d !important;
+}
+
+.form-check-input {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+@@media (max-width: 768px) {
+    .progress-steps {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .progress-steps::before {
+        display: none;
+    }
+    
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .step-number {
+        margin: 0;
+}
+</style>
+
+@section Scripts {
+    <script>
+        // Save draft function
+        function saveTeamAssignmentDraft() {
+            const form = document.querySelector('form');
+            const formData = new FormData(form);
+            
+            // Show loading state
+            const saveBtn = document.querySelector('.btn-save-draft');
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            }
+            
+            fetch('/SurveyAssignment/SaveTeamAssignmentDraft', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    showNotification('Draft saved successfully!', 'success');
+                } else {
+                    showNotification('Failed to save draft. Please try again.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error saving draft:', error);
+                showNotification('Error saving draft. Please try again.', 'error');
+            })
+            .finally(() => {
+                // Reset button
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="fas fa-save"></i> Save as Draft';
+                }
+            });
+        }
+        
+        // Show notification function
+        function showNotification(message, type) {
+            // Remove existing notifications
+            const existingNotification = document.querySelector('.draft-notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show draft-notification`;
+            notification.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Auto-select current team members
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if draft was restored and show notification
+            @if (ViewBag.DraftRestored == true)
+            {
+                <text>showNotification('Draft data restored. You can continue editing from where you left off.', 'success');</text>
+            }
+            
+            // Set minimum date to current time
+            const now = new Date();
+            const minDateTime = now.toISOString().slice(0, 16);
+            document.querySelector('input[type="datetime-local"]').min = minDateTime;
+            
+            // If no due date is set, set it to 7 days from now
+            const dueDateInput = document.querySelector('input[name="DueDate"]');
+            if (!dueDateInput.value) {
+                const nextWeek = new Date();
+                nextWeek.setDate(nextWeek.getDate() + 7);
+                dueDateInput.value = nextWeek.toISOString().slice(0, 16);
+            }
+        });
+        
+        // Validate form before submission
+        function validateForm() {
+            const selectedUsers = document.querySelectorAll('input[name="SelectedUserIds"]:checked');
+            const dueDate = document.querySelector('input[name="DueDate"]').value;
+            
+            if (selectedUsers.length === 0) {
+                alert('Please select at least one team member.');
+                return false;
+            }
+            
+            if (!dueDate) {
+                alert('Please select a due date.');
+                return false;
+            }
+            
+            const selectedDate = new Date(dueDate);
+            const now = new Date();
+            
+            if (selectedDate <= now) {
+                alert('Due date must be in the future.');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Attach validation to form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+            }
+        });
+    </script>
+}

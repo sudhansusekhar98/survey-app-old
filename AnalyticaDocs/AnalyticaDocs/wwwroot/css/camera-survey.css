@@ -1,0 +1,408 @@
+﻿/* Camera Survey Form Styles */
+
+.camera-container {
+    background-color: #ffffff !important;
+    padding: 2rem !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+.camera-container h2 {
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+    color: #000000 !important;
+    margin-bottom: 2rem !important;
+    text-align: left !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+.camera-container h3 {
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Section Styling */
+.camera-section,
+.bg-gray-50 {
+    background-color: #ffffff !important;
+    padding: 1.5rem !important;
+    border-radius: 8px !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 1.5rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+/* Grid Layout */
+.camera-types-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.25rem !important;
+    margin-bottom: 1rem !important;
+}
+
+@media (max-width: 1024px) {
+    .camera-container {
+        padding: 1.5rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .camera-container {
+        padding: 1rem !important;
+    }
+
+    .camera-container h2 {
+        font-size: 1.25rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .camera-container h3 {
+        font-size: 0.875rem !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .camera-types-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .camera-section,
+    .bg-gray-50 {
+        padding: 1rem !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .other-devices-input-container {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .add-device-button {
+        width: 100% !important;
+        height: 44px !important;
+    }
+
+    .submit-button {
+        width: 100% !important;
+        padding: 0.75rem 2rem !important;
+    }
+
+    .take-image-btn,
+    .gallery-btn {
+        width: 100% !important;
+        padding: 0.625rem 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .camera-container {
+        padding: 0.875rem !important;
+    }
+
+    .camera-container h2 {
+        font-size: 1.125rem !important;
+    }
+
+    .camera-container h3 {
+        font-size: 0.8125rem !important;
+    }
+
+    .camera-section,
+    .bg-gray-50 {
+        padding: 0.875rem !important;
+    }
+
+    .quantity-selector {
+        gap: 0.5rem !important;
+    }
+
+    .camera-container .quantity-button-decrement,
+    .camera-container .quantity-button-increment {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 1.1rem !important;
+    }
+
+    .camera-container .quantity-display {
+        width: 35px !important;
+        height: 28px !important;
+        font-size: 0.875rem !important;
+    }
+
+    .camera-container input[type="text"],
+    .camera-container input[type="number"]:not(.quantity-display),
+    .camera-container select,
+    .camera-container textarea {
+        padding: 0.5rem !important;
+        font-size: 0.875rem !important;
+    }
+
+    .device-details {
+        padding: 1rem !important;
+    }
+
+    .submit-button {
+        font-size: 0.9375rem !important;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .camera-container .quantity-button-decrement,
+    .camera-container .quantity-button-increment {
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+
+    .add-device-button {
+        min-height: 44px !important;
+    }
+
+    .submit-button {
+        min-height: 48px !important;
+    }
+
+    .take-image-btn,
+    .gallery-btn {
+        min-height: 44px !important;
+    }
+}
+
+/* Camera Type Item */
+.camera-type-item {
+    background-color: transparent !important;
+    padding: 0.75rem 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    transition: none !important;
+}
+
+.camera-type-item:hover {
+    border-color: #f0f0f0 !important;
+    box-shadow: none !important;
+}
+
+.camera-type-item label {
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    color: #000000 !important;
+    display: block !important;
+    margin-bottom: 0 !important;
+}
+
+.camera-type-item .flex {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0.75rem !important;
+    padding: 0 !important;
+}
+
+/* Quantity Buttons */
+.camera-container .quantity-button-decrement,
+.camera-container .quantity-button-increment {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    color: white !important;
+    border: none !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    padding: 0 !important;
+    min-width: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: opacity 0.2s ease !important;
+    box-shadow: none !important;
+    line-height: 1 !important;
+}
+
+.camera-container .quantity-button-decrement {
+    background-color: #f20c23 !important;
+}
+
+.camera-container .quantity-button-decrement:hover:not(:disabled) {
+    background-color: #ff9aa2 !important;
+}
+
+.camera-container .quantity-button-increment {
+    background-color: #0ee40e !important;
+}
+
+.camera-container .quantity-button-increment:hover:not(:disabled) {
+    background-color: #7ddf7d !important;
+}
+
+.camera-container .quantity-button-decrement:disabled,
+.camera-container .quantity-button-increment:disabled {
+    background-color: #e0e0e0 !important;
+    cursor: not-allowed !important;
+    opacity: 0.5 !important;
+}
+
+/* Quantity Display */
+.camera-container .quantity-display {
+    width: 40px !important;
+    height: 32px !important;
+    text-align: center !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    background-color: white !important;
+    padding: 0 !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+}
+
+/* Form Inputs */
+.camera-container input[type="text"],
+.camera-container input[type="number"]:not(.quantity-display),
+.camera-container select,
+.camera-container textarea {
+    padding: 0.5rem 0.75rem !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 4px !important;
+    width: 100% !important;
+    font-size: 0.9rem !important;
+    transition: border-color 0.15s ease !important;
+    background-color: white !important;
+}
+
+.camera-container input:focus,
+.camera-container select:focus,
+.camera-container textarea:focus {
+    outline: none !important;
+    border-color: #80bdff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25) !important;
+}
+
+/* Add Device Button */
+.add-device-button {
+    width: 48px !important;
+    height: 48px !important;
+    background-color: #c7d2fe !important;
+    color: #4f46e5 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 1.5rem !important;
+    font-weight: 400 !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease !important;
+    box-shadow: none !important;
+    line-height: 1 !important;
+}
+
+.add-device-button:hover {
+    background-color: #a5b4fc !important;
+}
+
+/* Other Devices Section */
+.other-devices-section {
+    margin-top: 1.5rem !important;
+    padding-top: 1.5rem !important;
+    border-top: 1px solid #e0e0e0 !important;
+}
+
+.other-devices-section label {
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+    margin-bottom: 0.75rem !important;
+    display: block !important;
+}
+
+.other-devices-input-container {
+    display: flex !important;
+    gap: 0.75rem !important;
+    align-items: center !important;
+}
+
+.other-devices-input-container input {
+    flex: 1 !important;
+    height: 48px !important;
+}
+
+/* Submit Button */
+.submit-button {
+    background-color: #6366f1 !important;
+    color: white !important;
+    padding: 0.875rem 2.5rem !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: #4f46e5 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15) !important;
+}
+
+.submit-button:disabled {
+    background-color: #9ca3af !important;
+    cursor: not-allowed !important;
+    opacity: 0.6 !important;
+}
+
+/* Device Details */
+.device-details {
+    margin-top: 1rem !important;
+    padding: 1.25rem !important;
+    background-color: #f8f9fa !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 6px !important;
+}
+
+/* Image Upload Buttons */
+.take-image-btn,
+.gallery-btn {
+    padding: 0.625rem 1.25rem !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.take-image-btn {
+    background-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.take-image-btn:hover {
+    background-color: #2563eb !important;
+}
+
+.gallery-btn {
+    background-color: #6b7280 !important;
+    color: white !important;
+}
+
+.gallery-btn:hover {
+    background-color: #4b5563 !important;
+}
+
+/* Utility Classes */
+.space-y-8 > * + * {
+    margin-top: 2rem !important;
+}

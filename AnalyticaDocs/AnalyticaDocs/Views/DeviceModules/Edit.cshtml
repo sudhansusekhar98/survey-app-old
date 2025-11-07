@@ -1,0 +1,77 @@
+@model AnalyticaDocs.Models.DeviceModulesModel.DeviceModuleCRUDViewModel
+@{
+    ViewData["Title"] = "Edit Device Module";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/device-modules-form.css" asp-append-version="true" />
+
+<div class="device-module-form-container">
+    <div class="form-header">
+        <a asp-action="Index" class="back-button">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+        <h1 class="form-title">
+            <i class="bi bi-pencil"></i>
+            Edit Device Module
+        </h1>
+        <p class="form-subtitle">Update module information</p>
+    </div>
+
+    <div class="form-card">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-section">
+                <h3 class="section-title">Module Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="ModuleName" class="form-label">
+                            Module Name <span class="required">*</span>
+                        </label>
+                        <input asp-for="ModuleName" class="form-control" placeholder="e.g., Camera, Network Switch" />
+                        <span asp-validation-for="ModuleName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter module description..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="IsActive" class="form-label">Status</label>
+                        <div class="checkbox-wrapper">
+                            <input asp-for="IsActive" type="checkbox" class="form-checkbox" id="isActiveCheckbox" />
+                            <label for="isActiveCheckbox" class="checkbox-label">
+                                <i class="bi bi-check-circle"></i>
+                                Module is Active
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Index" class="btn-cancel">
+                    <i class="bi bi-x-circle"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-check-circle"></i>
+                    Update Module
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

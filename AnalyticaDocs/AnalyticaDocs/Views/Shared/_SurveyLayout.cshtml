@@ -1,0 +1,167 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Survey Application</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/x-icon" href="~/img/favicon/favicon.png" />
+    <link rel="stylesheet" href="~/css/survey-sidebar.css" asp-append-version="true" />
+    
+    <!-- Core Styles -->
+    @await Html.PartialAsync("Sections/_Styles")
+    
+    <!-- Page Styles -->
+    @RenderSection("PageStyles", required: false)
+</head>
+<body>
+    <div class="survey-workflow-layout">
+        <!-- Side Navbar -->
+        <aside class="survey-sidebar">
+            <div class="survey-sidebar-header">
+                <h3>Survey</h3>
+            </div>
+            
+            <nav>
+                <ul class="survey-nav-list">
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "ImplementationType")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "ImplementationType" ? "active" : "")">
+                            <i class="bi bi-layers survey-nav-icon"></i>
+                            <span>Implementation Survey Selection</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("GeneralInfoSurveyorForm", "GeneralInfoSurveyor")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "GeneralInfoSurveyor" ? "active" : "")">
+                            <i class="bi bi-info-circle survey-nav-icon"></i>
+                            <span>General Information</span>
+                        </a>
+                    </li>
+
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "DeviceModuleSelector")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "DeviceModuleSelector" ? "active" : "")">
+                            <i class="bi bi-cpu survey-nav-icon"></i>
+                            <span>Device Module Selector</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("SubLocationSelectorSurveyorForm", "SubLocationSelectorSurveyorForm")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "SubLocationSelectorSurveyorForm" ? "active" : "")">
+                            <i class="bi bi-geo-alt survey-nav-icon"></i>
+                            <span>Sub Location Information</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "PoleInfrastructure")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "PoleInfrastructure" ? "active" : "")">
+                            <i class="bi bi-building survey-nav-icon"></i>
+                            <span>Infrastructure</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "Camera")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Camera" ? "active" : "")">
+                            <i class="bi bi-camera survey-nav-icon"></i>
+                            <span>Camera Types and Mounting</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "Announcements")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Announcements" ? "active" : "")">
+                            <i class="bi bi-megaphone survey-nav-icon"></i>
+                            <span>Announcements</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "NetworkSwitch")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "NetworkSwitch" ? "active" : "")">
+                            <i class="bi bi-hdd-network survey-nav-icon"></i>
+                            <span>Network Switch</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "Transceiver")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Transceiver" ? "active" : "")">
+                            <i class="bi bi-broadcast-pin survey-nav-icon"></i>
+                            <span>Transreceiver Module</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "PatchPanel")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "PatchPanel" ? "active" : "")">
+                            <i class="bi bi-grid-3x3-gap survey-nav-icon"></i>
+                            <span>Patch Panel</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "Rack")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Rack" ? "active" : "")">
+                            <i class="bi bi-server survey-nav-icon"></i>
+                            <span>Rack</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "UPS")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "UPS" ? "active" : "")">
+                            <i class="bi bi-battery-charging survey-nav-icon"></i>
+                            <span>UPS and Power Supply</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "TrafficAvailability")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "TrafficAvailability" ? "active" : "")">
+                            <i class="bi bi-signpost-split survey-nav-icon"></i>
+                            <span>Traffic Availability</span>
+                        </a>
+                    </li>
+                    
+                    <li class="survey-nav-item">
+                        <a href="@Url.Action("Index", "Cable")" class="survey-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Cable" ? "active" : "")">
+                            <i class="bi bi-bezier2 survey-nav-icon"></i>
+                            <span>Cable</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="survey-main-content">
+            <div class="survey-content-header">
+                <div class="survey-breadcrumb">
+                    <a href="@Url.Action("Index", "Home")">Dashboard</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>@ViewData["Title"]</span>
+                </div>
+                
+                <div class="survey-user-info">
+                    @if (HttpContextAccessor.HttpContext?.Session.GetString("UserName") != null)
+                    {
+                        <div>
+                            <div class="survey-user-email">@HttpContextAccessor.HttpContext.Session.GetString("UserName")</div>
+                            <div class="survey-user-role">Surveyor</div>
+                        </div>
+                        <i class="bi bi-person-circle" style="font-size: 2rem; color: #6366f1;"></i>
+                    }
+                </div>
+            </div>
+            
+            <div class="survey-content-wrapper">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <!-- Core Scripts -->
+    @await Html.PartialAsync("Sections/_Scripts")
+    
+    <!-- Page Scripts -->
+    @RenderSection("PageScripts", required: false)
+    
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

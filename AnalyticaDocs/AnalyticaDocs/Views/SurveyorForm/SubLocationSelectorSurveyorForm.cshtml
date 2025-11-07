@@ -1,0 +1,63 @@
+﻿@model AnalyticaDocs.Models.SurveyorFormModels.SubLocationSelectorSurveyorFormModel
+@{
+    ViewBag.Title = "Sub-Location Selector";
+    ViewData["Title"] = "Sub-Location Selector";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/general-info.css" />
+
+<div class="general-info-container">
+    <h2 class="general-info-heading">Sub-Location Selector</h2>
+
+    @using (Html.BeginForm("SubLocationSelectorSurveyorForm", "SubLocationSelectorSurveyorForm", FormMethod.Post))
+    {
+        <div class="form-grid">
+            <div>
+                @Html.LabelFor(m => m.SubLocationName, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.SubLocationName, new { @class = "form-input", placeholder = "Enter sub-location name" })
+                @Html.ValidationMessageFor(m => m.SubLocationName)
+            </div>
+
+            <div>
+                <label class="form-label">GPS Coordinates</label>
+                <div class="gps-controls">
+                    <input type="button" value="GPS Current Location" class="btn-gps-current" onclick="getGpsLocation()" />
+                    @if (!string.IsNullOrEmpty(Model.Latitude) || !string.IsNullOrEmpty(Model.Longitude))
+                    {
+                        <button type="submit" formaction="@Url.Action("ClearGps")" class="btn-clear-location">Clear Location</button>
+                    }
+                    @Html.TextBoxFor(m => m.Latitude, new { placeholder = "Enter Latitude", @class = "form-input gps-input-latitude", id = "Latitude" })
+                    @Html.TextBoxFor(m => m.Longitude, new { placeholder = "Enter Longitude", @class = "form-input gps-input-longitude", id = "Longitude" })
+                </div>
+                @if (!string.IsNullOrEmpty(Model.GpsMessage))
+                {
+                    <p class="gps-message @(Model.GpsMessageColor)">@Model.GpsMessage</p>
+                }
+            </div>
+
+            <div class="col-span-full">
+                <button type="submit" class="btn-submit">Add Sub-Location</button>
+            </div>
+        </div>
+    }
+
+    @* Survey Navigation Buttons *@
+    @await Html.PartialAsync("_SurveyNavigation", "SubLocation")
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        function getGpsLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (pos) {
+                    document.getElementById("Latitude").value = pos.coords.latitude;
+                    document.getElementById("Longitude").value = pos.coords.longitude;
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+    </script>
+}

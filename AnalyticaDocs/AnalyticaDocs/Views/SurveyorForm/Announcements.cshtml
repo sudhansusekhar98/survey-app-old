@@ -1,0 +1,176 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.AnnouncementsModel
+@{
+    ViewData["Title"] = "Announcements";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/announcements.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="announcements-content">
+    <h2>Announcements</h2>
+    <p class="subtitle">Configure announcements for different device types.</p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <form asp-action="Index" method="post" enctype="multipart/form-data" id="announcements-form">
+        @Html.AntiForgeryToken()
+        
+        <!-- Public Announcement Device Card -->
+        <div class="device-card">
+            <div class="device-header">
+                <!-- Device Name -->
+                <div class="device-field">
+                    <label class="field-label">Device</label>
+                    <div class="device-name">Public Announcement</div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="device-field">
+                    <label class="field-label">Quantity</label>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity()">-</button>
+                        <span class="quantity-display" id="quantity-display">@Model.PublicAnnouncementQuantity.ToString("D2")</span>
+                        <input type="hidden" name="PublicAnnouncementQuantity" id="quantity-input" value="@Model.PublicAnnouncementQuantity" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity()">+</button>
+                    </div>
+                </div>
+
+                <!-- Remarks -->
+                <div class="device-field">
+                    <label class="field-label">Remarks</label>
+                    <textarea name="PublicAnnouncementRemarks" 
+                              class="remarks-textarea" 
+                              placeholder="Add remarks here...">@Model.PublicAnnouncementRemarks</textarea>
+                </div>
+
+                <!-- Images -->
+                <div class="device-field">
+                    <label class="field-label">Images</label>
+                    <div class="image-buttons">
+                        <button type="button" class="image-btn" onclick="browseImages()">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            Browse
+                        </button>
+                        <button type="button" class="image-btn" onclick="takePhoto()">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Take
+                        </button>
+                        <button type="button" class="image-btn" onclick="openGallery()">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                            Gallery
+                        </button>
+                    </div>
+                    <input type="file" 
+                           name="PublicAnnouncementImages" 
+                           multiple 
+                           accept="image/*" 
+                           class="hidden-input" 
+                           id="image-input" 
+                           onchange="handleFileChange(event)" />
+                    <div class="image-preview" id="image-preview"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-section">
+            <button type="submit" class="submit-button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                Save & Upload
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+// Increment quantity
+function incrementQuantity() {
+    const displayElement = document.getElementById('quantity-display');
+    const inputElement = document.getElementById('quantity-input');
+    let currentValue = parseInt(inputElement.value);
+    currentValue++;
+    displayElement.textContent = String(currentValue).padStart(2, '0');
+    inputElement.value = currentValue;
+}
+
+// Decrement quantity
+function decrementQuantity() {
+    const displayElement = document.getElementById('quantity-display');
+    const inputElement = document.getElementById('quantity-input');
+    let currentValue = parseInt(inputElement.value);
+    if (currentValue > 0) {
+        currentValue--;
+        displayElement.textContent = String(currentValue).padStart(2, '0');
+        inputElement.value = currentValue;
+    }
+}
+
+// Image handling functions
+function browseImages() {
+    document.getElementById('image-input').click();
+}
+
+function takePhoto() {
+    const input = document.getElementById('image-input');
+    input.setAttribute('capture', 'environment');
+    input.click();
+}
+
+function openGallery() {
+    const input = document.getElementById('image-input');
+    input.removeAttribute('capture');
+    input.click();
+}
+
+function handleFileChange(event) {
+    const files = event.target.files;
+    const previewElement = document.getElementById('image-preview');
+    
+    if (previewElement && files.length > 0) {
+        previewElement.innerHTML = '';
+        Array.from(files).forEach((file) => {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'preview-img';
+                    previewElement.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Announcements form initialized');
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "Announcements")

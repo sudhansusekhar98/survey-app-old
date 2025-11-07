@@ -1,0 +1,391 @@
+@model List<AnalyticaDocs.Models.NoticeBoardModel>
+@{
+    ViewData["Title"] = "Notice Board Management";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .notice-management-container {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .btn-create-notice {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        color: white;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: none;
+    }
+
+    .btn-create-notice:hover {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    .notices-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .notice-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 1.5rem;
+        transition: all 0.3s;
+        border-left: 4px solid;
+    }
+
+    .notice-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+    }
+
+    .notice-card.warning { border-left-color: #f59e0b; }
+    .notice-card.success { border-left-color: #10b981; }
+    .notice-card.info { border-left-color: #3b82f6; }
+    .notice-card.primary { border-left-color: #6366f1; }
+    .notice-card.danger { border-left-color: #ef4444; }
+
+    .notice-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .notice-type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .notice-type-badge.warning {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .notice-type-badge.success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .notice-type-badge.info {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .notice-type-badge.primary {
+        background: #e0e7ff;
+        color: #4f46e5;
+    }
+
+    .notice-type-badge.danger {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .priority-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .priority-high {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .priority-medium {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .priority-normal {
+        background: #e5e7eb;
+        color: #6b7280;
+    }
+
+    .notice-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+    }
+
+    .notice-description {
+        color: #64748b;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .notice-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .notice-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        color: #64748b;
+    }
+
+    .notice-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .btn-action {
+        flex: 1;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+    }
+
+    .btn-edit {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .btn-edit:hover {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .btn-delete:hover {
+        background: #ef4444;
+        color: white;
+    }
+
+    .status-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+    }
+
+    .status-active {
+        background: #10b981;
+    }
+
+    .status-inactive {
+        background: #ef4444;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+        color: #64748b;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #94a3b8;
+    }
+</style>
+
+<div class="notice-management-container">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="bi bi-bell-fill"></i>
+            Notice Board Management
+        </h1>
+        <a href="@Url.Action("Create")" class="btn-create-notice">
+            <i class="bi bi-plus-circle-fill"></i>
+            Create Notice
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="notices-grid">
+            @foreach (var notice in Model)
+            {
+                <div class="notice-card @notice.NoticeType">
+                    <div class="notice-card-header">
+                        <span class="notice-type-badge @notice.NoticeType">
+                            <i class="@notice.IconClass"></i>
+                            @notice.NoticeType
+                        </span>
+                        <span class="priority-badge priority-@notice.PriorityText.ToLower()">
+                            @notice.PriorityText
+                        </span>
+                    </div>
+
+                    <h3 class="notice-title">@notice.Title</h3>
+                    
+                    @if (!string.IsNullOrEmpty(notice.Description))
+                    {
+                        <p class="notice-description">@notice.Description</p>
+                    }
+
+                    <div class="notice-meta">
+                        <div class="notice-meta-item">
+                            <i class="bi bi-person-circle"></i>
+                            <span>Created by: @notice.CreatedBy</span>
+                        </div>
+                        <div class="notice-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>@notice.CreatedDate.ToString("MMM dd, yyyy HH:mm")</span>
+                        </div>
+                        @if (notice.ExpiryDate.HasValue)
+                        {
+                            <div class="notice-meta-item">
+                                <i class="bi bi-hourglass-split"></i>
+                                <span>Expires: @notice.ExpiryDate.Value.ToString("MMM dd, yyyy")</span>
+                            </div>
+                        }
+                        <div class="notice-meta-item">
+                            <span class="status-indicator @(notice.IsActive ? "status-active" : "status-inactive")"></span>
+                            <span>@(notice.IsActive ? "Active" : "Inactive")</span>
+                        </div>
+                    </div>
+
+                    @if (notice.CreatedByUserID.ToString() == Context.Session.GetString("UserID"))
+                    {
+                        <div class="notice-actions">
+                            <a href="@Url.Action("Edit", new { id = notice.NoticeID })" class="btn-action btn-edit">
+                                <i class="bi bi-pencil-fill"></i>
+                                Edit
+                            </a>
+                            <button type="button" class="btn-action btn-delete" onclick="deleteNotice(@notice.NoticeID, '@notice.Title')">
+                                <i class="bi bi-trash-fill"></i>
+                                Delete
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h3>No Notices Found</h3>
+            <p>Start by creating your first notice to communicate with your team.</p>
+            <a href="@Url.Action("Create")" class="btn-create-notice mt-3">
+                <i class="bi bi-plus-circle-fill"></i>
+                Create First Notice
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Html.AntiForgeryToken()
+    <script>
+        function deleteNotice(noticeId, title) {
+            if (confirm(`Are you sure you want to delete the notice: "${title}"?`)) {
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                
+                fetch('@Url.Action("Delete")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'RequestVerificationToken': token
+                    },
+                    body: `id=${noticeId}&__RequestVerificationToken=${encodeURIComponent(token)}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success message
+                        alert('✓ ' + data.message);
+                        // Reload the page to show updated list
+                        window.location.reload();
+                    } else {
+                        // Show error message
+                        alert('✗ ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('Error: ' + error.message);
+                });
+            }
+        }
+    </script>
+}

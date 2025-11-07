@@ -1,0 +1,106 @@
+@model AnalyticaDocs.Models.DeviceModulesModel.DeviceCRUDViewModel
+
+@{
+    ViewData["Title"] = "Edit Device";
+}
+
+<link rel="stylesheet" href="~/css/device-modules-form.css" />
+
+<div class="form-container">
+    <div class="form-header">
+        <a asp-action="Index" asp-route-moduleId="@Model.DeviceModuleId" class="back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to Devices
+        </a>
+        <h1 class="form-title">
+            <i class="bi bi-pencil"></i>
+            Edit Device
+        </h1>
+    </div>
+
+    <div class="form-card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-section">
+                <h3 class="section-title">Device Information</h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label asp-for="DeviceModuleId" class="form-label">
+                            Device Module <span class="required">*</span>
+                        </label>
+                        <select asp-for="DeviceModuleId" class="form-control" required>
+                            <option value="">Select Module</option>
+                            @foreach (var module in Model.AvailableModules)
+                            {
+                                <option value="@module.Id">@module.ModuleName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="DeviceModuleId" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="DeviceCode" class="form-label">Device Code</label>
+                        <input asp-for="DeviceCode" class="form-control" placeholder="e.g., CAM-001">
+                        <span asp-validation-for="DeviceCode" class="field-validation-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DeviceName" class="form-label">
+                        Device Name <span class="required">*</span>
+                    </label>
+                    <input asp-for="DeviceName" class="form-control" placeholder="Enter device name" required>
+                    <span asp-validation-for="DeviceName" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter device description"></textarea>
+                    <span asp-validation-for="Description" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Specifications" class="form-label">Technical Specifications</label>
+                    <textarea asp-for="Specifications" class="form-control" rows="4" placeholder="Enter technical specifications"></textarea>
+                    <span asp-validation-for="Specifications" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label asp-for="DisplayOrder" class="form-label">Display Order</label>
+                        <input asp-for="DisplayOrder" type="number" class="form-control" min="0">
+                        <span asp-validation-for="DisplayOrder" class="field-validation-error"></span>
+                        <small class="form-hint">Used for sorting devices in lists</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input asp-for="IsActive" type="checkbox" class="checkbox-input">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">Active</span>
+                        </label>
+                        <small class="form-hint">Device is active and available for selection</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-check-circle"></i>
+                    Update Device
+                </button>
+                <a asp-action="Index" asp-route-moduleId="@Model.DeviceModuleId" class="btn-cancel">
+                    <i class="bi bi-x-circle"></i>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

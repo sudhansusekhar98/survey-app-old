@@ -1,0 +1,238 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.TransceiverModel
+@{
+    ViewData["Title"] = "Transceiver Module Configuration";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/transceiver.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="transceiver-container">
+    <h2>Transreceiver Module</h2>
+    <p class="subtitle">Configure and document transreceiver module specifications.</p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <form asp-action="Index" method="post" enctype="multipart/form-data" id="transceiver-form">
+        <!-- Main Section -->
+        <div class="main-section">
+            <div class="config-row">
+                <!-- 1G Quantity -->
+                <div class="config-item">
+                    <label class="config-label">1G Quantity</label>
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('oneG')">-</button>
+                        <span class="quantity-display" id="oneG-display">@Model.OneGQuantity.ToString("D2")</span>
+                        <input type="hidden" name="OneGQuantity" id="oneG" value="@Model.OneGQuantity" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('oneG')">+</button>
+                    </div>
+                    <div class="remarks-field">
+                        <label class="remarks-label">1G Remarks</label>
+                        <textarea name="OneGRemarks" class="remarks-textarea" rows="3" placeholder="e.g., Working fine">@Model.OneGRemarks</textarea>
+                    </div>
+                </div>
+
+                <!-- 10G Quantity -->
+                <div class="config-item">
+                    <label class="config-label">10G Quantity</label>
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('tenG')">-</button>
+                        <span class="quantity-display" id="tenG-display">@Model.TenGQuantity.ToString("D2")</span>
+                        <input type="hidden" name="TenGQuantity" id="tenG" value="@Model.TenGQuantity" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('tenG')">+</button>
+                    </div>
+                    <div class="remarks-field">
+                        <label class="remarks-label">10G Remarks</label>
+                        <textarea name="TenGRemarks" class="remarks-textarea" rows="3" placeholder="e.g., Not working">@Model.TenGRemarks</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Ports Section -->
+        <div class="custom-ports-section">
+            <div id="custom-ports-container">
+                @if (Model.CustomPorts != null && Model.CustomPorts.Any())
+                {
+                    @for (int i = 0; i < Model.CustomPorts.Count; i++)
+                    {
+                        <div class="custom-port-card" data-port-index="@i">
+                            <button type="button" class="remove-btn" onclick="removeCustomPort(@i)">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                            <input type="text" name="CustomPorts[@i].PortName" class="port-name-input" placeholder="e.g., 2G, 3G, SFP+" value="@Model.CustomPorts[i].PortName" />
+                            <div class="port-config-grid">
+                                <div>
+                                    <label class="config-label">Quantity</label>
+                                    <div class="quantity-selector">
+                                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('customPort-@i')">-</button>
+                                        <span class="quantity-display" id="customPort-@i-display">@Model.CustomPorts[i].Quantity.ToString("D2")</span>
+                                        <input type="hidden" name="CustomPorts[@i].Quantity" id="customPort-@i" value="@Model.CustomPorts[i].Quantity" />
+                                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('customPort-@i')">+</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="remarks-label">Remarks</label>
+                                    <textarea name="CustomPorts[@i].Remarks" class="remarks-textarea" rows="3" placeholder="e.g., Custom port remarks">@Model.CustomPorts[i].Remarks</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- Add Port Button -->
+            <button type="button" class="add-port-btn" onclick="addCustomPort()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Add Port
+            </button>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-section">
+            <button type="submit" class="submit-button">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+let portCount = @(Model.CustomPorts?.Count ?? 0);
+
+// Quantity selector functions
+function incrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    const display = document.getElementById(inputId + '-display');
+    const currentValue = parseInt(input.value) || 0;
+    const newValue = currentValue + 1;
+    input.value = newValue;
+    display.textContent = String(newValue).padStart(2, '0');
+}
+
+function decrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    const display = document.getElementById(inputId + '-display');
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue > 0) {
+        const newValue = currentValue - 1;
+        input.value = newValue;
+        display.textContent = String(newValue).padStart(2, '0');
+    }
+}
+
+// Add custom port
+function addCustomPort() {
+    const container = document.getElementById('custom-ports-container');
+    const portIndex = portCount++;
+    
+    const portHtml = `
+        <div class="custom-port-card" data-port-index="${portIndex}">
+            <button type="button" class="remove-btn" onclick="removeCustomPort(${portIndex})">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <input type="text" name="CustomPorts[${portIndex}].PortName" class="port-name-input" placeholder="e.g., 2G, 3G, SFP+" />
+            <div class="port-config-grid">
+                <div>
+                    <label class="config-label">Quantity</label>
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('customPort-${portIndex}')">-</button>
+                        <span class="quantity-display" id="customPort-${portIndex}-display">00</span>
+                        <input type="hidden" name="CustomPorts[${portIndex}].Quantity" id="customPort-${portIndex}" value="0" />
+                        <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('customPort-${portIndex}')">+</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="remarks-label">Remarks</label>
+                    <textarea name="CustomPorts[${portIndex}].Remarks" class="remarks-textarea" rows="3" placeholder="e.g., Custom port remarks"></textarea>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', portHtml);
+}
+
+// Remove custom port
+function removeCustomPort(portIndex) {
+    const container = document.getElementById('custom-ports-container');
+    const ports = container.querySelectorAll('.custom-port-card');
+    
+    ports.forEach((port, idx) => {
+        if (port.getAttribute('data-port-index') == portIndex) {
+            port.remove();
+        }
+    });
+    
+    // Reindex remaining ports
+    const remainingPorts = container.querySelectorAll('.custom-port-card');
+    remainingPorts.forEach((port, newIndex) => {
+        port.setAttribute('data-port-index', newIndex);
+        
+        // Update all inputs and buttons
+        const inputs = port.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            const name = input.getAttribute('name');
+            if (name) {
+                const newName = name.replace(/CustomPorts\[\d+\]/, `CustomPorts[${newIndex}]`);
+                input.setAttribute('name', newName);
+            }
+            const id = input.getAttribute('id');
+            if (id && id.startsWith('customPort-')) {
+                const newId = `customPort-${newIndex}`;
+                input.setAttribute('id', newId);
+            }
+        });
+        
+        // Update display span
+        const display = port.querySelector('.quantity-display');
+        if (display && display.id.startsWith('customPort-')) {
+            display.id = `customPort-${newIndex}-display`;
+        }
+        
+        // Update button onclick
+        const buttons = port.querySelectorAll('.quantity-btn');
+        buttons.forEach(btn => {
+            const onclick = btn.getAttribute('onclick');
+            if (onclick && onclick.includes('customPort-')) {
+                const newOnclick = onclick.replace(/customPort-\d+/, `customPort-${newIndex}`);
+                btn.setAttribute('onclick', newOnclick);
+            }
+        });
+        
+        // Update remove button
+        const removeBtn = port.querySelector('.remove-btn');
+        if (removeBtn) {
+            removeBtn.setAttribute('onclick', `removeCustomPort(${newIndex})`);
+        }
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Transceiver form initialized');
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "Transceiver")
+</div>

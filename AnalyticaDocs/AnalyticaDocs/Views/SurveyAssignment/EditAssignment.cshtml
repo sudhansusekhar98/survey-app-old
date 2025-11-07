@@ -1,0 +1,604 @@
+@model AnalyticaDocs.Models.EditAssignmentViewModel
+@{
+    ViewData["Title"] = "Edit Assignment";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/general-info.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignment-views.css" asp-append-version="true" />
+
+<style>
+    /* Override any dark styles that might be interfering */
+    body {
+        background-color: #ffffff !important;
+        color: #1f2937 !important;
+    }
+    
+    .general-info-container {
+        background-color: #ffffff !important;
+        color: #1f2937 !important;
+        min-height: 100vh;
+        padding: 2rem;
+    }
+    
+    .general-info-content {
+        background-color: #ffffff !important;
+        color: #1f2937 !important;
+    }
+    
+    .form-card {
+        background-color: #ffffff !important;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
+    
+    .page-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    
+    .page-title {
+        color: #1f2937 !important;
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .page-subtitle {
+        color: #6b7280 !important;
+        font-size: 1rem;
+        margin-top: 0.5rem;
+    }
+    
+    .form-section {
+        margin-bottom: 2.5rem;
+        padding: 1.5rem;
+        background-color: #f9fafb;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .section-title {
+        color: #1f2937 !important;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .form-label {
+        color: #4b5563 !important;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .form-control {
+        background-color: #ffffff !important;
+        color: #1f2937 !important;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 0.75rem;
+        font-size: 1rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+        outline: none;
+    }
+    
+    .form-control option {
+        background-color: #ffffff !important;
+        color: #1f2937 !important;
+    }
+    
+    .text-danger {
+        color: #dc2626 !important;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+    
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e5e7eb;
+    }
+    
+    .btn-cancel {
+        background-color: #6b7280 !important;
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .btn-cancel:hover {
+        background-color: #4b5563 !important;
+        color: white !important;
+        text-decoration: none;
+    }
+    
+    .btn-submit {
+        background-color: #059669 !important;
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    
+    .btn-submit:hover {
+        background-color: #047857 !important;
+    }
+    
+    .back-link {
+        color: #3b82f6 !important;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    
+    .back-link:hover {
+        color: #2563eb !important;
+        text-decoration: none;
+    }
+    
+    /* Alert Styling */
+    .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+    }
+    
+    .alert-danger {
+        background-color: #fee2e2 !important;
+        color: #991b1b !important;
+        border: 1px solid #fecaca;
+    }
+    
+    .alert-success {
+        background-color: #dcfce7 !important;
+        color: #166534 !important;
+        border: 1px solid #bbf7d0;
+    }
+    
+    .alert-warning {
+        background-color: #fffbeb !important;
+        color: #92400e !important;
+        border: 1px solid #fed7aa;
+    }
+</style>
+
+<div class="general-info-container">
+    <div class="general-info-content">
+        <!-- Back Link -->
+        <a href="@Url.Action("ViewAssignment", new { assignmentId = Model.AssignmentId })" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Assignment Details
+        </a>
+
+        <!-- Header -->
+        <div class="page-header">
+            <i class="bi bi-pencil-fill text-primary"></i>
+            <h1 class="page-title">Edit Assignment</h1>
+            <p class="page-subtitle">Modify assignment details and team members</p>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Edit Form -->
+        <form asp-action="EditAssignment" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="AssignmentId" />
+            <input type="hidden" asp-for="SurveyId" />
+
+            <div class="form-card">
+                <!-- Survey Information (Read-only) -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-clipboard-data"></i>
+                        Survey Information
+                    </h3>
+                    
+                    <div class="readonly-info">
+                        <div class="info-item">
+                            <label class="info-label">Survey Number:</label>
+                            <span class="info-value">@Model.SurveyNumber</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment Details Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-gear-fill"></i>
+                        Assignment Details
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="DueDate" class="form-label">
+                                <i class="bi bi-calendar-x"></i>
+                                Due Date
+                            </label>
+                            <input asp-for="DueDate" type="datetime-local" class="form-control" />
+                            <span asp-validation-for="DueDate" class="text-danger"></span>
+                            <small class="form-text text-muted">Optional: Set a deadline for survey completion</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Priority" class="form-label">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                Priority <span class="text-danger">*</span>
+                            </label>
+                            <select asp-for="Priority" class="form-control">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                            <span asp-validation-for="Priority" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="AssignmentStatus" class="form-label">
+                                <i class="bi bi-activity"></i>
+                                Assignment Status <span class="text-danger">*</span>
+                            </label>
+                            <select asp-for="AssignmentStatus" class="form-control">
+                                <option value="Active">Active</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                            <span asp-validation-for="AssignmentStatus" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <!-- Empty for layout balance -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Notes" class="form-label">
+                            <i class="bi bi-chat-square-text"></i>
+                            Notes
+                        </label>
+                        <textarea asp-for="Notes" class="form-control" rows="4" 
+                                  placeholder="Enter any additional notes or instructions for the team members..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Team Members Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-people"></i>
+                        Team Members
+                    </h3>
+                    <p class="section-description">Select team members for this assignment</p>
+                    
+                    <div class="team-members-grid">
+                        @for (int i = 0; i < Model.AvailableUsers.Count; i++)
+                        {
+                            var user = Model.AvailableUsers[i];
+                            var isCurrentlyAssigned = Model.TeamMembers.Any(tm => tm.UserId == user.UserId);
+                            
+                            <label class="team-member-checkbox">
+                                <input type="checkbox" 
+                                       name="SelectedTeamMembers" 
+                                       value="@user.UserId" 
+                                       @(isCurrentlyAssigned ? "checked" : "")
+                                       onchange="updateTeamMemberSelection(this)" />
+                                <div class="member-info">
+                                    <div class="member-name">@user.UserName</div>
+                                    <div class="member-role">@user.UserRole</div>
+                                </div>
+                                @if (isCurrentlyAssigned)
+                                {
+                                    <div class="current-member-badge">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Currently Assigned
+                                    </div>
+                                }
+                            </label>
+                        }
+                    </div>
+                    
+                    @if (!Model.AvailableUsers.Any())
+                    {
+                        <div class="no-users">
+                            <i class="bi bi-people"></i>
+                            <p>No users available for assignment</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Warning Section -->
+                <div class="warning-section">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Note:</strong> Changes to team members will take effect immediately. Team members who are removed will no longer have access to this survey assignment.
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <a href="@Url.Action("ViewAssignment", new { assignmentId = Model.AssignmentId })" class="btn-cancel">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn-submit">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .readonly-info {
+        background: #ffffff !important;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        margin-bottom: 1rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #4b5563 !important;
+        min-width: 150px;
+    }
+
+    .info-value {
+        color: #1f2937 !important;
+        font-weight: 500;
+    }
+
+    .section-description {
+        color: #6b7280 !important;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .team-members-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .team-member-checkbox {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: #ffffff !important;
+        position: relative;
+    }
+
+    .team-member-checkbox:hover {
+        border-color: #d1d5db;
+        background: #f9fafb !important;
+    }
+
+    .team-member-checkbox input[type="checkbox"] {
+        margin-right: 1rem;
+        transform: scale(1.2);
+        accent-color: #059669;
+    }
+
+    .team-member-checkbox input[type="checkbox"]:checked + .member-info {
+        color: #059669 !important;
+    }
+
+    .team-member-checkbox:has(input:checked) {
+        border-color: #059669;
+        background: #f0fdf4 !important;
+    }
+
+    .member-info {
+        flex: 1;
+    }
+
+    .member-name {
+        font-weight: 600;
+        color: #1f2937 !important;
+        margin-bottom: 0.25rem;
+    }
+
+    .member-role {
+        font-size: 0.875rem;
+        color: #6b7280 !important;
+    }
+
+    .current-member-badge {
+        display: flex;
+        align-items: center;
+        font-size: 0.75rem;
+        color: #059669 !important;
+        font-weight: 500;
+        background: #d1fae5 !important;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        margin-left: 0.5rem;
+    }
+
+    .current-member-badge i {
+        margin-right: 0.25rem;
+        font-size: 0.875rem;
+    }
+
+    .no-users {
+        text-align: center;
+        padding: 2rem;
+        color: #6b7280 !important;
+        background: #f9fafb !important;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .no-users i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+        color: #d1d5db !important;
+    }
+
+    .warning-section {
+        margin: 2rem 0;
+    }
+
+    .warning-section .alert {
+        border: 1px solid #f59e0b !important;
+        background-color: #fffbeb !important;
+        color: #92400e !important;
+    }
+
+    .form-text {
+        font-size: 0.875rem;
+        color: #6b7280 !important;
+        margin-top: 0.25rem;
+    }
+
+    /* Additional styling for form elements */
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    select.form-control {
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23374151' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 16px 12px;
+        padding-right: 2.5rem;
+        appearance: none;
+    }
+
+    /* Required field indicator */
+    .text-danger {
+        color: #dc2626 !important;
+    }
+
+    /* Input focus states */
+    .form-control:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+        outline: none !important;
+    }
+
+    /* Button hover effects */
+    .btn-cancel:focus,
+    .btn-submit:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+</style>
+
+<script>
+function updateTeamMemberSelection(checkbox) {
+    const memberCard = checkbox.closest('.team-member-checkbox');
+    const badge = memberCard.querySelector('.current-member-badge');
+    
+    if (checkbox.checked) {
+        memberCard.style.borderColor = '#059669';
+        memberCard.style.backgroundColor = '#f0fdf4';
+    } else {
+        memberCard.style.borderColor = '#e5e7eb';
+        memberCard.style.backgroundColor = 'white';
+    }
+}
+
+// Initialize form state
+document.addEventListener('DOMContentLoaded', function() {
+    // Ensure all checkboxes have correct styling
+    const checkboxes = document.querySelectorAll('.team-member-checkbox input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        updateTeamMemberSelection(checkbox);
+    });
+});
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

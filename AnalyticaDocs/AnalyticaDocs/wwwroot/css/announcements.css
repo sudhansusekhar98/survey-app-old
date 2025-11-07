@@ -1,0 +1,414 @@
+/* Announcements Module Styles */
+
+.announcements-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    padding: 3rem;
+}
+
+.announcements-content h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Alert Styles */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.alert-icon {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Device Card */
+.device-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.device-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.device-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.device-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    padding: 0.5rem 0;
+}
+
+/* Quantity Controls */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.quantity-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-btn-decrement {
+    background-color: #fecaca;
+    color: #dc2626;
+}
+
+.quantity-btn-decrement:hover {
+    background-color: #fca5a5;
+    transform: scale(1.05);
+}
+
+.quantity-btn-increment {
+    background-color: #86efac;
+    color: #16a34a;
+}
+
+.quantity-btn-increment:hover {
+    background-color: #4ade80;
+    transform: scale(1.05);
+}
+
+.quantity-display {
+    min-width: 50px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Remarks */
+.remarks-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.2s ease;
+}
+
+.remarks-textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.remarks-textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Image Buttons */
+.image-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.image-btn {
+    padding: 0.75rem 1rem;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.image-btn:hover {
+    background: #f9fafb;
+    border-color: #6366f1;
+    color: #6366f1;
+    transform: translateY(-2px);
+}
+
+.image-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.hidden-input {
+    display: none;
+}
+
+/* Image Preview */
+.image-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.preview-img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+}
+
+/* Submit Button */
+.submit-section {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.submit-button {
+    padding: 0.875rem 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+.submit-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .announcements-content {
+        padding: 2rem;
+        border-radius: 12px;
+    }
+
+    .device-header {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .image-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .image-preview {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .announcements-content {
+        padding: 1.5rem;
+        margin: 1rem;
+        border-radius: 8px;
+    }
+
+    .announcements-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.9375rem;
+    }
+
+    .device-card {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .device-header {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .quantity-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .quantity-display {
+        min-width: 40px;
+        font-size: 1.1rem;
+    }
+
+    .image-buttons {
+        grid-template-columns: 1fr;
+        gap: 0.625rem;
+    }
+
+    .image-btn {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+
+    .submit-button {
+        width: 100%;
+        justify-content: center;
+        padding: 0.75rem 2rem;
+    }
+
+    .submit-section {
+        margin-top: 1.5rem;
+    }
+
+    .alert {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .announcements-content {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+
+    .announcements-content h2 {
+        font-size: 1.25rem;
+    }
+
+    .subtitle {
+        font-size: 0.875rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .device-card {
+        padding: 0.875rem;
+    }
+
+    .field-label {
+        font-size: 0.8125rem;
+    }
+
+    .device-name {
+        font-size: 0.9375rem;
+    }
+
+    .quantity-controls {
+        gap: 0.5rem;
+    }
+
+    .quantity-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+
+    .quantity-display {
+        min-width: 35px;
+        font-size: 1rem;
+    }
+
+    .remarks-textarea {
+        min-height: 70px;
+        padding: 0.625rem;
+        font-size: 0.8125rem;
+    }
+
+    .image-preview {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .preview-img {
+        height: 80px;
+    }
+
+    .submit-button {
+        padding: 0.625rem 1.5rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .quantity-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .image-btn {
+        min-height: 44px;
+    }
+
+    .submit-button {
+        min-height: 48px;
+    }
+}

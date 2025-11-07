@@ -1,0 +1,233 @@
+@model AnalyticaDocs.Models.SurveyorFormModels.PatchPanelModel
+@{
+    ViewData["Title"] = "Patch Panel Configuration";
+    Layout = "~/Views/Shared/_SurveyLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/patch-panel.css" asp-append-version="true" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<div class="patch-panel-container">
+    <div class="patch-panel-content">
+        <h2>Patch Panel</h2>
+        <p class="subtitle">Configure and document patch panel specifications.</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span>
+                <span>@TempData["Success"]</span>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                <span class="alert-icon">✕</span>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+
+        <form asp-action="Index" method="post" enctype="multipart/form-data" id="patch-panel-form">
+            <div id="panels-container">
+                @for (int i = 0; i < Model.Panels.Count; i++)
+                {
+                    <div class="panel-card" data-panel-index="@i">
+                        @if (i >= 2)
+                        {
+                            <button type="button" class="remove-panel-btn" onclick="removePanel(@i)">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        }
+
+                        <!-- Panel Name -->
+                        <div class="form-group">
+                            <label class="form-label">Panel Name</label>
+                            <input type="text" name="Panels[@i].PanelName" class="form-input" placeholder="Copper Patch Panel" value="@Model.Panels[i].PanelName" />
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="quantity-section">
+                            <label class="form-label">Quantity</label>
+                            <div class="quantity-wrapper">
+                                <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('panel-@i')">-</button>
+                                <span class="quantity-display" id="panel-@i-display">@Model.Panels[i].Quantity.ToString("D2")</span>
+                                <input type="hidden" name="Panels[@i].Quantity" id="panel-@i" value="@Model.Panels[i].Quantity" />
+                                <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('panel-@i')">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Remarks -->
+                        <div class="remarks-field">
+                            <label class="form-label">Remarks</label>
+                            <textarea name="Panels[@i].Remarks" class="remarks-textarea" placeholder="e.g., All ports working">@Model.Panels[i].Remarks</textarea>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Add New Panel Button -->
+            <div class="add-panel-section">
+                <button type="button" class="add-panel-btn" onclick="addNewPanel()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Add New Panel
+                </button>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-button">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+let panelCount = @Model.Panels.Count;
+
+// Quantity selector functions
+function incrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    const display = document.getElementById(inputId + '-display');
+    const currentValue = parseInt(input.value) || 0;
+    const newValue = currentValue + 1;
+    input.value = newValue;
+    display.textContent = String(newValue).padStart(2, '0');
+}
+
+function decrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    const display = document.getElementById(inputId + '-display');
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue > 0) {
+        const newValue = currentValue - 1;
+        input.value = newValue;
+        display.textContent = String(newValue).padStart(2, '0');
+    }
+}
+
+// Add new panel
+function addNewPanel() {
+    const container = document.getElementById('panels-container');
+    const panelIndex = panelCount++;
+    
+    const panelHtml = `
+        <div class="panel-card" data-panel-index="${panelIndex}">
+            <button type="button" class="remove-panel-btn" onclick="removePanel(${panelIndex})">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="form-group">
+                <label class="form-label">Panel Name</label>
+                <input type="text" name="Panels[${panelIndex}].PanelName" class="form-input" placeholder="Copper Patch Panel" />
+            </div>
+
+            <div class="quantity-section">
+                <label class="form-label">Quantity</label>
+                <div class="quantity-wrapper">
+                    <button type="button" class="quantity-btn quantity-btn-decrement" onclick="decrementQuantity('panel-${panelIndex}')">-</button>
+                    <span class="quantity-display" id="panel-${panelIndex}-display">00</span>
+                    <input type="hidden" name="Panels[${panelIndex}].Quantity" id="panel-${panelIndex}" value="0" />
+                    <button type="button" class="quantity-btn quantity-btn-increment" onclick="incrementQuantity('panel-${panelIndex}')">+</button>
+                </div>
+            </div>
+
+            <div class="remarks-field">
+                <label class="form-label">Remarks</label>
+                <textarea name="Panels[${panelIndex}].Remarks" class="remarks-textarea" placeholder="e.g., All ports working"></textarea>
+            </div>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', panelHtml);
+}
+
+// Remove panel
+function removePanel(panelIndex) {
+    const container = document.getElementById('panels-container');
+    const panels = container.querySelectorAll('.panel-card');
+    
+    // Don't allow removing if only 2 panels remain
+    if (panels.length <= 2) {
+        alert('At least two panels must remain.');
+        return;
+    }
+    
+    panels.forEach((panel) => {
+        if (panel.getAttribute('data-panel-index') == panelIndex) {
+            panel.remove();
+        }
+    });
+    
+    // Reindex remaining panels
+    const remainingPanels = container.querySelectorAll('.panel-card');
+    remainingPanels.forEach((panel, newIndex) => {
+        panel.setAttribute('data-panel-index', newIndex);
+        
+        // Update all inputs
+        const inputs = panel.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            const name = input.getAttribute('name');
+            if (name) {
+                const newName = name.replace(/Panels\[\d+\]/, `Panels[${newIndex}]`);
+                input.setAttribute('name', newName);
+            }
+            const id = input.getAttribute('id');
+            if (id && id.startsWith('panel-') && !id.includes('display')) {
+                const newId = `panel-${newIndex}`;
+                input.setAttribute('id', newId);
+            }
+        });
+        
+        // Update display span
+        const display = panel.querySelector('.quantity-display');
+        if (display && display.id.startsWith('panel-')) {
+            display.id = `panel-${newIndex}-display`;
+        }
+        
+        // Update button onclick
+        const buttons = panel.querySelectorAll('.quantity-btn');
+        buttons.forEach(btn => {
+            const onclick = btn.getAttribute('onclick');
+            if (onclick && onclick.includes('panel-')) {
+                const newOnclick = onclick.replace(/panel-\d+/, `panel-${newIndex}`);
+                btn.setAttribute('onclick', newOnclick);
+            }
+        });
+        
+        // Update remove button
+        const removeBtn = panel.querySelector('.remove-panel-btn');
+        if (removeBtn) {
+            removeBtn.setAttribute('onclick', `removePanel(${newIndex})`);
+            // Hide remove button for first two panels
+            if (newIndex < 2) {
+                removeBtn.style.display = 'none';
+            } else {
+                removeBtn.style.display = 'block';
+            }
+        }
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Hide remove buttons for first two panels
+    const panels = document.querySelectorAll('.panel-card');
+    panels.forEach((panel, index) => {
+        const removeBtn = panel.querySelector('.remove-panel-btn');
+        if (removeBtn && index < 2) {
+            removeBtn.style.display = 'none';
+        }
+    });
+});
+</script>
+
+@* Survey Navigation Buttons *@
+@await Html.PartialAsync("_SurveyNavigation", "PatchPanel")

@@ -1,0 +1,655 @@
+@model AnalyticaDocs.Models.SurveyGeneralInfoViewModel
+@{
+    ViewData["Title"] = "Survey General Information";
+    Layout = "~/Views/Shared/_LayoutSidebar.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/general-info.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/gps-location.css" asp-append-version="true" />
+
+<div class="general-info-container">
+    <div class="general-info-content">
+        <!-- Back Link -->
+        <a href="@Url.Action("ImplementationType", "SurveyAssignment", new { assignmentId = Model.AssignmentId })" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Implementation Type
+        </a>
+
+        <!-- Header -->
+        <div class="page-header">
+            <i class="bi bi-info-circle-fill text-primary"></i>
+            <span class="page-title">Survey General Information</span>
+            <p class="page-subtitle">Enter the general details for this survey project</p>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Form -->
+        <form asp-action="GeneralInfo" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="AssignmentId" />
+
+            <div class="form-card">
+                <!-- Project Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-briefcase-fill"></i>
+                        Project Information
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="ProjectName" class="form-label">
+                                <i class="bi bi-clipboard-fill"></i>
+                                Project Name <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="ProjectName" class="form-control" placeholder="Enter project name" />
+                            <span asp-validation-for="ProjectName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ProjectReferenceNumber" class="form-label">
+                                <i class="bi bi-hash"></i>
+                                Project Reference Number
+                            </label>
+                            <input asp-for="ProjectReferenceNumber" class="form-control" placeholder="Enter project reference/ID" />
+                            <span asp-validation-for="ProjectReferenceNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="ClientContactName" class="form-label">
+                                <i class="bi bi-person-fill"></i>
+                                Client Contact Name <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="ClientContactName" class="form-control" placeholder="Enter client contact person name" />
+                            <span asp-validation-for="ClientContactName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ClientContactNumber" class="form-label">
+                                <i class="bi bi-telephone-fill"></i>
+                                Client Contact Number <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="ClientContactNumber" class="form-control" placeholder="Enter client contact number" />
+                            <span asp-validation-for="ClientContactNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="ClientEmail" class="form-label">
+                                <i class="bi bi-envelope-fill"></i>
+                                Client Email Address
+                            </label>
+                            <input asp-for="ClientEmail" type="email" class="form-control" placeholder="Enter client email address" />
+                            <span asp-validation-for="ClientEmail" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <!-- Empty for layout balance -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Survey Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-calendar-check"></i>
+                        Survey Information
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="DateOfSurvey" class="form-label">
+                                <i class="bi bi-calendar-fill"></i>
+                                Date of Survey <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="DateOfSurvey" type="date" class="form-control date-picker" />
+                            <span asp-validation-for="DateOfSurvey" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="SurveyTeamName" class="form-label">
+                                <i class="bi bi-people-fill"></i>
+                                Survey Team Name <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="SurveyTeamName" class="form-control" placeholder="Enter survey team name" />
+                            <span asp-validation-for="SurveyTeamName" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="SurveyTeamContact" class="form-label">
+                                <i class="bi bi-telephone-fill"></i>
+                                Survey Team Contact
+                            </label>
+                            <input asp-for="SurveyTeamContact" class="form-control" placeholder="Enter contact number" />
+                            <span asp-validation-for="SurveyTeamContact" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ImplementationAgencyName" class="form-label">
+                                <i class="bi bi-building-fill"></i>
+                                Implementation Agency <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="ImplementationAgencyName" class="form-control" placeholder="Enter implementation agency name" />
+                            <span asp-validation-for="ImplementationAgencyName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-geo-alt"></i>
+                        Location Information
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="LocationSiteName" class="form-label">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                Location/Site Name <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="LocationSiteName" class="form-control" placeholder="Enter location or site name" />
+                            <span asp-validation-for="LocationSiteName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="CityDistrict" class="form-label">
+                                <i class="bi bi-pin-map-fill"></i>
+                                City/District
+                            </label>
+                            <input asp-for="CityDistrict" class="form-control" placeholder="Enter city or district" />
+                            <span asp-validation-for="CityDistrict" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="ZoneSectorWardNumber" class="form-label">
+                                <i class="bi bi-signpost-fill"></i>
+                                Zone/Sector/Ward Number
+                            </label>
+                            <input asp-for="ZoneSectorWardNumber" class="form-control" placeholder="Enter zone, sector, or ward number" />
+                            <span asp-validation-for="ZoneSectorWardNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <!-- Empty for layout balance -->
+                        </div>
+                    </div>
+
+                    <!-- GPS Location Section -->
+                    <div class="gps-section">
+                        <div class="gps-header">
+                            <h4 class="gps-title">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                GPS Coordinates
+                            </h4>
+                            <div class="gps-actions">
+                                <button type="button" id="getLocationBtn" class="btn-gps">
+                                    <i class="bi bi-crosshair2"></i>
+                                    <span class="btn-text">Get Current Location</span>
+                                    <div class="loading-spinner" style="display: none;">
+                                        <i class="bi bi-arrow-clockwise spin"></i>
+                                    </div>
+                                </button>
+                                <button type="button" id="clearLocationBtn" class="btn-clear">
+                                    <i class="bi bi-x-circle"></i>
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                        <div id="locationStatus" class="location-status"></div>
+                        <div class="location-info">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i>
+                                Click "Get Current Location" to automatically fill coordinates, or enter them manually below.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="Latitude" class="form-label">
+                                <i class="bi bi-crosshair"></i>
+                                Latitude
+                            </label>
+                            <input asp-for="Latitude" type="number" step="0.000001" min="-90" max="90" class="form-control" placeholder="e.g., 14.5995" />
+                            <small class="form-text text-muted">Range: -90 to 90 degrees</small>
+                            <span asp-validation-for="Latitude" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Longitude" class="form-label">
+                                <i class="bi bi-crosshair2"></i>
+                                Longitude
+                            </label>
+                            <input asp-for="Longitude" type="number" step="0.000001" min="-180" max="180" class="form-control" placeholder="e.g., 120.9842" />
+                            <small class="form-text text-muted">Range: -180 to 180 degrees</small>
+                            <span asp-validation-for="Longitude" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Map Preview Section -->
+                    <div id="mapPreview" class="map-preview" style="display: none;">
+                        <div class="map-info">
+                            <i class="bi bi-map"></i>
+                            <span class="map-text">Location set successfully!</span>
+                            <a id="viewMapLink" href="#" target="_blank" class="btn-map">
+                                <i class="bi bi-geo-alt"></i>
+                                View on Map
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-card-text"></i>
+                        Additional Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label asp-for="ScopeOfWork" class="form-label">
+                            <i class="bi bi-list-check"></i>
+                            Scope of Work
+                        </label>
+                        <textarea asp-for="ScopeOfWork" class="form-control" rows="4" placeholder="Describe the scope of work for this survey"></textarea>
+                        <span asp-validation-for="ScopeOfWork" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="MapMarking" class="form-label">
+                            <i class="bi bi-map-fill"></i>
+                            Map Marking / Notes
+                        </label>
+                        <textarea asp-for="MapMarking" class="form-control" rows="3" placeholder="Enter map markings or additional notes"></textarea>
+                        <span asp-validation-for="MapMarking" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <a href="@Url.Action("ImplementationType", "SurveyAssignment", new { assignmentId = Model.AssignmentId })" class="btn-cancel">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Implementation Type
+                    </a>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn-draft" onclick="saveGeneralInfoDraft()">
+                            <i class="bi bi-save me-2"></i>
+                            Save as Draft
+                        </button>
+                        <button type="submit" class="btn-submit">
+                            <i class="bi bi-arrow-right me-2"></i>
+                            Continue to Team Assignment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Save draft function
+        function saveGeneralInfoDraft() {
+            const form = document.querySelector('form');
+            const formData = new FormData(form);
+            
+            // Show loading state
+            const saveBtn = document.querySelector('.btn-save-draft');
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            }
+            
+            fetch('/SurveyAssignment/SaveGeneralInfoDraft', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    showNotification('Draft saved successfully!', 'success');
+                } else {
+                    showNotification('Failed to save draft. Please try again.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error saving draft:', error);
+                showNotification('Error saving draft. Please try again.', 'error');
+            })
+            .finally(() => {
+                // Reset button
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="fas fa-save"></i> Save as Draft';
+                }
+            });
+        }
+        
+        // Show notification function
+        function showNotification(message, type) {
+            // Remove existing notifications
+            const existingNotification = document.querySelector('.draft-notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show draft-notification`;
+            notification.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if draft was restored and show notification
+            @if (ViewBag.DraftRestored == true)
+            {
+                <text>showNotification('Draft data restored. You can continue editing from where you left off.', 'success');</text>
+            }
+            
+            // Set minimum date to today
+            const dateInput = document.querySelector('.date-picker');
+            if (dateInput) {
+                const today = new Date();
+                const todayString = today.toISOString().split('T')[0];
+                dateInput.setAttribute('min', todayString);
+                
+                // Add enhanced styling on focus
+                dateInput.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                dateInput.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                });
+            }
+
+            // GPS Location Functionality
+            const getLocationBtn = document.getElementById('getLocationBtn');
+            const clearLocationBtn = document.getElementById('clearLocationBtn');
+            const locationStatus = document.getElementById('locationStatus');
+            const latitudeInput = document.querySelector('input[name="Latitude"]');
+            const longitudeInput = document.querySelector('input[name="Longitude"]');
+
+            if (getLocationBtn && latitudeInput && longitudeInput) {
+                getLocationBtn.addEventListener('click', function() {
+                    getCurrentLocation();
+                });
+            }
+
+            if (clearLocationBtn && latitudeInput && longitudeInput) {
+                clearLocationBtn.addEventListener('click', function() {
+                    clearLocation();
+                });
+            }
+
+            function getCurrentLocation() {
+                // Check if geolocation is supported
+                if (!navigator.geolocation) {
+                    showLocationStatus('error', 'Geolocation is not supported by this browser.');
+                    return;
+                }
+
+                // Show loading state
+                setLoadingState(true);
+                showLocationStatus('info', 'Getting your location...');
+
+                const options = {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000 // Cache for 1 minute
+                };
+
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        // Success callback
+                        const latitude = position.coords.latitude;
+                        const longitude = position.coords.longitude;
+                        const accuracy = position.coords.accuracy;
+
+                        // Update input fields
+                        latitudeInput.value = latitude.toFixed(6);
+                        longitudeInput.value = longitude.toFixed(6);
+
+                        // Trigger validation
+                        latitudeInput.dispatchEvent(new Event('blur'));
+                        longitudeInput.dispatchEvent(new Event('blur'));
+
+                        // Show success message
+                        showLocationStatus('success', 
+                            `Location found! Accuracy: ±${Math.round(accuracy)} meters`);
+
+                        // Show map preview
+                        showMapPreview(latitude, longitude);
+
+                        setLoadingState(false);
+                    },
+                    function(error) {
+                        // Error callback
+                        let errorMessage = '';
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMessage = 'Location access denied. Please enable location permissions.';
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMessage = 'Location information is unavailable.';
+                                break;
+                            case error.TIMEOUT:
+                                errorMessage = 'Location request timed out. Please try again.';
+                                break;
+                            default:
+                                errorMessage = 'An unknown error occurred while retrieving location.';
+                                break;
+                        }
+                        showLocationStatus('error', errorMessage);
+                        setLoadingState(false);
+                    },
+                    options
+                );
+            }
+
+            function setLoadingState(isLoading) {
+                const btnText = getLocationBtn.querySelector('.btn-text');
+                const spinner = getLocationBtn.querySelector('.loading-spinner');
+                
+                if (isLoading) {
+                    getLocationBtn.disabled = true;
+                    btnText.style.display = 'none';
+                    spinner.style.display = 'inline-block';
+                } else {
+                    getLocationBtn.disabled = false;
+                    btnText.style.display = 'inline';
+                    spinner.style.display = 'none';
+                }
+            }
+
+            function showLocationStatus(type, message) {
+                locationStatus.className = `location-status ${type}`;
+                locationStatus.textContent = message;
+                
+                // Auto-hide success messages after 5 seconds
+                if (type === 'success') {
+                    setTimeout(() => {
+                        locationStatus.style.display = 'none';
+                    }, 5000);
+                }
+            }
+
+            function clearLocation() {
+                // Clear input fields
+                latitudeInput.value = '';
+                longitudeInput.value = '';
+                
+                // Clear validation states
+                latitudeInput.classList.remove('is-invalid');
+                longitudeInput.classList.remove('is-invalid');
+                latitudeInput.setCustomValidity('');
+                longitudeInput.setCustomValidity('');
+                
+                // Hide status message and map preview
+                locationStatus.style.display = 'none';
+                hideMapPreview();
+                
+                // Show confirmation
+                showLocationStatus('info', 'Location coordinates cleared.');
+                setTimeout(() => {
+                    locationStatus.style.display = 'none';
+                }, 2000);
+            }
+
+            function showMapPreview(lat, lng) {
+                const mapPreview = document.getElementById('mapPreview');
+                const viewMapLink = document.getElementById('viewMapLink');
+                
+                if (mapPreview && viewMapLink) {
+                    // Create Google Maps link
+                    const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}&t=satellite&z=18`;
+                    viewMapLink.href = mapsUrl;
+                    
+                    // Show preview
+                    mapPreview.style.display = 'block';
+                }
+            }
+
+            function hideMapPreview() {
+                const mapPreview = document.getElementById('mapPreview');
+                if (mapPreview) {
+                    mapPreview.style.display = 'none';
+                }
+            }
+
+            // Check if coordinates are already filled and show map preview
+            function checkExistingCoordinates() {
+                const lat = parseFloat(latitudeInput.value);
+                const lng = parseFloat(longitudeInput.value);
+                
+                if (!isNaN(lat) && !isNaN(lng) && lat !== 0 && lng !== 0) {
+                    showMapPreview(lat, lng);
+                }
+            }
+
+            // Listen for manual coordinate input changes
+            if (latitudeInput && longitudeInput) {
+                latitudeInput.addEventListener('input', debounce(checkExistingCoordinates, 500));
+                longitudeInput.addEventListener('input', debounce(checkExistingCoordinates, 500));
+                
+                // Check on page load
+                checkExistingCoordinates();
+            }
+
+            // Debounce function to prevent excessive function calls
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+            
+            // Form submission handling
+            const form = document.querySelector('form');
+            const submitBtn = document.querySelector('.btn-submit');
+            
+            if (form && submitBtn) {
+                form.addEventListener('submit', function() {
+                    // Add loading state
+                    form.classList.add('form-loading');
+                    submitBtn.disabled = true;
+                    
+                    // Re-enable after 3 seconds as fallback
+                    setTimeout(function() {
+                        form.classList.remove('form-loading');
+                        submitBtn.disabled = false;
+                    }, 3000);
+                });
+            }
+            
+            // Auto-format phone number inputs
+            const phoneInputs = document.querySelectorAll('input[name="SurveyTeamContact"], input[name="ClientContactNumber"]');
+            phoneInputs.forEach(phoneInput => {
+                if (phoneInput) {
+                    phoneInput.addEventListener('input', function(e) {
+                        // Remove all non-digits
+                        let value = e.target.value.replace(/\D/g, '');
+                        
+                        // Format as phone number (adjust pattern as needed)
+                        if (value.length >= 10) {
+                            value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                        } else if (value.length >= 6) {
+                            value = value.replace(/(\d{3})(\d{3})/, '($1) $2-');
+                        } else if (value.length >= 3) {
+                            value = value.replace(/(\d{3})/, '($1) ');
+                        }
+                        
+                        e.target.value = value;
+                    });
+                }
+            });
+            
+            // Coordinate validation
+            const latInput = document.querySelector('input[name="Latitude"]');
+            const lngInput = document.querySelector('input[name="Longitude"]');
+            
+            function validateCoordinate(input, min, max, name) {
+                input.addEventListener('blur', function() {
+                    const value = parseFloat(this.value);
+                    if (this.value && (isNaN(value) || value < min || value > max)) {
+                        this.setCustomValidity(`Please enter a valid ${name} between ${min} and ${max}`);
+                        this.classList.add('is-invalid');
+                    } else {
+                        this.setCustomValidity('');
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            }
+            
+            if (latInput) validateCoordinate(latInput, -90, 90, 'latitude');
+            if (lngInput) validateCoordinate(lngInput, -180, 180, 'longitude');
+        });
+    </script>
+}
